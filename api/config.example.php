@@ -114,6 +114,9 @@ return [
      *      "mailWeg" muss "smtp" sein, "mailVersand" muss "ok" sein.
      *      Steht dort "mailFehler", nennt der Text den Schritt, der
      *      gescheitert ist (Anmeldung, Verbindung, RCPT TO …).
+     *      Steht dort "mailErsatz", hat das Postfach abgelehnt und die Mail
+     *      ging über mail() raus. "configFehler" heißt: Diese Datei hat
+     *      einen Schreibfehler und wird nicht gelesen (E-020).
      *      "mailFotos" zählt die angehängten Fotos. "mailFotosFehler"
      *      heißt: Mit Fotos ging die Mail nicht raus, ohne schon.
      *   3. In der angekommenen Mail den Kopf anzeigen lassen und

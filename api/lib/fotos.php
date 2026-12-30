@@ -177,6 +177,26 @@ function sh24_fotos_fuer_mail(array $pfade, string $ref, int $maxBytes, float $m
 }
 
 /**
+ * Kürzt fertige Anhänge auf eine kleinere Obergrenze, für den Versand über mail().
+ *
+ * @return array{0: list<array{name: string, type: string, data: string, original: string}>, 1: list<string>} Anhänge und fehlende Dateien
+ */
+function sh24_fotos_begrenzen(array $anhaenge, array $fehlend, int $maxBytes): array
+{
+    $behalten = [];
+    $summe    = 0;
+    foreach ($anhaenge as $anhang) {
+        if ($summe + strlen($anhang['data']) > $maxBytes) {
+            $fehlend[] = $anhang['original'];
+            continue;
+        }
+        $summe += strlen($anhang['data']);
+        $behalten[] = $anhang;
+    }
+    return [$behalten, $fehlend];
+}
+
+/**
  * Abschnitt „Fotos“ der Mail. Nennt jedes gespeicherte Foto genau einmal,
  * damit auffällt, wenn eines nur auf dem Server liegt.
  *
