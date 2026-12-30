@@ -6,9 +6,9 @@ Anlass: Der Betreiber fand die Fotos einer Anfrage nur über den Dateimanager. N
 
 Datenschutzerklärung: § 5 nennt die Kopie im Postfach und deren Löschung, § 8 den Mailanbieter (vorher Platzhalter).
 
-**Offen beim Betreiber:** Anfrage-Mails mit Fotos spätestens nach 90 Tagen löschen, das Datum steht in jeder Mail. SMTP-Zugang eintragen (MAIL-2026-01), sonst landen auch diese Mails im Spam. Das Postfach fasst 1 GB; bei zwölf Fotos kommen je Anfrage etwa 5 bis 10 MB dazu.
+**Offen beim Betreiber:** Anfrage-Mails mit Fotos spätestens nach 90 Tagen löschen, das Datum steht in jeder Mail. ~~SMTP-Zugang eintragen~~ ✅ 30.12.2026 (MAIL-2026-01). Das Postfach fasst 1 GB; bei zwölf Fotos kommen je Anfrage etwa 5 bis 10 MB dazu.
 
-Live seit 30.12.2026 mit Freigabe des Betreibers (Quelle a821dd6, `hostinger-live` 99e3f45): 83 Sitemap-Adressen HTTP 200 und bytegleich mit dem Build, Endpunkt nimmt an und weist unvollständige Anfragen ab, `api/lib/` gesperrt, `sh24-daten/` unverändert. **Noch nicht belegt:** eine echte Mail mit Fotos im Postfach. Das zeigt erst die nächste Anfrage oder eine Testanfrage des Betreibers.
+Live seit 30.12.2026 mit Freigabe des Betreibers (Quelle a821dd6, `hostinger-live` 99e3f45): 83 Sitemap-Adressen HTTP 200 und bytegleich mit dem Build, Endpunkt nimmt an und weist unvollständige Anfragen ab, `api/lib/` gesperrt, `sh24-daten/` unverändert. Testanfrage SH-261230-B0AB2 am selben Tag: Der Mailserver hat die Mail mit zwei Bildern angenommen.
 
 ## Shipped (live) · REGION-2026-01 · Umland bis 120 km und Großaufträge darüber, 30.12.2026
 
@@ -102,6 +102,8 @@ Reparatur nach E-014: Öffentliche Empfänger-/Absenderadresse als deployfester 
 Keine Hostinger-/FTP-Zugangsdaten in den vorgesehenen Umgebungsvariablen, keine lokalen Konfigurationsdateien und keine GitHub-Deploy-Secrets verfügbar. Browsersteuerung startet nicht. Für eine gegebenenfalls nötige SMTP-Nachkonfiguration wird autorisierter Serverzugang benötigt, um domains/schnellhelfer24.de/sh24-config.php nach config.example.php mit echtem SMTP-Postfach und privater Ablage einzurichten. Keine Geheimnisse ins Repository oder in Chat-/Befehlsausgaben übernehmen. Danach reguläre Testanfrage, JSON-Ablage und tatsächlichen Posteingang prüfen. Der Fehlerweg zeigt jetzt einen verständlichen Hinweis und verweist auf Telefon/WhatsApp; Entwurf bleibt erhalten.
 
 ## Offen · MAIL-2026-01 · Testmail landet im Spam
+
+**Stand 30.12.2026:** Versand läuft jetzt über das eigene Postfach `website@schnellhelfer24.de` (SMTP mit Anmeldung, vom Betreiber in `sh24-config.php` eingetragen). Testanfrage SH-261230-B0AB2 mit zwei erzeugten Bildern: `mailWeg` smtp, `mailVersand` ok, `mailFotos` 2. Noch zu bestätigen: Ankunft im Posteingang statt im Spam. Beobachtet beim Einrichten: Ein Tippfehler in `sh24-config.php` lässt das Formular mit HTTP 500 ausfallen, und eine abgelehnte Anmeldung verhindert die Mail ganz, ohne Rückfall auf `mail()`. Nach jeder Änderung an der Datei deshalb sofort das Formular prüfen.
 
 Ergänzung 22.10.: Browsersteuerung und Windows-Steuerung starten mit technischem Kernel-/Sandboxfehler nicht; keine vorgesehenen Hostinger-/FTP-/SMTP-Umgebungsvariablen vorhanden (nur Namen geprüft). Betreiber wählt ausdrücklich „Erst mit SEO weiterarbeiten“. Eine zu diesem Zeitpunkt ausstehende DNS-Abfrage wurde von der automatischen Freigabeprüfung deshalb abgelehnt und nicht ausgeführt; keine Umgehung, Mailarbeit zurückgestellt.
 
