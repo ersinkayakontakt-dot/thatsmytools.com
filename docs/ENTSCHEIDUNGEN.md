@@ -1,5 +1,21 @@
 # Entscheidungsprotokoll
 
+## E-021 · Markenfilm auf der Startseite, selbst gehostet, Start erst beim Klick (30.12.2026)
+
+Vorgabe des Betreibers vom 30.12.2026: Der Markenfilm (59 Sekunden, quer und hoch) kommt auf die Website und wird veröffentlicht.
+
+**Platz.** Direkt nach Hero und Vertrauenszeile, nur auf der Startseite. Formular und Leistungsauswahl im Hero bleiben die erste Handlung.
+
+**Laden erst beim Klick.** Vorher kommt nur ein Vorschaubild (unter 100 KB, `loading="lazy"`). Der Film hat rund 9 MB. Kein YouTube: kein Drittanbieter, keine Einwilligung, Datenschutzerklärung § 2 bleibt richtig.
+
+**Ausnahme von zwei eigenen Regeln.** `CONTENT-TODO.md` schließt KI-generierte Mitarbeiterbilder aus, `IMAGE-SOURCES.md` KI-generierte Personen. Der Betreiber hat den Film in Kenntnis der KI-Szenen freigegeben. Die Ausnahme gilt nur für diesen Film: Er ist im Bild und unter dem Player als KI-generiert gekennzeichnet, das Vorschaubild zeigt keine Personen. Alle anderen Bilder folgen weiter der Regel.
+
+**Aussagen des Betreibers im Film.** „Über 700 positive Kundenerfahrungen“ und „auf Wunsch am selben Tag ein erster Kostenvorschlag“ stammen vom Betreiber, ein Beleg liegt im Repository nicht vor. Sie stehen nur im Film, nicht in Seitentext oder strukturierten Daten. Die Google-Angabe im Film (5/5 aus 27, Stand 30.07.2026) altert und muss bei einer neuen Fassung angepasst werden.
+
+**Dateinamen mit Version.** Film und Untertitel werden sechs Monate zwischengespeichert. Beim Austausch `v1` hochzählen.
+
+---
+
 ## E-020 · Fehler in der Serverkonfiguration kosten keine Anfrage (30.12.2026)
 
 Anlass: Beim Eintragen des SMTP-Zugangs hat ein Komma zu viel in `sh24-config.php` jede Anfrage mit HTTP 500 beendet. Kurz davor führte ein falscher Benutzername dazu, dass gar keine Mail mehr kam. Die Datei wird von Hand im Dateimanager bearbeitet, solche Fehler kommen also wieder. Mit Freigabe des Betreibers vom 30.12.2026.

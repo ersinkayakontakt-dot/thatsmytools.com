@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Figure from '../components/Figure.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
+import MarkenFilm from '../components/MarkenFilm.astro';
 import { heroImage } from '../data/images';
 import { publishedServices } from '../data/services';
 import { publishedCategories } from '../data/categories';
@@ -31,6 +32,7 @@ const service = (slug:string) => {const found=publishedServices.find(s=>s.slug==
       {site.ratings.verified && <a class="reassurance__review" href={site.ratings.sourceUrl} rel="noopener noreferrer"><span aria-hidden="true">★★★★★</span><strong>{site.ratings.ratingValue.toLocaleString('de-DE')} / 5</strong> aus {site.ratings.reviewCount} Google-Bewertungen <small>Stand {formatDate(site.ratings.checked)}</small></a>}
     </div>
   </section>
+  <MarkenFilm />
   <section class="section home-services" aria-labelledby="leistungen-start">
     <div class="wrap">
       <div class="section-intro"><div><p class="eyebrow">Was steht bei Ihnen an?</p><h2 id="leistungen-start">Kleine Aufgabe.<br />Großes Vorhaben.<br /><em>Wir hören erst einmal zu.</em></h2></div><p>Sie müssen weder das richtige Gewerk kennen noch schon alles ausgemessen haben. Wählen Sie einen Einstieg – den Rest klären wir gemeinsam.</p></div>

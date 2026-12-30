@@ -1,0 +1,92 @@
+---
+/**
+ * Markenfilm auf der Startseite (E-021).
+ *
+ * Das Video wird erst beim Klick angelegt. Vorher lädt nur ein Vorschaubild,
+ * und auch das erst kurz vor dem Sichtbereich. Selbst gehostet, kein
+ * Drittanbieter, deshalb keine Einwilligung nötig.
+ * Ohne JavaScript öffnet der Verweis die Videodatei direkt.
+ *
+ * Dateinamen tragen eine Versionsnummer, weil sie lange zwischengespeichert
+ * werden. Beim Austausch v1 hochzählen, nicht überschreiben.
+ */
+import Icon from './Icon.astro';
+const quer = '/film/schnellhelfer24-film-quer-v1.mp4';
+const hoch = '/film/schnellhelfer24-film-hoch-v1.mp4';
+const untertitel = '/film/untertitel-de-v1.vtt';
+---
+<section class="section film" aria-labelledby="film-titel">
+  <div class="wrap film__layout">
+    <div class="film__text">
+      <p class="eyebrow">Schnellhelfer24 im Film</p>
+      <h2 id="film-titel">In einer Minute sehen,<br /><em>wie es läuft.</em></h2>
+      <p>Von der ersten Nachricht bis zur Abnahme: So wird aus Ihrer Anfrage ein erledigtes Vorhaben.</p>
+      <a class="btn btn--primary" href="/angebot-anfragen/" data-track="estimate_cta_click" data-track-location="home-film">Vorhaben anfragen <Icon name="arrow" size={16} /></a>
+    </div>
+    <figure class="film__figur">
+      <div class="film__buehne" data-film data-quer={quer} data-hoch={hoch} data-untertitel={untertitel}>
+        <a class="film__start" href={quer} aria-label="Film abspielen, 59 Sekunden, mit Ton">
+          <picture>
+            <source media="(max-width: 47.99em)" type="image/avif" srcset="/film/vorschau-hoch-v1-480.avif 480w, /film/vorschau-hoch-v1-720.avif 720w" sizes="22rem" width="720" height="1280" />
+            <source media="(max-width: 47.99em)" type="image/webp" srcset="/film/vorschau-hoch-v1-480.webp 480w, /film/vorschau-hoch-v1-720.webp 720w" sizes="22rem" width="720" height="1280" />
+            <source type="image/avif" srcset="/film/vorschau-quer-v1-768.avif 768w, /film/vorschau-quer-v1-1280.avif 1280w" sizes="(min-width: 62em) 46rem, 100vw" />
+            <source type="image/webp" srcset="/film/vorschau-quer-v1-768.webp 768w, /film/vorschau-quer-v1-1280.webp 1280w" sizes="(min-width: 62em) 46rem, 100vw" />
+            <img src="/film/vorschau-quer-v1-1280.webp" srcset="/film/vorschau-quer-v1-768.webp 768w, /film/vorschau-quer-v1-1280.webp 1280w" sizes="(min-width: 62em) 46rem, 100vw" width="1280" height="720" alt="Heller, leerer Altbauraum mit Parkett nach einer Räumung (Symbolbild)" loading="lazy" decoding="async" />
+          </picture>
+          <span class="film__knopf" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.500-7.500z" /></svg><span>Film ansehen <small>59 Sekunden</small></span></span>
+        </a>
+      </div>
+      <figcaption>Symbolbilder, KI-generiert. Die Sprecherstimme ist künstlich erzeugt. Untertitel sind einschaltbar.</figcaption>
+    </figure>
+  </div>
+</section>
+<script is:inline>
+(function () {
+  var buehne = document.querySelector('[data-film]');
+  if (!buehne) return;
+  var start = buehne.querySelector('.film__start');
+  start.addEventListener('click', function (ereignis) {
+    if (ereignis.ctrlKey || ereignis.metaKey || ereignis.shiftKey) return;
+    ereignis.preventDefault();
+    var schmal = window.matchMedia('(max-width: 47.99em)').matches;
+    var video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.setAttribute('aria-label', 'Film: So arbeitet Schnellhelfer24');
+    video.poster = schmal ? '/film/vorschau-hoch-v1-720.webp' : '/film/vorschau-quer-v1-1280.webp';
+    video.src = schmal ? buehne.dataset.hoch : buehne.dataset.quer;
+    var spur = document.createElement('track');
+    spur.kind = 'captions';
+    spur.srclang = 'de';
+    spur.label = 'Deutsch';
+    spur.src = buehne.dataset.untertitel;
+    video.appendChild(spur);
+    buehne.replaceChildren(video);
+    video.focus();
+    var lauf = video.play();
+    if (lauf) lauf.catch(function () {});
+  });
+})();
+</script>
+<style>
+.film{background:var(--paper-2);}
+.film__layout{display:grid;gap:2rem;align-items:center;}
+.film h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 1rem;}
+.film h2 em{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.025em;}
+.film__text>p:not(.eyebrow){color:var(--ink-2);line-height:1.75;max-width:30rem;margin:0 0 1.5rem;}
+.film__figur{margin:0;min-width:0;width:100%;}
+.film__buehne{position:relative;aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--brand-3);}
+.film__start{position:absolute;inset:0;display:block;color:var(--white);}
+.film__start:focus-visible{outline:3px solid var(--accent);outline-offset:-6px;}
+.film__start img{width:100%;height:100%;object-fit:cover;display:block;}
+.film__knopf{position:absolute;left:1.1rem;bottom:1.1rem;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.3rem .85rem 1.1rem;border-radius:var(--r-md);background:var(--brand-2);color:var(--white);font-weight:700;transition:background .15s;}
+.film__knopf small{display:block;font-weight:500;font-size:.78rem;color:var(--on-dark);}
+.film__start:hover .film__knopf{background:var(--accent);}
+.film__start:hover .film__knopf small{color:var(--white);}
+.film__buehne :global(video){position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--brand-3);}
+.film figcaption{font-size:.75rem;color:var(--ink-2);margin-top:.7rem;}
+@media(max-width:47.99em){.film__knopf{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);white-space:nowrap;}.film__figur{max-width:22rem;margin-inline:auto;}}
+@media(min-width:48em){.film__buehne{aspect-ratio:16/9;}}
+@media(min-width:62em){.film__layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:3.5rem;}}
+</style>

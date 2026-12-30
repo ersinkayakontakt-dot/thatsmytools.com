@@ -1,5 +1,11 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## FILM-2026-01 · Markenfilm auf der Startseite, 30.12.2026
+
+Freigabe des Betreibers vom 30.12.2026. `MarkenFilm.astro` zwischen Vertrauenszeile und Leistungen, Start erst beim Klick, quer ab 48em, darunter hoch, Untertitel, Kennzeichnung als KI-generiert (E-021).
+
+**Offen beim Betreiber:** Beleg für „Über 700 positive Kundenerfahrungen“ bereithalten; echte Einsatzaufnahmen liefern, damit die KI-Szenen ersetzt werden können.
+
 ## Shipped (live) · OPS-2026-04 · Fehler in `sh24-config.php` kosten keine Anfrage, 30.12.2026
 
 Tippfehler in der Datei beenden das Formular nicht mehr mit HTTP 500, ein abgelehntes Postfach verhindert die Mail nicht mehr (E-020). Die JSON-Ablage hält `configFehler` und `mailErsatz` fest, die Mail beginnt dann mit „ACHTUNG“. Geprüft: `audit:config:selftest` 16 Fälle, `audit:request:selftest` 16 Fälle.

@@ -1,3 +1,7 @@
+# FILM-2026-01 · 30.12.2026 · Markenfilm auf der Startseite
+
+Freigabe des Betreibers liegt vor. Neu: `src/components/MarkenFilm.astro`, `public/film/`, zwei Regeln in `.htaccess`. Details E-021. Offen: Beleg für die Zahl 700, echte Aufnahmen.
+
 # Live seit 30.12.2026: OPS-2026-04, Quelle 882b3ba, hostinger-live 91bd166
 
 Tippfehler in `sh24-config.php` und ein abgelehntes Postfach kosten keine Anfrage mehr (E-020). Offen: Positivliste im Postfach hello@ (MAIL-2026-01).

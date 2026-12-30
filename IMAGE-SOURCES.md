@@ -21,6 +21,15 @@ belegbare Lizenz ist ein Abmahnrisiko, kein Gestaltungsdetail.
 
 Alles eigene Erzeugnisse. Keine Nachweispflicht gegenüber Dritten.
 
+## Markenfilm (KI-generiert, E-021)
+
+| Datei | Herkunft | Zweck |
+|---|---|---|
+| `public/film/schnellhelfer24-film-quer-v1.mp4`, `…-hoch-v1.mp4` | im Auftrag des Betreibers erstellt am 30.12.2026: Szenen und Musik KI-generiert (OpenArt), Stimme synthetisch, Website-Aufnahmen echt | Startseite |
+| `vorschau-quer-v1-1280.webp`, `vorschau-quer-v1-768.webp`, `vorschau-quer-v1-1280.avif`, `vorschau-quer-v1-768.avif`, `vorschau-hoch-v1-480.webp`, `vorschau-hoch-v1-720.webp`, `vorschau-hoch-v1-480.avif`, `vorschau-hoch-v1-720.avif` | Einzelbild aus dem Film, KI-generiert, ohne Personen | Vorschaubild auf der Startseite |
+
+Unter dem Player sichtbar als KI-generiert gekennzeichnet.
+
 ---
 
 ## Stockfotos

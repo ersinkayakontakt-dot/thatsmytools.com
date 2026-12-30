@@ -223,6 +223,9 @@ ErrorDocument 404 /404.html
   ExpiresByType image/jpeg "access plus 6 months"
   ExpiresByType image/png "access plus 6 months"
   ExpiresByType image/svg+xml "access plus 6 months"
+  # Film und Untertitel tragen eine Versionsnummer im Namen (E-021)
+  ExpiresByType video/mp4 "access plus 6 months"
+  ExpiresByType text/vtt "access plus 6 months"
 
   # HTML immer frisch prüfen, damit Änderungen sofort sichtbar sind
   ExpiresByType text/html "access plus 0 seconds"
@@ -236,6 +239,8 @@ ErrorDocument 404 /404.html
 <IfModule mod_mime.c>
   AddType image/avif .avif
   AddType image/webp .webp
+  AddType video/mp4 .mp4
+  AddType text/vtt .vtt
   AddType application/manifest+json .webmanifest
   # Ohne charset: LiteSpeed ergänzt UTF-8 selbst, sonst stünde es doppelt.
   AddType text/markdown .md
