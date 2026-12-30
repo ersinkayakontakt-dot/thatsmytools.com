@@ -1,4 +1,8 @@
-# Live seit 30.12.2026: MAIL-2026-02, Quelle a821dd6, hostinger-live 99e3f45
+# Live seit 30.12.2026: OPS-2026-04, Quelle 882b3ba, hostinger-live 91bd166
+
+Tippfehler in `sh24-config.php` und ein abgelehntes Postfach kosten keine Anfrage mehr (E-020). Offen: Positivliste im Postfach hello@ (MAIL-2026-01).
+
+# Vorheriger Stand 30.12.2026: MAIL-2026-02, Quelle a821dd6, hostinger-live 99e3f45
 
 Fotos hängen an der Anfrage-Mail: verkleinerte Kopien im Anhang, Originale weiter in `sh24-daten/` (E-019). Neue Datei `public/api/lib/fotos.php`, Datenschutzerklärung § 5 und § 8 angepasst. 83 Adressen bytegleich mit dem Build, `sh24-daten/` unverändert. Offen: bei der ersten echten Anfrage mit Fotos `mailFotos` in der JSON-Ablage und die Mail im Postfach prüfen. Seit 30.12.2026 geht die Mail über SMTP (`website@schnellhelfer24.de`), siehe MAIL-2026-01.
 

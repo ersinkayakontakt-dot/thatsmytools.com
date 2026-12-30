@@ -1,8 +1,10 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
-## Fertig, Veröffentlichung läuft · OPS-2026-04 · Fehler in `sh24-config.php` kosten keine Anfrage, 30.12.2026
+## Shipped (live) · OPS-2026-04 · Fehler in `sh24-config.php` kosten keine Anfrage, 30.12.2026
 
 Tippfehler in der Datei beenden das Formular nicht mehr mit HTTP 500, ein abgelehntes Postfach verhindert die Mail nicht mehr (E-020). Die JSON-Ablage hält `configFehler` und `mailErsatz` fest, die Mail beginnt dann mit „ACHTUNG“. Geprüft: `audit:config:selftest` 16 Fälle, `audit:request:selftest` 16 Fälle.
+
+Live seit 30.12.2026 mit Freigabe des Betreibers (Quelle 882b3ba, `hostinger-live` 91bd166): 83 Adressen bytegleich mit dem Build, Testanfrage SH-261230-069FA mit `mailWeg` smtp und `mailVersand` ok, `sh24-daten/` vollständig. Der Fehlerfall selbst ist nur im Selbsttest geprüft, nicht an der Live-Datei.
 
 ## Shipped (live) · MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
 
@@ -107,7 +109,7 @@ Keine Hostinger-/FTP-Zugangsdaten in den vorgesehenen Umgebungsvariablen, keine 
 
 ## Offen · MAIL-2026-01 · Testmail landet im Spam
 
-**Stand 30.12.2026:** Versand läuft jetzt über das eigene Postfach `website@schnellhelfer24.de` (SMTP mit Anmeldung, vom Betreiber in `sh24-config.php` eingetragen). Testanfrage SH-261230-B0AB2 mit zwei erzeugten Bildern: `mailWeg` smtp, `mailVersand` ok, `mailFotos` 2. Noch zu bestätigen: Ankunft im Posteingang statt im Spam. Die beim Einrichten beobachteten Schwachstellen behebt OPS-2026-04.
+**Stand 30.12.2026:** Versand läuft jetzt über das eigene Postfach `website@schnellhelfer24.de` (SMTP mit Anmeldung, vom Betreiber in `sh24-config.php` eingetragen). Testanfrage SH-261230-B0AB2 mit zwei erzeugten Bildern: `mailWeg` smtp, `mailVersand` ok, `mailFotos` 2. Diese Mail kam im Posteingang an. Eine weitere Anfrage kurz danach sortierte Hostinger trotz SMTP in den Spam; sie trug anders als die Testmail eine Antwortadresse. Zusammenhang vermutet, nicht belegt. Abhilfe im Postfach hello@: Absender `website@schnellhelfer24.de` auf die Positivliste (Webmail, Einstellungen, Allow / Block Lists). Die beim Einrichten beobachteten Schwachstellen behebt OPS-2026-04.
 
 Ergänzung 22.10.: Browsersteuerung und Windows-Steuerung starten mit technischem Kernel-/Sandboxfehler nicht; keine vorgesehenen Hostinger-/FTP-/SMTP-Umgebungsvariablen vorhanden (nur Namen geprüft). Betreiber wählt ausdrücklich „Erst mit SEO weiterarbeiten“. Eine zu diesem Zeitpunkt ausstehende DNS-Abfrage wurde von der automatischen Freigabeprüfung deshalb abgelehnt und nicht ausgeführt; keine Umgehung, Mailarbeit zurückgestellt.
 
