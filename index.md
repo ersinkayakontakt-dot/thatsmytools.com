@@ -18,6 +18,14 @@ Neue Pläne beginnen zu Hause.
 
 Persönlich abstimmen Umfang vorab festhalten Berlin & Umland [**5 / 5** aus 27 Google-Bewertungen Stand 30. Juli 2026](https://www.google.com/maps?cid=17944767786079972495)
 
+Schnellhelfer24 im Film
+
+## In einer Minute sehen, *wie es läuft.*
+
+Von der ersten Nachricht bis zur Abnahme: So wird aus Ihrer Anfrage ein erledigtes Vorhaben.
+
+[Vorhaben anfragen](https://schnellhelfer24.de/angebot-anfragen/)
+
 Was steht bei Ihnen an?
 
 ## Kleine Aufgabe. Großes Vorhaben. *Wir hören erst einmal zu.*
