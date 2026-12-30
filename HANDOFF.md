@@ -1,8 +1,8 @@
-# REGION-2026-01 · 30.12.2026 · Umland bis 120 km, bereit zur Freigabe, NICHT live
+# Live seit 30.12.2026: REGION-2026-01, Quelle 5a352a8, hostinger-live eb28d09
 
-15 Ortsseiten, vier Leistungsseiten, neue Umland-Übersicht und die Einsatzregel auf allen Kernseiten (E-018, Quellen in docs/QUELLEN-ORTSSEITEN.md). 91/83 Seiten, 0 Fehler, 2 begründete Hinweise. Veröffentlichung braucht die Freigabe des Betreibers. Danach: alle 83 Sitemap-Adressen prüfen, `sh24-daten/` auf unveränderte Dateizahl prüfen, `npm run indexnow`, neue Seiten in der Search Console einreichen.
+15 Ortsseiten, vier Leistungsseiten, neue Umland-Übersicht und die Einsatzregel auf allen Kernseiten (E-018, Quellen in docs/QUELLEN-ORTSSEITEN.md). 91/83 Seiten, 0 Fehler, 2 begründete Hinweise. Live geprüft: 83 Adressen bytegleich mit dem Build, `sh24-daten/` unverändert, IndexNow mit 78 Adressen angenommen. Offen: neue Seiten in der Search Console einreichen, Google-Profil angleichen.
 
-# Live seit 30.12.2026: Quelle d8e5dc1, hostinger-live d32dc52
+# Vorheriger Stand 30.12.2026: Quelle d8e5dc1, hostinger-live d32dc52
 
 AGENT-2026-01, LEAD-2026-01, SEO-2026-08 und GROW-2026-03 mit Betreiberfreigabe veröffentlicht. 64 Sitemap-Adressen HTTP 200, Honeypot-Probe in Ordnung, Agent-Readiness-Scan 96/100. Keine echte Testanfrage gesendet, kein IndexNow.
 

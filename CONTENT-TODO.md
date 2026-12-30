@@ -1,12 +1,14 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
-## Bereit zur Freigabe · REGION-2026-01 · Umland bis 120 km und Großaufträge darüber, 30.12.2026
+## Shipped (live) · REGION-2026-01 · Umland bis 120 km und Großaufträge darüber, 30.12.2026
 
 Vorgabe des Betreibers: bis 120 km um Berlin jede Auftragsgröße, darüber nur Großaufträge (E-018). Neu: 15 Ortsseiten (`src/data/additionalTowns.ts`), vier Leistungsseiten (`src/data/additionalServices.ts`: Fernumzug, Großaufträge über 120 km, Dachboden, Möbeltransport), Übersicht `/brandenburg/` neu geschrieben. Die Regel steht jetzt auch in Startseite, Berlin, Kontakt, Leistungen, Über uns, Footer, llms.txt und MCP-Daten. Ortsseiten öffnen das Formular mit eingetragenem Ort, Umzug und Transport fragen nach der Zieladresse. Quellen: docs/QUELLEN-ORTSSEITEN.md.
 
 Geprüft: 91 Seiten, 83 indexierbar (vorher 84/64), 0 Fehler, zwei begründete Linkgraph-Hinweise (E-018). `seo:selftest` 20/20; ein Fall hatte `/brandenburg/teltow/` fest als Entwurf eingetragen und sucht seinen Entwurf jetzt selbst.
 
-**Offen beim Betreiber:** Ortstexte gegenlesen, Erlaubnis nach GüKG bei Fahrzeugen über 3,5 t prüfen, „Großauftrag“ bei Bedarf enger fassen. **Nach dem Deployment:** neue Adressen per IndexNow und in der Search Console einreichen, Einsatzgebiet im Google-Unternehmensprofil auf dieselbe Regel stellen.
+**Offen beim Betreiber:** Ortstexte gegenlesen, Erlaubnis nach GüKG bei Fahrzeugen über 3,5 t prüfen, „Großauftrag“ bei Bedarf enger fassen. Neue Seiten in der Search Console einreichen, Einsatzgebiet im Google-Unternehmensprofil auf dieselbe Regel stellen.
+
+Live seit 30.12.2026 mit Freigabe des Betreibers (Quelle 5a352a8, `hostinger-live` eb28d09): alle 83 Sitemap-Adressen HTTP 200 und bytegleich mit dem Build, Formular übernimmt Ort und Leistung, Honeypot-Probe in Ordnung, `sh24-daten/` unverändert. IndexNow: 78 Adressen angenommen (HTTP 200).
 
 ## Shipped (live) · AGENT-2026-01 · Zugang für KI-Agenten, 30.12.2026
 
@@ -16,7 +18,7 @@ Geprüft: Gate 0/0 (84 Seiten, 64 indexierbar), `seo:selftest` 20/20, `audit:mcp
 
 Live seit 30.12.2026 (Quelle d8e5dc1, `hostinger-live` d32dc52): Browser erhalten HTML, Agenten Markdown, alle 64 Sitemap-Adressen 200, Scan 96/100 (A). Nach dem ersten Deployment korrigiert: LiteSpeed gab maskierte Anführungszeichen in der `Link`-Kopfzeile mit Backslash aus.
 
-**Bewusst offen:** Freigabe für Trainingsbots (−4 Punkte) und `ai-input` im Content-Signal – beides entscheidet der Betreiber. IndexNow und Search Console für die beiden Kündigungsratgeber stehen noch aus.
+**Bewusst offen:** Freigabe für Trainingsbots (−4 Punkte) und `ai-input` im Content-Signal – beides entscheidet der Betreiber. Die beiden Kündigungsratgeber sind seit REGION-2026-01 per IndexNow gemeldet; Search Console steht noch aus.
 
 ## Shipped (live) · OPS-2026-03 · Anfragen überstehen Deployments, 30.12.2026
 
