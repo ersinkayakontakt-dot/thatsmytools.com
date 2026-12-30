@@ -322,7 +322,7 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'information',
     targetRegion: ['Berlin'],
     allowedSchemaTypes: ['WebPage', 'BreadcrumbList'],
-    lastmod: '2026-10-22',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {

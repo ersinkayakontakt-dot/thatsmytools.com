@@ -4,8 +4,8 @@
  * ==================================
  *
  * Nimmt das Anfrageformular entgegen, prüft die Eingaben serverseitig,
- * speichert Fotos sicher, verschickt die Anfrage per E-Mail und leitet
- * auf die Bestätigungsseite weiter.
+ * speichert Fotos sicher, verschickt die Anfrage mit verkleinerten
+ * Fotokopien per E-Mail und leitet auf die Bestätigungsseite weiter.
  *
  * WARUM PHP: Die Website wird statisch ausgeliefert und läuft damit auf
  * jedem Hosting. PHP ist auf klassischen Webhosting-Tarifen (unter anderem
@@ -82,6 +82,12 @@ $config = [
     'smtpPass'       => '',
     'smtpSecure'     => 'ssl',  // 'ssl' = Port 465, 'tls' = STARTTLS auf Port 587
     'smtpTimeout'    => 15,     // Sekunden je Schritt
+
+    // Verkleinerte Fotos an die Anfrage-Mail hängen (MAIL-2026-02). Die
+    // Obergrenze gilt für alle zusammen, vor der Kodierung (+37 %). Was
+    // nicht passt, liegt nur auf dem Server und steht so in der Mail.
+    'mailFotos'         => true,
+    'mailFotosMaxBytes' => 12 * 1024 * 1024,
 
     // Rate Limiting
     'rateWindow'     => 3600,   // Sekunden
@@ -167,6 +173,7 @@ function clean(?string $value, int $maxLength = 500): string
  * auszulösen. Siehe lib/smtp.php.
  */
 require_once __DIR__ . '/lib/smtp.php';
+require_once __DIR__ . '/lib/fotos.php';
 
 // Nachfrageregister ohne Kontaktdaten (GROW-2026-01, docs/NACHFRAGE-SYSTEM.md).
 require_once __DIR__ . '/lib/nachfrage.php';
@@ -580,26 +587,50 @@ $lines = [
     $fields['beschreibung'] !== '' ? $fields['beschreibung'] : '(keine)',
     '',
     '--- Fotos -----------------------------------------',
-    'Übernommen:      ' . count($saved),
 ];
 
-foreach ($saved as $file) {
-    $lines[] = '  ' . basename($file);
-}
+$schlussZeilen = [];
 if ($rejected !== []) {
-    $lines[] = 'Abgelehnt:';
+    $schlussZeilen[] = 'Abgelehnt:';
     foreach ($rejected as $r) {
-        $lines[] = '  ' . $r;
+        $schlussZeilen[] = '  ' . $r;
     }
 }
 
-$lines[] = '';
-$lines[] = 'Ablage: ' . $uploadDir;
-$lines[] = 'Herkunft: ' . ($fields['quelle'] !== '' ? $fields['quelle'] : '(unbekannt)');
-$lines[] = '';
-$lines[] = 'Löschfrist der Fotos: ' . $config['retentionDays'] . ' Tage nach Eingang.';
+$schlussZeilen[] = '';
+$schlussZeilen[] = 'Ablage: ' . $uploadDir;
+$schlussZeilen[] = 'Herkunft: ' . ($fields['quelle'] !== '' ? $fields['quelle'] : '(unbekannt)');
+$schlussZeilen[] = '';
+$schlussZeilen[] = 'Löschfrist der Fotos: ' . $config['retentionDays'] . ' Tage nach Eingang, also bis '
+    . date('d.m.Y', $now + $config['retentionDays'] * 86400) . '.';
 
-$body = implode("\r\n", $lines);
+/*
+ * Der Text nennt, welche Fotos anhängen. Er hängt also vom Versuch ab: Geht
+ * die Mail beim zweiten Mal ohne Fotos raus, darf dort kein Anhang stehen.
+ */
+$mailText = static function (array $anhaenge, array $fehlend) use ($lines, $schlussZeilen): string {
+    $loeschen = $anhaenge === [] ? [] : [
+        'Auf dem Server geschieht das automatisch. Diese E-Mail bitte bis dahin selbst',
+        'löschen: Die Fotos im Anhang sind eine zweite Kopie.',
+    ];
+    return implode("\r\n", [...$lines, ...sh24_foto_zeilen($anhaenge, $fehlend), ...$schlussZeilen, ...$loeschen]);
+};
+
+$anhaenge = [];
+$fehlend  = array_map('basename', $saved);
+if (!empty($config['mailFotos']) && $saved !== []) {
+    $maxFotoBytes = (int) $config['mailFotosMaxBytes'];
+    if ((string) $config['smtpHost'] === '') {
+        $maxFotoBytes = min($maxFotoBytes, SH24_FOTO_MAX_MAILFUNKTION);
+    }
+    // Die Anfrage ist gespeichert. Ein Fehler bei den Fotos darf die
+    // Benachrichtigung nicht verhindern.
+    try {
+        ['anhaenge' => $anhaenge, 'fehlend' => $fehlend] = sh24_fotos_fuer_mail($saved, $ref, $maxFotoBytes);
+    } catch (Throwable $e) {
+        error_log('[schnellhelfer24] Fotos nicht angehaengt fuer ' . $ref . ': ' . $e->getMessage());
+    }
+}
 
 /*
  * Der Umfang steht im Betreff, weil danach priorisiert wird: eine
@@ -631,28 +662,34 @@ $from = $config['from'] !== '' ? $config['from'] : $config['recipient'];
  * Subject bei, bei SMTP müssen sie im Datenteil stehen – ein gemeinsamer
  * Satz Kopfzeilen wäre für beide Wege falsch.
  */
-if ((string) $config['smtpHost'] !== '') {
-    $transport  = 'smtp';
-    $smtpResult = sendViaSmtp(
-        $config,
-        headerSafe($config['recipient']),
-        $subject,
-        $body,
-        $from,
-        (string) $config['fromName'],
-        $fields['mail'],
-        $ref
-    );
-    $sent      = $smtpResult['ok'];
-    $sendError = $smtpResult['error'];
-} else {
-    $transport = 'mail()';
+$transport = (string) $config['smtpHost'] !== '' ? 'smtp' : 'mail()';
 
+$senden = static function (array $anhaenge, array $fehlend) use ($config, $transport, $subject, $from, $fields, $ref, $mailText): array {
+    $body = $mailText($anhaenge, $fehlend);
+
+    if ($transport === 'smtp') {
+        return sendViaSmtp(
+            $config,
+            headerSafe($config['recipient']),
+            $subject,
+            $body,
+            $from,
+            (string) $config['fromName'],
+            $fields['mail'],
+            $ref,
+            $anhaenge
+        );
+    }
+
+    // Ohne Anhänge bleibt die Mail, wie sie immer war.
+    $inhalt = $anhaenge !== [] ? mimeNachricht($body, $anhaenge) : [
+        'headers' => ['Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit'],
+        'content' => $body,
+    ];
     $headers = [
         'From: ' . headerSafe($config['fromName']) . ' <' . headerSafe($from) . '>',
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
+        ...$inhalt['headers'],
         'X-Anfrage-Referenz: ' . $ref,
     ];
 
@@ -665,19 +702,37 @@ if ((string) $config['smtpHost'] !== '') {
     // Ungeprüft in die Kommandozeile von sendmail zu reichen wäre riskant.
     $envelope = filter_var($from, FILTER_VALIDATE_EMAIL) ? '-f' . $from : '';
 
-    $sent = @mail(
+    $ok = @mail(
         headerSafe($config['recipient']),
         headerSafe($subject),
-        $body,
+        $inhalt['content'],
         implode("\r\n", $headers),
         $envelope
     );
-    $sendError = $sent ? '' : 'mail() hat die Nachricht nicht uebernommen';
+    return ['ok' => $ok, 'error' => $ok ? '' : 'mail() hat die Nachricht nicht uebernommen'];
+};
+
+['ok' => $sent, 'error' => $sendError] = $senden($anhaenge, $fehlend);
+
+/*
+ * Lieber eine Mail ohne Fotos als keine Mail. Ein zweiter Versuch lohnt nur,
+ * wenn die Größe schuld sein kann: Bei falschem Passwort oder nicht
+ * erreichbarem Server scheitert er genauso und lässt die Kundschaft warten.
+ * Hat der Server die erste Mail doch noch angenommen, kommt sie doppelt an;
+ * das ist der kleinere Schaden.
+ */
+if (!$sent && $anhaenge !== []
+    && ($transport === 'mail()' || preg_match('/^(Annahme|Uebertragung):/', $sendError) === 1)) {
+    $record['mailFotosFehler'] = $sendError;
+    $anhaenge = [];
+    $fehlend  = array_map('basename', $saved);
+    ['ok' => $sent, 'error' => $sendError] = $senden($anhaenge, $fehlend);
 }
 
 // Empfang ist bereits gespeichert. Den Benachrichtigungsstatus anschließend aktualisieren.
 $record['mailVersand'] = $sent ? 'ok' : 'fehlgeschlagen';
 $record['mailWeg'] = $transport;
+$record['mailFotos'] = $sent ? count($anhaenge) : 0;
 if ($sendError !== '') { $record['mailFehler'] = $sendError; }
 if ($fromKorrigiert !== '') { $record['mailHinweis'] = $fromKorrigiert; }
 $statusJson = json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);

@@ -1,5 +1,19 @@
 # Entscheidungsprotokoll
 
+## E-019 · Fotos hängen verkleinert an der Anfrage-Mail (30.12.2026)
+
+Vorgabe des Betreibers vom 30.12.2026: Die Fotos einer Anfrage sollen direkt an der Mail hängen, statt nur auf dem Server zu liegen.
+
+**Kopien statt Originale.** Höchstens 1600 Pixel, JPEG. Zwölf Handyfotos haben leicht 50 MB; das nimmt kaum ein Mailserver an und füllt ein Postfach mit 1 GB nach rund zwanzig Anfragen. Ein volles Postfach verliert die nächste Anfrage. Nebenbei fallen die Metadaten weg, darunter der Aufnahmeort. Nicht verkleinerbare Bilder (HEIC) hängen im Original an, solange Platz ist.
+
+**Die Mail geht immer raus.** Erst speichern, dann senden bleibt. Scheitert der Versand an einer Stelle, an der die Größe schuld sein kann, folgt genau ein Versuch ohne Fotos. Bei falschem Passwort oder nicht erreichbarem Server gibt es keinen zweiten: Er scheitert genauso, und die Kundschaft wartet. Hat der Server die erste Mail doch noch angenommen, kommt sie doppelt an; das ist hingenommen.
+
+**Verworfen.** Ein Link zum Foto auf dem Server: Er bräuchte eine neue, von außen erreichbare Adresse für Wohnungsfotos samt Anmeldung. Eine zweite Mail nur mit Fotos: Sie trennt, was zusammengehört, und kann einzeln im Spam landen. Eine Mailbibliothek: Text und Anhang brauchen rund vierzig Zeilen.
+
+**Preis der Lösung.** Die Fotos liegen jetzt an zwei Orten. Den Server räumt das Formular nach 90 Tagen auf, das Postfach nicht. Jede Mail nennt deshalb das Datum, bis zu dem sie zu löschen ist.
+
+**Vier Hüte.** Staff: kein Foto geht unbemerkt verloren, jedes steht im Text als angehängt oder nicht angehängt. Architektur: eigene Datei `lib/fotos.php`, ein gemeinsamer Aufbau für SMTP und `mail()`, keine neue Abhängigkeit. Daten: kein neues Feld und kein neuer Empfänger, aber eine zweite Kopie; § 5 und § 8 der Datenschutzerklärung nennen sie. QA: Selbsttests mit erzeugten Bildern über beide Versandwege, darunter Drehung, Speichergrenze, Größenablehnung und eingeschleuste Kopfzeilen. Die Zustellung selbst ist damit nicht belegt (MAIL-2026-01).
+
 ## E-018 · Einsatzgebiet: 120 Kilometer jede Größe, darüber nur Großaufträge (30.12.2026)
 
 Vorgabe des Betreibers vom 30.12.2026: im Umkreis von 120 km um Berlin alle Aufträge, weiter entfernt nur Großaufträge; alle offenen Seiten fertigstellen. Damit ist die Bedingung aus § F des Trackers („tatsächliches Einsatzgebiet bestätigt“) erfüllt.

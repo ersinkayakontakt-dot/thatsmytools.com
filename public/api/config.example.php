@@ -53,6 +53,12 @@ return [
     // Muss mit der Angabe in der Datenschutzerklärung übereinstimmen.
     'retentionDays' => 90,
 
+    // Fotos an der Anfrage-Mail (MAIL-2026-02). Standard: verkleinerte
+    // Kopien hängen an, zusammen höchstens 12 MB, über mail() höchstens 7 MB.
+    // Sie liegen damit auch im Postfach und müssen dort nach derselben Frist
+    // von Hand gelöscht werden. Abschalten:
+    // 'mailFotos' => false,
+
     /* ---------------------------------------------------------------- */
     /* Versandweg                                                        */
     /* ---------------------------------------------------------------- */
@@ -108,6 +114,8 @@ return [
      *      "mailWeg" muss "smtp" sein, "mailVersand" muss "ok" sein.
      *      Steht dort "mailFehler", nennt der Text den Schritt, der
      *      gescheitert ist (Anmeldung, Verbindung, RCPT TO …).
+     *      "mailFotos" zählt die angehängten Fotos. "mailFotosFehler"
+     *      heißt: Mit Fotos ging die Mail nicht raus, ohne schon.
      *   3. In der angekommenen Mail den Kopf anzeigen lassen und
      *      kontrollieren, dass SPF und DKIM auf "pass" stehen.
      */

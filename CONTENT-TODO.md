@@ -1,5 +1,13 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## Fertig, wartet auf Freigabe · MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
+
+Anlass: Der Betreiber fand die Fotos einer Anfrage nur über den Dateimanager. Neu (E-019): Kopien mit höchstens 1600 Pixeln hängen an der Mail, die Originale bleiben auf dem Server. Zusammen höchstens 12 MB, über `mail()` 7 MB; was nicht passt, nennt die Mail als „NICHT im Anhang“. Nimmt der Mailserver die Mail mit Fotos nicht an, geht sie sofort ohne Fotos raus. Die JSON-Ablage hält `mailFotos` und gegebenenfalls `mailFotosFehler` fest. Abschalten mit `'mailFotos' => false` in `sh24-config.php`.
+
+Datenschutzerklärung: § 5 nennt die Kopie im Postfach und deren Löschung, § 8 den Mailanbieter (vorher Platzhalter).
+
+**Offen beim Betreiber:** Anfrage-Mails mit Fotos spätestens nach 90 Tagen löschen, das Datum steht in jeder Mail. SMTP-Zugang eintragen (MAIL-2026-01), sonst landen auch diese Mails im Spam. Das Postfach fasst 1 GB; bei zwölf Fotos kommen je Anfrage etwa 5 bis 10 MB dazu.
+
 ## Shipped (live) · REGION-2026-01 · Umland bis 120 km und Großaufträge darüber, 30.12.2026
 
 Vorgabe des Betreibers: bis 120 km um Berlin jede Auftragsgröße, darüber nur Großaufträge (E-018). Neu: 15 Ortsseiten (`src/data/additionalTowns.ts`), vier Leistungsseiten (`src/data/additionalServices.ts`: Fernumzug, Großaufträge über 120 km, Dachboden, Möbeltransport), Übersicht `/brandenburg/` neu geschrieben. Die Regel steht jetzt auch in Startseite, Berlin, Kontakt, Leistungen, Über uns, Footer, llms.txt und MCP-Daten. Ortsseiten öffnen das Formular mit eingetragenem Ort, Umzug und Transport fragen nach der Zieladresse. Quellen: docs/QUELLEN-ORTSSEITEN.md.
@@ -562,7 +570,8 @@ Anfragen, die still verschwinden.
   - AV-Vertrag nach Art. 28 DSGVO tatsächlich abschließen (in hPanel
     verfügbar) – die Erklärung behauptet ihn bereits
   - Speicherdauer der Logfiles beim Hoster erfragen und eintragen
-  - E-Mail-Anbieter, über den Anfragen empfangen werden
+  - ~~E-Mail-Anbieter~~ ✅ Hostinger, geprüft 30.12.2026 (MX-Einträge, aktives
+    Postfach, keine Weiterleitung). Bei Umzug des Postfachs § 8 anpassen
   - ~~konkrete Löschfristen~~ ✅ festgelegt: Anfragen 6 Monate nach dem
     letzten Kontakt, Fotos 90 Tage nach dem Upload. Die 90 Tage stimmen mit
     `retentionDays => 90` in `public/api/anfrage.php` überein – bei Änderung

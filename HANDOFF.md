@@ -1,3 +1,7 @@
+# Wartet auf Freigabe: MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
+
+Verkleinerte Kopien im Anhang, Originale weiter in `sh24-daten/` (E-019). Neue Datei `public/api/lib/fotos.php`, Datenschutzerklärung § 5 und § 8 angepasst. Noch nicht auf `hostinger-live`. Nach dem Deployment bei der ersten echten Anfrage mit Fotos `mailFotos` in der JSON-Ablage prüfen. Der Spam-Befund MAIL-2026-01 bleibt offen: Ohne SMTP-Zugang geht auch die Mail mit Fotos über `mail()`.
+
 # Live seit 30.12.2026: REGION-2026-01, Quelle 5a352a8, hostinger-live eb28d09
 
 15 Ortsseiten, vier Leistungsseiten, neue Umland-Übersicht und die Einsatzregel auf allen Kernseiten (E-018, Quellen in docs/QUELLEN-ORTSSEITEN.md). 91/83 Seiten, 0 Fehler, 2 begründete Hinweise. Live geprüft: 83 Adressen bytegleich mit dem Build, `sh24-daten/` unverändert, IndexNow mit 78 Adressen angenommen. Offen: neue Seiten in der Search Console einreichen, Google-Profil angleichen.
@@ -285,7 +289,7 @@ belastbaren Preisdaten vorliegen.
   Prüffunktion über nichts und meldet folgenlos „in Ordnung".
 
   Wer `public/api/lib/smtp.php` anfasst, führt
-  `npm run audit:mail:selftest` aus – 14 Fälle, die ein echtes
+  `npm run audit:mail:selftest` aus – 19 Fälle, die ein echtes
   SMTP-Gespräch gegen einen Testserver fahren. Ebenfalls nicht optional:
   Ein Fehler im Versand äußert sich als „die Mail kommt nicht an", also
   als genau das Symptom, das dieser Code beheben soll. Dazu
@@ -500,7 +504,7 @@ Diese brauchen eine Antwort vom Betreiber, nicht Recherche:
   dass Anfragen per Mail ankommen. Der SMTP-Block in `config.local.php`
   steht damit auf dem Server.
 - AV-Vertrag mit Hostinger nach Art. 28 DSGVO abgeschlossen?
-- Logfile-Speicherdauer beim Hoster, E-Mail-Anbieter für Anfragen
+- Logfile-Speicherdauer beim Hoster
 - USt-IdNr., Steuernummer oder Kleinunternehmerregelung nach § 19 UStG
 - Echte Erreichbarkeitszeiten (`openingHours` steht auf Platzhaltern)
 - Fahrzeuge über 3,5 t? Dann Erlaubnis nach § 3 GüKG ins Impressum

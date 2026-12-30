@@ -19,10 +19,9 @@
  * lassen – und prüft damit nichts.
  *
  * WARUM OHNE FREMDBIBLIOTHEK:
- * Das Projekt hat genau eine Abhängigkeit. Für eine reine Textmail ohne
- * Anhänge sind es rund hundert Zeilen. Die Wohnungsfotos hängen nicht an
- * der Mail, sie liegen auf dem Server – deshalb wird kein mehrteiliger
- * MIME-Aufbau gebraucht.
+ * Das Projekt hat genau eine Abhängigkeit. Gebraucht werden nur Text und
+ * angehängte Fotos (MAIL-2026-02), dafür genügt der kleine Aufbau in
+ * `mimeNachricht()`. Kein HTML, keine eingebetteten Bilder.
  *
  * VORAUSSETZUNG: PHP 8.0 oder neuer.
  */
@@ -46,6 +45,63 @@ function mimeHeader(string $value): string
     return preg_match('/^[\x20-\x7E]*$/', $value) === 1
         ? $value
         : '=?UTF-8?B?' . base64_encode($value) . '?=';
+}
+
+/**
+ * Baut Kopfzeilen und Inhalt der Nachricht, mit oder ohne Anhänge.
+ *
+ * base64 statt 8bit aus zwei Gründen: SMTP erlaubt höchstens 998 Zeichen je
+ * Zeile, und eine lange Beschreibung hat keine Zeilenumbrüche. Ein Umbruch
+ * nach Bytes würde Umlaute zerreißen. Der base64-Zeichenvorrat enthält
+ * außerdem weder Punkt noch Bindestrich: Ein versehentlicher Schlusspunkt
+ * oder eine Trennzeile mitten im Foto sind damit ausgeschlossen.
+ *
+ * @param list<array{name: string, type: string, data: string}> $anhaenge
+ * @return array{headers: list<string>, content: string}
+ */
+function mimeNachricht(string $body, array $anhaenge = []): array
+{
+    $kodiert = static fn(string $daten): string => rtrim(chunk_split(base64_encode($daten), 76, "\r\n"), "\r\n");
+    $text    = ['Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64'];
+
+    if ($anhaenge === []) {
+        return ['headers' => $text, 'content' => $kodiert($body)];
+    }
+
+    $trenner = 'sh24-' . bin2hex(random_bytes(16));
+    $content = '--' . $trenner . "\r\n" . implode("\r\n", $text) . "\r\n\r\n" . $kodiert($body) . "\r\n";
+    foreach ($anhaenge as $anhang) {
+        // Name und Typ erzeugt der Server selbst. Trotzdem nur harmlose
+        // Zeichen durchlassen: Beides steht in einer Kopfzeile.
+        $name = preg_replace('/[^A-Za-z0-9._-]/', '_', $anhang['name']);
+        $typ  = preg_match('#^[a-z]+/[a-z0-9.+-]+$#', $anhang['type']) === 1 ? $anhang['type'] : 'application/octet-stream';
+        $content .= '--' . $trenner . "\r\n"
+            . 'Content-Type: ' . $typ . '; name="' . $name . "\"\r\n"
+            . "Content-Transfer-Encoding: base64\r\n"
+            . 'Content-Disposition: attachment; filename="' . $name . "\"\r\n\r\n"
+            . $kodiert($anhang['data']) . "\r\n";
+    }
+    return [
+        'headers' => ['Content-Type: multipart/mixed; boundary="' . $trenner . '"'],
+        'content' => $content . '--' . $trenner . '--',
+    ];
+}
+
+/**
+ * Schreibt alles auf die Verbindung. Ein einzelnes fwrite() darf bei einer
+ * Netzverbindung weniger schreiben als verlangt; bei einer Mail mit Fotos
+ * käme dann nur ein Teil an.
+ */
+function smtpSchreiben($socket, string $daten): bool
+{
+    $laenge = strlen($daten);
+    for ($pos = 0; $pos < $laenge; $pos += $geschrieben) {
+        $geschrieben = @fwrite($socket, substr($daten, $pos, 65536));
+        if ($geschrieben === false || $geschrieben === 0) {
+            return false;
+        }
+    }
+    return true;
 }
 
 /**
@@ -89,11 +145,11 @@ function smtpCommand($socket, string $command, string $expected, string $step, s
 /**
  * Verschickt die Benachrichtigung über einen authentifizierten SMTP-Server.
  *
- * Bewusst ohne Fremdbibliothek: Das Projekt hat eine einzige Abhängigkeit,
- * und für eine reine Textmail ohne Anhänge sind es rund hundert Zeilen.
- * Die Fotos hängen nicht an der Mail, sie liegen auf dem Server – deshalb
- * wird hier kein mehrteiliger MIME-Aufbau gebraucht.
+ * Der Fehlertext beginnt mit dem Schritt. 'Uebertragung' und 'Annahme' sind
+ * die beiden, an denen die Größe der Nachricht schuld sein kann; nur dort
+ * lohnt ein zweiter Versuch ohne Anhänge.
  *
+ * @param list<array{name: string, type: string, data: string}> $anhaenge
  * @return array{ok: bool, error: string}
  */
 function sendViaSmtp(
@@ -104,7 +160,8 @@ function sendViaSmtp(
     string $fromAddress,
     string $fromName,
     string $replyTo,
-    string $ref
+    string $ref,
+    array $anhaenge = []
 ): array {
     $error   = '';
     $timeout = max(5, (int) $config['smtpTimeout']);
@@ -176,32 +233,32 @@ function sendViaSmtp(
     }
 
     if ($ok) {
-        $headers = [
+        $nachricht = mimeNachricht($body, $anhaenge);
+        $headers   = [
             'Date: ' . date('r'),
             'Message-ID: <' . headerSafe($ref) . '@' . $host . '>',
             'From: ' . mimeHeader($fromName) . ' <' . $fromAddress . '>',
             'To: <' . $to . '>',
             'Subject: ' . mimeHeader($subject),
             'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: base64',
+            ...$nachricht['headers'],
             'X-Anfrage-Referenz: ' . headerSafe($ref),
         ];
         if ($replyTo !== '') {
             $headers[] = 'Reply-To: <' . headerSafe($replyTo) . '>';
         }
 
-        /*
-         * base64 statt 8bit aus zwei Gründen: SMTP erlaubt höchstens 998
-         * Zeichen je Zeile, und eine lange Beschreibung hat keine
-         * Zeilenumbrüche. Ein Umbruch nach Bytes würde Umlaute zerreißen.
-         * Der base64-Zeichenvorrat enthält außerdem keinen Punkt, deshalb
-         * ist kein Schutz vor einem versehentlichen Schlusspunkt nötig.
-         */
-        $message = implode("\r\n", $headers) . "\r\n\r\n"
-            . rtrim(chunk_split(base64_encode($body), 76, "\r\n"), "\r\n");
+        $ok = smtpSchreiben($socket, implode("\r\n", $headers) . "\r\n\r\n" . $nachricht['content'] . "\r\n.\r\n");
+        if (!$ok) {
+            $error = 'Uebertragung: Verbindung beim Senden abgebrochen';
+        }
+    }
 
-        fwrite($socket, $message . "\r\n.\r\n");
+    if ($ok) {
+        // Anhänge prüft der Mailserver auf Schadcode, bevor er antwortet.
+        if ($anhaenge !== []) {
+            stream_set_timeout($socket, max($timeout, 30));
+        }
         $ok = smtpCommand($socket, '', '250', 'Annahme', $error);
     }
 

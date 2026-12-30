@@ -29,6 +29,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { writeFileSync, rmSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { randomBytes } from 'node:crypto';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -184,10 +185,11 @@ declare(strict_types=1);
 require_once ${JSON.stringify(smtpLib)};
 $input = json_decode(file_get_contents(${JSON.stringify(payload)}), true);
 $m = $input['mail'];
+$anhaenge = array_map(static fn($a) => ['data' => base64_decode($a['data'])] + $a, $m['anhaenge']);
 $result = sendViaSmtp(
     $input['config'],
     $m['to'], $m['subject'], $m['body'],
-    $m['from'], $m['fromName'], $m['replyTo'], $m['ref']
+    $m['from'], $m['fromName'], $m['replyTo'], $m['ref'], $anhaenge
 );
 echo json_encode($result);
 `,
@@ -219,6 +221,7 @@ const nachricht = (overrides = {}) => ({
   fromName: 'Schnellhelfer24 Website',
   replyTo: '',
   ref: 'REF123',
+  anhaenge: [],
   ...overrides,
 });
 
@@ -252,9 +255,27 @@ function bodyText(transcript) {
   return Buffer.from(teil.slice(leer + 1).join(''), 'base64').toString('utf8');
 }
 
+/** Zufallsbytes als Anhang, wie ein Foto aus Sicht des Versands. */
+const anhang = (name, groesse) => ({ name, type: 'image/jpeg', data: randomBytes(groesse).toString('base64') });
+
+/** Zerlegt den Datenteil an der Trennzeile in seine Teile. */
+function teile(transcript) {
+  const zeilen = datenteil(transcript);
+  const trenner = kopfzeile(transcript, 'Content-Type').match(/^Content-Type: multipart\/mixed; boundary="([^"]+)"$/)?.[1];
+  if (!trenner || zeilen.at(-1) !== '--' + trenner + '--') return null;
+  const grenzen = zeilen.flatMap((l, i) => (l.startsWith('--' + trenner) ? [i] : []));
+  return grenzen.slice(0, -1).map((start, i) => {
+    const teil = zeilen.slice(start + 1, grenzen[i + 1]);
+    const leer = teil.indexOf('');
+    return { kopf: teil.slice(0, leer), daten: Buffer.from(teil.slice(leer + 1).join(''), 'base64') };
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Die Fälle                                                           */
 /* ------------------------------------------------------------------ */
+
+const FOTOS = [anhang('SH-1-01.jpg', 1), anhang('SH-1-02.jpg', 700_000), anhang('SH-1-03.jpg', 5_000_001)];
 
 const CASES = [
   {
@@ -377,6 +398,47 @@ const CASES = [
     },
   },
   {
+    name: 'Fotos kommen bytegleich an, der Text davor bleibt lesbar',
+    server: {},
+    mail: () => nachricht({ body: 'Größe: 3 Zimmer', anhaenge: FOTOS }),
+    check: (result, transcript) => {
+      if (!result.ok) return 'ok war false, Fehler: ' + result.error;
+      const alle = teile(transcript);
+      if (alle?.length !== 4) return 'erwartet 4 Teile, gefunden ' + alle?.length;
+      if (alle[0].daten.toString('utf8') !== 'Größe: 3 Zimmer') return 'Text beschädigt';
+      for (const [i, foto] of FOTOS.entries()) {
+        const { kopf, daten } = alle[i + 1];
+        if (!daten.equals(Buffer.from(foto.data, 'base64'))) return foto.name + ' ist nicht bytegleich';
+        if (!kopf.includes(`Content-Disposition: attachment; filename="${foto.name}"`)) return 'Dateiname fehlt: ' + foto.name;
+        if (!kopf.includes(`Content-Type: image/jpeg; name="${foto.name}"`)) return 'Bildtyp fehlt: ' + foto.name;
+      }
+      return datenteil(transcript).some((l) => l.length > 998) ? 'Zeile zu lang' : '';
+    },
+  },
+  {
+    name: 'ohne Fotos bleibt es eine einfache Textmail',
+    server: {},
+    mail: () => nachricht(),
+    check: (_result, transcript) =>
+      kopfzeile(transcript, 'Content-Type') === 'Content-Type: text/plain; charset=UTF-8' ? '' : 'unerwartet mehrteilig',
+  },
+  {
+    name: 'Dateiname kann keine Kopfzeile einschleusen',
+    server: {},
+    mail: () => nachricht({ anhaenge: [{ ...anhang('a"\r\nBcc: fremd@example.com\r\n.jpg', 10), type: 'image/jpeg\r\nX-Boese: 1' }] }),
+    check: (_result, transcript) => {
+      const kopf = teile(transcript)?.[1]?.kopf ?? [];
+      if (kopf.length !== 3) return 'erwartet 3 Kopfzeilen, gefunden ' + kopf.length;
+      return kopf[0].startsWith('Content-Type: application/octet-stream; name="a___Bcc') ? '' : 'unerwartet: ' + kopf[0];
+    },
+  },
+  {
+    name: 'zu große Mail wird mit dem Schritt gemeldet, der den zweiten Versuch auslöst',
+    server: { overrides: { '.': '552 Nachricht zu gross' } },
+    mail: () => nachricht({ anhaenge: FOTOS }),
+    check: (result) => (!result.ok && result.error.startsWith('Annahme: 552') ? '' : 'unerwartet: ' + JSON.stringify(result)),
+  },
+  {
     name: 'PASSWORT-LECK: Zugangsdaten stehen nie im Fehlertext',
     server: { auth: '535 Anmeldung fehlgeschlagen' },
     mail: () => nachricht(),
@@ -475,7 +537,16 @@ for (const testCase of CASES_OHNE_SERVER) {
 
 rmSync(tmpDir, { recursive: true, force: true });
 
-const gesamt = CASES.length + CASES_OHNE_SERVER.length;
+/* Verkleinern, Drehen und Auswählen der Fotos läuft ohne Mailserver. Die
+   Schalter braucht nur die Windows-Installation, unter Linux ist GD geladen. */
+console.log('\nFotos für die Mail (public/api/lib/fotos.php)');
+const binary = spawnSync(php, ['-r', 'echo PHP_BINARY;'], { encoding: 'utf8' }).stdout.trim();
+const windows = ['-d', 'extension_dir=' + join(dirname(binary), 'ext'), ...['mbstring', 'exif', 'gd'].flatMap((e) => ['-d', 'extension=' + e])];
+const fotos = spawnSync(php, [...(process.platform === 'win32' ? windows : []), join(here, 'fotos-selftest.php')], { stdio: 'inherit' });
+if (fotos.status === 0) passed += 1;
+else failed += 1;
+
+const gesamt = CASES.length + CASES_OHNE_SERVER.length + 1;
 console.log('');
 console.log('='.repeat(66));
 console.log(`  ${passed} von ${gesamt} Fällen bestanden.`);

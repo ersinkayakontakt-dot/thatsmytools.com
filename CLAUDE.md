@@ -129,7 +129,8 @@ hinweg. Sprunglinks innerhalb einer Seite (`#…`) zählt der Linkgraph nicht.
 |---|---|
 | Prüfregeln oder Ereignisnamen | `npm run seo:selftest` (20 Verletzungen) und `npm run seo:events` |
 | `src/data/serviceAreas.ts` | `npm run audit:plz:selftest` (13 Gegenbeispiele + Gegenprobe) |
-| `public/api/lib/smtp.php` | `npm run audit:mail:selftest` (14 Fälle, echtes SMTP-Gespräch) |
+| `public/api/lib/smtp.php` | `npm run audit:mail:selftest` (19 Fälle, echtes SMTP-Gespräch) und `audit:request:selftest` |
+| `public/api/lib/fotos.php` (Fotos an der Mail) | dieselben beiden Selbsttests; braucht PHP mit GD und EXIF |
 | `public/api/lib/nachfrage.php`, `betrieb.php`, `src/data/requestSignals.ts` | `npm run audit:demand:selftest` (Listenabgleich TS/PHP, Einheitsfälle, Integration mit Anmeldung/CSRF) |
 | `public/api/lib/config.php` | `npm run audit:config:selftest` (6 Fälle, Suchreihenfolge und „Deploy löscht die alte Datei“) |
 | `public/api/mcp.php`, `src/lib/agentInfo.ts` | `npm run audit:mcp:selftest` (14 Fälle, echter PHP-Server) |
@@ -175,6 +176,10 @@ genannten Stellen an.
   `api/_storage/` wird bei jedem Push auf `hostinger-live` geleert.
 - **Löschfrist** der Uploads: `retentionDays` (90). Muss mit der Angabe in
   `datenschutz.astro` übereinstimmen.
+- **Fotos hängen verkleinert an der Anfrage-Mail** (E-019) und liegen damit
+  auch im Postfach. Dort löscht sie kein Programm, das muss der Betreiber tun.
+  Ein Foto darf den Mailversand nie verhindern: Scheitert die Mail an den
+  Anhängen, geht sie ohne sie raus.
 - **Konfiguration** enthält seit dem SMTP-Versand ein Passwort. Niemals
   einchecken, auf dem Server Rechte 600. Seit 28.09.2026 (OPS-2026-01) sucht
   `public/api/lib/config.php` zuerst `sh24-config.php` **oberhalb** von
