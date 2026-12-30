@@ -115,10 +115,11 @@ ErrorDocument 404 /404.html
   # Hinweise für Agenten (E-017)
   # -------------------------------------------------------------------
   # Link-Kopfzeile nach RFC 8288: llms.txt beschreibt die ganze Website,
-  # der Verweis stimmt deshalb auf jeder Seite.
+  # der Verweis stimmt deshalb auf jeder Seite. Ohne innere Anführungszeichen:
+  # LiteSpeed gibt \" mit Backslash aus (live gemessen am 30.12.2026).
   # Vary, weil die Startseite je nach Accept-Kopf HTML oder Markdown ist.
   <FilesMatch "^index\.html$">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link "</llms.txt>; rel=describedby"
     Header merge Vary "Accept"
   </FilesMatch>
 
@@ -126,7 +127,7 @@ ErrorDocument 404 /404.html
   # no-store: Ein CDN, das Vary nicht beachtet, könnte sie sonst Menschen
   # zeigen. Canonical statt noindex, weil beides sonst für "/" gälte.
   <FilesMatch "^index\.md$">
-    Header set Link "<https://schnellhelfer24.de/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link "<https://schnellhelfer24.de/>; rel=canonical, </llms.txt>; rel=describedby"
     Header merge Vary "Accept"
     Header set Cache-Control "private, no-store"
   </FilesMatch>
@@ -236,7 +237,8 @@ ErrorDocument 404 /404.html
   AddType image/avif .avif
   AddType image/webp .webp
   AddType application/manifest+json .webmanifest
-  AddType "text/markdown; charset=UTF-8" .md
+  # Ohne charset: LiteSpeed ergänzt UTF-8 selbst, sonst stünde es doppelt.
+  AddType text/markdown .md
 </IfModule>
 
 # ---------------------------------------------------------------------
