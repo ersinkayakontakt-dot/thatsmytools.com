@@ -14,6 +14,7 @@
  *   - Sitemap-Einträge, die auf noindex-Seiten zeigen
  *   - fehlende oder zu lange Meta-Angaben
  *   - Bilder ohne Alternativtext
+ *   - Agentenzugang: Markdown-Startseite, MCP Server Card, WebMCP-Formular
  *
  * Aufruf:
  *   npm run build && npm run audit:build
@@ -185,7 +186,45 @@ if (!existsSync(robotsFile)) {
       if (canCrawl(txt, agent, path)) add('error', '/robots.txt', agent + ' darf internen Pfad crawlen: ' + path);
     }
   }
+  for (const group of txt.split(/^User-agent:/m).slice(1)) {
+    if (/^Allow: \/$/m.test(group) && !/^Content-Signal: \S+=\S/m.test(group)) {
+      add('error', '/robots.txt', 'Content-Signal fehlt in der Gruppe ' + group.split('\n')[0].trim());
+    }
+  }
+}
 
+/* ------------------------------------------- Agentenzugang (E-017) */
+
+const home = pages.find((p) => p.url === '/');
+const readDist = (path) => {
+  const file = join(dist, path);
+  if (existsSync(file)) return readFileSync(file, 'utf8');
+  add('error', '/' + path, 'Datei fehlt');
+  return null;
+};
+
+const markdown = readDist('index.md');
+if (markdown !== null) {
+  for (const m of markdown.matchAll(/\]\((https:\/\/schnellhelfer24\.de)?(\/[^)?#]*)/g)) {
+    if (!m[1]) add('error', '/index.md', `relativer Link: ${m[2]}`);
+    else if (!known.has(m[2])) add('error', '/index.md', `Link ins Leere: ${m[2]}`);
+  }
+}
+if (home && !/<form[^>]*\stoolname="[^"]+"[^>]*\stooldescription="[^"]+"/.test(home.html)) {
+  add('error', '/', 'Startseitenformular ohne toolname/tooldescription (WebMCP)');
+}
+
+const cardFile = '.well-known/mcp/server-card.json';
+const card = JSON.parse(readDist(cardFile) ?? 'null');
+const mcp = JSON.parse(readDist('api/mcp-daten.json') ?? 'null');
+if (card && mcp) {
+  const endpoint = card.remotes?.[0]?.url ?? '';
+  if (!endpoint.startsWith(SITE + '/') || !known.has(endpoint.slice(SITE.length))) {
+    add('error', '/' + cardFile, `beschreibt einen Server, den es nicht gibt: ${endpoint || '(kein Endpunkt)'}`);
+  }
+  if (card.name !== mcp.serverInfo.name || card.version !== mcp.serverInfo.version) {
+    add('error', '/' + cardFile, 'Name oder Version weicht vom MCP-Server ab');
+  }
 }
 
 /* ----------------------------------------------- Bilder und Schema */

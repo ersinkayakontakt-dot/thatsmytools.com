@@ -14,10 +14,17 @@ if (!image) throw new Error('Startseitenmotiv fehlt in der Bild-Registry.');
       <p class="hero__place"><span aria-hidden="true">●</span> Berlin &amp; Umland · persönlich anfragen</p>
       <h1 id="hero-title">Hilfe fürs <em>Zuhause.</em> <span>Direkt in Berlin.</span></h1>
       <p class="hero__sub">Möbel aufbauen, Räume verändern oder eine Wohnung auflösen: Sie erzählen uns, was ansteht. Wir helfen Ihnen, den nächsten Schritt zu klären.</p>
-      <form class="project-start" action="/angebot-anfragen/" method="get">
+      {/* toolname/tooldescription: WebMCP, macht das Formular für Agenten im Browser aufrufbar (E-017). */}
+      <form
+        class="project-start"
+        action="/angebot-anfragen/"
+        method="get"
+        toolname="anfrage_starten"
+        tooldescription="Öffnet das Anfrageformular von Schnellhelfer24 mit der gewählten Leistung. Dabei wird noch nichts übermittelt: Angaben zum Vorhaben, Kontaktdaten und das Absenden folgen erst dort."
+      >
         <label for="home-service">Wobei können wir helfen?</label>
         <div class="project-start__row">
-          <select id="home-service" name="leistung">
+          <select id="home-service" name="leistung" toolparamdescription="Gewünschte Leistung. Leer lassen, wenn erst Beratung nötig ist.">
             <option value="">Ich brauche noch Beratung</option>
             {publishedCategories.map(category => <optgroup label={category.title}>{publishedServices.filter(service => category.services.includes(service.slug)).map(service => <option value={service.slug}>{service.navLabel}</option>)}</optgroup>)}
           </select>

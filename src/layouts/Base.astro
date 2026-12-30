@@ -103,6 +103,7 @@ const ogImageUrl = absoluteUrl(ogImage ?? (seoEntry ? ogImageFor(seoEntry) : '/o
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {path === '/' && <link rel="alternate" type="text/markdown" href="/index.md" />}
 
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
 

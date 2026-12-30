@@ -25,8 +25,13 @@ import { site } from '../config/site';
  * Dieselbe Unterscheidung gilt sinngemäß für andere Anbieter:
  * Suchbots erlaubt, Trainingsbots gesperrt, solange nichts anderes
  * entschieden wurde.
+ *
+ * Content-Signal sagt dasselbe über die Verwendung der Inhalte: für die
+ * Suche ja, für Modelltraining nein. Eine eigene Botgruppe erbt nichts von
+ * der Stern-Gruppe, deshalb steht die Zeile in jeder erlaubten Gruppe.
  */
 export const GET: APIRoute = () => {
+  const contentSignal = 'Content-Signal: search=yes, ai-train=no';
   const privateRules = 'Disallow: /api/\nDisallow: /anfrage-erhalten/\nDisallow: /*?fehler=\nDisallow: /*?grund=';
   const body = `# robots.txt für ${site.domain}
 
@@ -34,6 +39,7 @@ export const GET: APIRoute = () => {
 # Klassische Suchmaschinen
 # ------------------------------------------------------------------
 User-agent: *
+${contentSignal}
 Allow: /
 
 # Endpunkte und Laufzeitdaten gehören nicht in den Index
@@ -50,35 +56,42 @@ Disallow: /*?grund=
 
 # ChatGPT Search: soll die Seite finden und als Quelle nennen können
 User-agent: OAI-SearchBot
+${contentSignal}
 Allow: /
 ${privateRules}
 
 # Abruf im Auftrag eines Menschen im Gespräch
 User-agent: ChatGPT-User
+${contentSignal}
 Allow: /
 ${privateRules}
 
 # Perplexity
 User-agent: PerplexityBot
+${contentSignal}
 Allow: /
 ${privateRules}
 
 # Claude: Suchindex und Abruf im Auftrag eines Menschen
 User-agent: Claude-SearchBot
+${contentSignal}
 Allow: /
 ${privateRules}
 
 User-agent: Claude-User
+${contentSignal}
 Allow: /
 ${privateRules}
 
 # DuckDuckGo-Antworten
 User-agent: DuckAssistBot
+${contentSignal}
 Allow: /
 ${privateRules}
 
 # Apple-Suche / Siri
 User-agent: Applebot
+${contentSignal}
 Allow: /
 ${privateRules}
 

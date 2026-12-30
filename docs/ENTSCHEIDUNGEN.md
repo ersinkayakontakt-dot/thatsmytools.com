@@ -1,5 +1,19 @@
 # Entscheidungsprotokoll
 
+## E-017 · Zugang für KI-Agenten: lesender MCP-Server, Markdown-Startseite, WebMCP-Formular (30.12.2026)
+
+Auftrag: Punkte des Hostinger-Scans „Agent Readiness“ beheben (Stand vorher 80/100). Umgesetzt ist nur, was es tatsächlich gibt.
+
+**MCP-Server statt bloßer Server Card.** Eine Card ohne Server wäre eine erfundene Angabe. Deshalb gibt es `public/api/mcp.php`: drei lesende Werkzeuge (Unternehmen, Leistungsliste, Leistungsdetails), zustandslos, eine JSON-Antwort je POST. Inhalte und Werkzeuge stehen nur in `src/lib/agentInfo.ts`; der Build schreibt daraus `/api/mcp-daten.json` (für PHP) und `/.well-known/mcp/server-card.json`. Kein Werkzeug nimmt Anfragen oder Kontaktdaten an – dafür bleibt das Formular mit Einwilligung, Zeitfalle und Rate Limiting der einzige Weg. Keine Preise, Termine oder PLZ-Zusagen.
+
+**WebMCP über das vorhandene Formular.** Das Startseitenformular trägt `toolname`/`tooldescription`. Ein eigenes `registerTool()`-Skript wurde verworfen: Es bräuchte zusätzliches JavaScript, und die Schnittstelle heißt je nach Entwurfsstand `navigator.modelContext` oder `document.modelContext`. Das Anfrageformular mit Kontaktdaten ist bewusst nicht als Werkzeug ausgezeichnet.
+
+**Markdown nur für die Startseite.** `scripts/homepage-markdown.mjs` wandelt die fertig gebaute Startseite um (Entwicklungsabhängigkeit `turndown`), damit kein Text doppelt gepflegt wird. `.htaccess` liefert sie bei `Accept: text/markdown`. `no-store`, damit ein CDN sie nie an Menschen ausliefert; Canonical statt `noindex`, weil beides unter `/` gälte.
+
+**Datenschutz.** Der MCP-Server speichert und protokolliert nichts; es bleibt bei den Server-Logfiles nach `datenschutz.astro` § 3. Kein neues Feld, kein neuer Empfänger.
+
+**Nicht geändert:** Trainingsbots bleiben gesperrt (KI-CRAWLER.md), auch wenn der Scan dafür vier Punkte abzieht. Impressum, Kontakt und Über uns waren bereits verlinkt.
+
 ## E-016 · Nachfrageregister und Übergabe zum festen Termin statt weiterer Seiten (22.10.2026)
 
 Auftrag: Wachstumsmechanismen mit überprüfbarer Hypothese. Bestandsprüfung: Die einzige echte Datenquelle sind die gespeicherten Anfragen; sie werden nicht gezählt und nie mit dem Ergebnis verbunden. Interne Suche, Abbruchmessung (aus, Rechtsprüfung), Termin- und Projektdaten existieren nicht.

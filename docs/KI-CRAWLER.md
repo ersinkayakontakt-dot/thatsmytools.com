@@ -69,6 +69,45 @@ nicht stillschweigend getroffen.
 
 ---
 
+## Content-Signal
+
+Seit 30.12.2026 steht in jeder erlaubten Gruppe:
+
+```
+Content-Signal: search=yes, ai-train=no
+```
+
+Das wiederholt die Entscheidung oben als maschinenlesbare Nutzungsangabe:
+Suche ja, Modelltraining nein. Zur Nutzung in KI-Antworten (`ai-input`) ist
+bewusst nichts angegeben, das ist eine eigene Entscheidung des Betreibers.
+`npm run audit:build` meldet eine erlaubte Gruppe ohne diese Zeile.
+
+---
+
+## Zugang für Agenten (E-017)
+
+| Adresse | Zweck | Quelle |
+|---|---|---|
+| `/` mit `Accept: text/markdown` | Startseite als Markdown (`/index.md`) | `scripts/homepage-markdown.mjs`, `public/.htaccess` § 2a |
+| `Link`-Kopfzeile | verweist auf `/llms.txt` | `public/.htaccess` § 6 |
+| `/api/mcp.php` | MCP-Server, nur lesend | `public/api/mcp.php`, Inhalte aus `src/lib/agentInfo.ts` |
+| `/.well-known/mcp/server-card.json` | beschreibt diesen Server | `src/pages/.well-known/mcp/` |
+| Startseitenformular | WebMCP-Werkzeug `anfrage_starten`, öffnet nur das Anfrageformular | `src/components/Hero.astro` |
+
+Der Ausschluss von `/api/` in der robots.txt betrifft Crawler, nicht
+MCP-Clients: Sie rufen den Endpunkt auf, weil ihn jemand eingerichtet hat.
+
+Prüfen: `npm run audit:build` und `npm run audit:mcp:selftest`. Die Regeln in
+der `.htaccess` lassen sich nur auf dem Server abschließend prüfen:
+
+```bash
+curl -sI https://schnellhelfer24.de/ | grep -i '^link:'
+curl -sI -H 'Accept: text/markdown' https://schnellhelfer24.de/ | grep -i '^content-type'
+curl -sI -H 'Accept: text/html' https://schnellhelfer24.de/ | grep -i '^content-type'
+```
+
+---
+
 ## Was robots.txt nicht leistet
 
 - Sie ist **keine Zugriffssperre**. Ein Bot, der sie ignoriert, wird nicht

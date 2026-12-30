@@ -48,6 +48,22 @@ const CASES = [
     break: (dir) => patch(join(dir, 'robots.txt'), txt => txt.replace(/User-agent: OAI-SearchBot[\s\S]*?(?=User-agent:|$)/, block => block.replace('Disallow: /api/', ''))),
   },
   {
+    name: 'Erlaubte Botgruppe verliert Content-Signal', guard: '../build-audit.mjs', expect: 'Content-Signal fehlt in der Gruppe PerplexityBot',
+    break: (dir) => patch(join(dir, 'robots.txt'), txt => txt.replace(/(User-agent: PerplexityBot\n)Content-Signal:.*\n/, '$1')),
+  },
+  {
+    name: 'Markdown-Startseite verlinkt ins Leere', guard: '../build-audit.mjs', expect: 'Link ins Leere: /gibt-es-nicht/',
+    break: (dir) => patch(join(dir, 'index.md'), md => md + '\n[weg](https://schnellhelfer24.de/gibt-es-nicht/)\n'),
+  },
+  {
+    name: 'Startseitenformular verliert WebMCP-Beschreibung', guard: '../build-audit.mjs', expect: 'ohne toolname/tooldescription',
+    break: (dir) => patch(join(dir, 'index.html'), html => html.replace(/ tooldescription="[^"]*"/, '')),
+  },
+  {
+    name: 'Server Card ohne vorhandenen MCP-Server', guard: '../build-audit.mjs', expect: 'beschreibt einen Server, den es nicht gibt',
+    break: (dir) => rmSync(join(dir, 'api', 'mcp.php')),
+  },
+  {
     name: 'toter interner Link',
     guard: 'linkgraph.mjs',
     expect: 'Link ins Leere',

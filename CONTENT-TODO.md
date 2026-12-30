@@ -1,5 +1,13 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## Shipped (Quellstand, Deployment folgt) · AGENT-2026-01 · Zugang für KI-Agenten, 30.12.2026
+
+Anlass: Hostinger-Scan „Agent Readiness“, Stand 30.12.2026 80/100. Umgesetzt (E-017, Übersicht in docs/KI-CRAWLER.md): Content-Signal in der robots.txt, Startseite als Markdown bei `Accept: text/markdown`, `Link`-Kopfzeile auf `/llms.txt`, lesender MCP-Server `/api/mcp.php` mit Server Card, Startseitenformular als WebMCP-Werkzeug. Kontakt, Impressum und Über uns waren bereits verlinkt (Scan: bestanden).
+
+Geprüft: Gate 0/0 (84 Seiten, 64 indexierbar), `seo:selftest` 20/20, `audit:mcp:selftest` 14/14, offizielle MCP-Clients gegen lokalen Apache, Server Card gegen das v1-Schema, Formularwerkzeug in Chromium 159 erkannt, Startseite oben bei 390 und 1280 px pixelgleich zum Stand davor.
+
+**Offen nach dem Deployment:** `.htaccess`-Regeln auf LiteSpeed und hinter dem CDN prüfen (drei `curl`-Aufrufe in docs/KI-CRAWLER.md; Browser muss weiter HTML bekommen), danach Scan wiederholen. Bewusst offen: Freigabe für Trainingsbots (−4 Punkte) und `ai-input` im Content-Signal – beides entscheidet der Betreiber.
+
 ## Shipped (Quellstand, Deployment folgt) · LEAD-2026-01 · Anfragen dürfen nicht unbemerkt bleiben, 17.11.2026
 
 Betreiber meldet: weiterhin keine Anfragen. Befunde: (1) Formularmails landen nachweislich im Spam (MAIL-2026-01), eine Anfrage kann also eingegangen sein, ohne gesehen zu werden. (2) Fehler auf der Bestätigungsseite: `.btn` überschrieb das `hidden`-Attribut, nach erfolgreichem Absenden blieb „Vorhaben anfragen“ sichtbar – wirkt wie „nicht angekommen“. (3) Eine Websuche am 17.11. zeigt für schnellhelfer24.de noch den alten Seitenstand (Titel „Stressfreie Umzüge & Entrümpelungen“, „ab 69,99 €“, „24/7“) mit der **alten Nummer 0176 86066817**; site:-Abfrage ohne Treffer. Betreiber bestätigt am 17.11.: einzig gültige Nummer ist 0176 44457385 – Anrufe über die alte Nummer gehen verloren. Google-Profil und Verzeichnisse müssen geprüft und umgestellt werden (Anleitung oben in docs/VERZEICHNIS-CHECKLISTE.md). (4) Seit c524549 nichts mehr live (Deploy-Freigabe offen).

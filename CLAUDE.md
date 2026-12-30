@@ -123,12 +123,13 @@ hinweg. Sprunglinks innerhalb einer Seite (`#…`) zählt der Linkgraph nicht.
 
 | Angefasst | Zusätzlich ausführen |
 |---|---|
-| Prüfregeln oder Ereignisnamen | `npm run seo:selftest` (16 Verletzungen) und `npm run seo:events` |
+| Prüfregeln oder Ereignisnamen | `npm run seo:selftest` (20 Verletzungen) und `npm run seo:events` |
 | `src/data/serviceAreas.ts` | `npm run audit:plz:selftest` (13 Gegenbeispiele + Gegenprobe) |
 | `public/api/lib/smtp.php` | `npm run audit:mail:selftest` (14 Fälle, echtes SMTP-Gespräch) |
 | `public/api/lib/nachfrage.php`, `betrieb.php`, `src/data/requestSignals.ts` | `npm run audit:demand:selftest` (Listenabgleich TS/PHP, Einheitsfälle, Integration mit Anmeldung/CSRF) |
 | `public/api/lib/config.php` | `npm run audit:config:selftest` (6 Fälle, Suchreihenfolge und „Deploy löscht die alte Datei“) |
-| irgendein PHP | `php -l` auf `public/api/anfrage.php`, `events.php`, `betrieb.php`, `lib/*.php` |
+| `public/api/mcp.php`, `src/lib/agentInfo.ts` | `npm run audit:mcp:selftest` (14 Fälle, echter PHP-Server) |
+| irgendein PHP | `php -l` auf `public/api/anfrage.php`, `events.php`, `betrieb.php`, `mcp.php`, `lib/*.php` |
 
 **Die Selbsttests sind nicht optional.** Zwei von ihnen prüfen Code, der über
 leeren Daten läuft: Solange `serviceAreas` leer ist, läuft jede Schleife der
@@ -157,6 +158,7 @@ genannten Stellen an.
 | **PLZ-Muster ändern** | `PLZ_PATTERN` in `src/data/serviceAreas.ts` (speist HTML-`pattern` **und** Client-RegExp) · dazu das eigene `preg_match` in `public/api/anfrage.php`. PHP kann das TS-Modul nicht importieren, und die Serverprüfung darf nicht von der Clientseite abhängen |
 | **Übergabe-Anforderung oder offene Frage ändern** | `src/data/requestSignals.ts` **und** `SH24_ANFORDERUNGEN`/`SH24_OFFEN` in `public/api/lib/nachfrage.php`. Schlüssel nie umdeuten (Zeitreihe im Register). `audit:demand:selftest` prüft den Gleichlauf |
 | **Herkunftskanal ergänzen** | `detectSource()` in `src/components/Analytics.astro` · `ALLOWED_CHANNELS` in `public/api/events.php` · Kanalliste in `docs/NACHFRAGE-SYSTEM.md` · UTM-Links im Generator `scripts/eintrags-kit.mjs`. Kanalnamen nur `[a-z]{1,12}` (Regex in `lib/nachfrage.php`), nie umdeuten |
+| **MCP-Werkzeug oder dessen Felder ändern** | `src/lib/agentInfo.ts` (Definition, Daten, `mcpVersion` erhöhen) · Verzweigung in `public/api/mcp.php` · Beschreibung in `docs/KI-CRAWLER.md`. Nur lesend, keine Kontaktdaten (E-017) |
 | **Neue Datendatei unter `src/data/`** | Danach `git status --short src/data/` prüfen. Taucht sie dort nicht als `??` auf, ist sie unsichtbar – siehe § Fallen |
 
 ---

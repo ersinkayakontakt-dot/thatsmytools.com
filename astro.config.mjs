@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import homepageMarkdown from './scripts/homepage-markdown.mjs';
 
 /**
  * Deployment-Entscheidung siehe docs/ARCHITEKTUR.md
@@ -30,4 +31,5 @@ export default defineConfig({
     remotePatterns: [],
   },
   devToolbar: { enabled: false },
+  integrations: [homepageMarkdown()],
 });

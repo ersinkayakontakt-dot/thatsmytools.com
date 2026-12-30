@@ -61,7 +61,7 @@ Begründung entlang der Anforderungen:
 Die Website selbst ist statisch. Das Anfrageformular braucht aber einen
 Server: serverseitige Prüfung, Rate Limiting, Datei-Uploads, Mailversand.
 
-`public/api/anfrage.php` verarbeitet Anfragen; public/api/events.php ist der gesondert freizugebende Ereignisendpunkt.
+`public/api/anfrage.php` verarbeitet Anfragen; public/api/events.php ist der gesondert freizugebende Ereignisendpunkt. `public/api/mcp.php` gibt KI-Agenten lesend Auskunft (E-017).
 
 **Warum PHP und nicht Node:**
 

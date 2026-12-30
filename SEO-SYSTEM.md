@@ -223,7 +223,7 @@ entschieden wird redaktionell.
 ```bash
 npm run seo:all           # alle Guards, blockiert bei Fehlern
 npm run seo:report        # dasselbe, schreibt SEO-AUDIT-REPORT.md
-npm run seo:selftest      # 16 absichtliche Verletzungen, alle müssen greifen
+npm run seo:selftest      # 20 absichtliche Verletzungen, alle müssen greifen
 
 npm run seo:metadata          # Karte gegen gebautes HTML
 npm run seo:linkgraph         # Linkgraph und Authority-Score

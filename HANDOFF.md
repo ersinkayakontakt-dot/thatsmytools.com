@@ -1,3 +1,7 @@
+# AGENT-2026-01 · 30.12.2026 · Zugang für KI-Agenten, noch nicht live
+
+Content-Signal, Markdown-Startseite, `Link`-Kopfzeile, lesender MCP-Server mit Server Card und WebMCP-Formular (E-017). Quellstand geprüft, Push auf `hostinger-live` braucht die Freigabe des Betreibers und veröffentlicht zugleich LEAD-2026-01, SEO-2026-08 und GROW-2026-03. Danach sofort prüfen, dass ein Browser auf `/` weiter HTML bekommt; sonst § 2a in `public/.htaccess` entfernen. Prüfbefehle: docs/KI-CRAWLER.md.
+
 # LEAD-2026-01 · 17.11.2026 · keine Anfragen: Ursachen und Sofortmaßnahmen
 
 Betreiber: weiterhin keine Anfragen. Reihenfolge nach Wirkung: (1) Deploy freigeben – seit c524549 ist nichts live, darunter der neue WhatsApp-Eingangsweg und der Fehler auf der Bestätigungsseite. (2) Spamordner von hello@schnellhelfer24.de durchsehen und Filter „nie als Spam“ für Betreff „Anfrage“ setzen; JSON-Ablage auf dem Server sichten (`api/_storage`). (3) Rufnummer im Google-Profil und allen Verzeichnissen prüfen: Die Suche zeigt noch 0176 86066817. (4) Search Console und Bing Webmaster: Sitemap einreichen, Startseite neu indexieren lassen; `npm run indexnow`. (5) SMTP-Zugang in sh24-config.php (MAIL-2026-01). Details: CONTENT-TODO.md LEAD-2026-01.
