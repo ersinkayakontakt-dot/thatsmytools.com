@@ -22,10 +22,11 @@ Aktualisierung überschrieben oder gelöscht werden.
 
 | Nur auf dem Server | Warum |
 |---|---|
-| `api/config.local.php` | enthält Empfängeradresse und SMTP-Zugangsdaten (Rechte 600) |
-| `api/_storage/` | enthält hochgeladene Wohnungsfotos und eingegangene Anfragen |
+| `sh24-config.php` (oberhalb von `public_html`) | private Einstellungen, seit 30.12.2026 der Speicherort, später SMTP-Zugangsdaten (Rechte 600) |
+| `sh24-daten/` (oberhalb von `public_html`) | hochgeladene Wohnungsfotos, eingegangene Anfragen und Nachfrageregister (Rechte 700) |
 
-Beide Wege unten schließen diese Pfade ausdrücklich aus.
+Beide liegen außerhalb des Zielordners der Deployments. Die alten Orte
+`api/config.local.php` und `api/_storage/` schließen beide Wege unten weiter aus.
 
 ---
 
@@ -195,16 +196,20 @@ Konfiguration landet sie stumm im Spam-Pfad, ohne Mail und ohne Ablage.
    `storageDir` darin auf `domains/schnellhelfer24.de/sh24-daten` setzen.
 
 **Bestätigt am 30.12.2026 bei zwei Deployments:** Der Abgleich löscht auch
-`api/_storage/anfragen/`, `uploads/`, `nachfrage/` und `rate/`, also echte
-Kundenanfragen samt Fotos. Bis `storageDir` außerhalb liegt (OPS-2026-02),
-gilt vor **jedem** Push auf `hostinger-live`:
+die Ordner in `api/_storage/`, also echte Kundenanfragen samt Fotos.
 
-1. `api/_storage` in einen Ordner außerhalb von `public_html` kopieren
-   (SSH, vorher Freigabe des Betreibers) oder im Dateimanager herunterladen.
-2. Pushen und warten, bis Hostinger das Deployment als abgeschlossen meldet.
-   Nicht vorher zurückspielen.
-3. Sofort zurückspielen, ohne neuere Dateien zu überschreiben (`cp -an`),
-   Prüfsummen vergleichen, dann Kopie löschen und SSH wieder ausschalten.
+**Gelöst am 30.12.2026 (OPS-2026-03):** `sh24-config.php` liegt jetzt oberhalb
+von `public_html` und setzt `storageDir` auf `sh24-daten` daneben. Anfragen,
+Fotos und Nachfrageregister liegen damit außerhalb der Website. Punkt 1 und 2
+oben sind nur noch nötig, falls jemand wieder `api/config.local.php` nutzt.
+
+- Weitere private Werte (SMTP, Betriebsbereich) in **dieselbe** Datei
+  eintragen und die Zeile `storageDir` stehen lassen. Ohne sie landen neue
+  Anfragen wieder in `api/_storage/` und gehen beim nächsten Push verloren.
+- Nach dem nächsten Push einmal prüfen, dass `sh24-daten` unverändert ist.
+- Speicherort ohne echte Anfrage prüfen: unvollständige Probe an
+  `/api/anfrage.php` senden (`-d leistung=`). Sie wird abgelehnt, legt aber
+  einen Zähler in `sh24-daten/rate/` an.
 
 ## Was Hostingers eigene Git-Funktion nicht kann
 
@@ -238,6 +243,9 @@ Nur beim allerersten Mal nötig, danach nie wieder:
    ```php
    <?php
    return [
+       // Nicht weglassen: hält Anfragen und Fotos außerhalb der Website.
+       'storageDir' => __DIR__ . '/sh24-daten',
+
        'recipient' => 'hello@schnellhelfer24.de',
        'from'      => 'hello@schnellhelfer24.de',
 
@@ -269,10 +277,9 @@ Nur beim allerersten Mal nötig, danach nie wieder:
    versendet. SMTP benötigt weiterhin die private Konfiguration. Eine explizit leere
    Empfängeradresse bleibt ein Fehler. Die tatsächliche Zustellung ist separat zu prüfen.
 
-3. **Schreibrechte für `api/_storage`** setzen (0700 genügt).
-   Noch sicherer: `storageDir` in `config.local.php` auf ein Verzeichnis
-   **oberhalb** von `public_html` zeigen lassen, dann liegen die Fotos gar
-   nicht erst im Webbereich.
+3. **Ablage:** Mit der Zeile `storageDir` oben legt das Formular `sh24-daten`
+   selbst an (0700). Ohne sie gilt `api/_storage`, und jeder Push auf
+   `hostinger-live` löscht dort die Anfragen.
 
 4. **PHP-Version prüfen:** hPanel → **Erweitert → PHP-Konfiguration**.
    Nötig ist **8.0 oder neuer**.
@@ -299,7 +306,7 @@ muss. Sie merkt sich, welche Seiten bereits gemeldet wurden.
 | Seite sieht unverändert aus | Browser-Cache. Strg + F5. HTML wird laut `.htaccess` nicht zwischengespeichert, CSS und JS dagegen ein Jahr — die tragen aber eine Prüfsumme im Namen. |
 | Alles ohne Gestaltung, nur Text | `_assets/` fehlt oder wurde nicht mit übertragen. |
 | Unterseiten liefern 404 | `.htaccess` fehlt in `public_html`. |
-| Formular meldet einen Fehler | `api/config.local.php` fehlt oder `api/_storage` ist nicht beschreibbar. |
-| Formular meldet Erfolg, aber keine Mail kommt an | Neueste Datei in `api/_storage/anfragen/` öffnen. `mailWeg: mail()` heißt, der SMTP-Block fehlt. `mailFehler` nennt den gescheiterten Schritt. Steht `mailVersand: ok` und die Mail fehlt trotzdem, liegt es an Zustellung oder Spamfilter – SPF und DKIM im Mailkopf prüfen. |
+| Formular meldet einen Fehler | `api/config.local.php` fehlt oder `sh24-daten` ist nicht beschreibbar. |
+| Formular meldet Erfolg, aber keine Mail kommt an | Neueste Datei in `sh24-daten/anfragen/` öffnen. `mailWeg: mail()` heißt, der SMTP-Block fehlt. `mailFehler` nennt den gescheiterten Schritt. Steht `mailVersand: ok` und die Mail fehlt trotzdem, liegt es an Zustellung oder Spamfilter – SPF und DKIM im Mailkopf prüfen. |
 | `500 Internal Server Error` | Meist eine zu alte PHP-Version. Im hPanel auf 8.0+ stellen. |
 | FTPS-Verbindung schlägt fehl | Im hPanel prüfen, ob der Zugang aktiv ist. Manche Firmennetze blockieren Port 21. |

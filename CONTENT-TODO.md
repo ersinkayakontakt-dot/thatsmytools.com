@@ -10,20 +10,20 @@ Live seit 30.12.2026 (Quelle d8e5dc1, `hostinger-live` d32dc52): Browser erhalte
 
 **Bewusst offen:** Freigabe für Trainingsbots (−4 Punkte) und `ai-input` im Content-Signal – beides entscheidet der Betreiber. IndexNow und Search Console für die beiden Kündigungsratgeber stehen noch aus.
 
-## Offen · OPS-2026-02 · Anfragen vor Deployments schützen, 30.12.2026
+## Shipped (live) · OPS-2026-03 · Anfragen überstehen Deployments, 30.12.2026
 
-Jeder Push auf `hostinger-live` löscht `api/_storage/` mit Anfragen, Fotos und Nachfrageregister (am 30.12.2026 zweimal gemessen, Inhalte vollständig zurückgespielt). Dauerhafte Lösung: `storageDir` außerhalb von `public_html` über `sh24-config.php`, siehe docs/HOSTINGER-AKTUALISIEREN.md. Bis dahin gilt dort die Reihenfolge Sichern, Pushen, Zurückspielen.
+Jeder Push auf `hostinger-live` löschte `api/_storage/` mit Anfragen, Fotos und Nachfrageregister (am 30.12.2026 zweimal gemessen, Inhalte vollständig zurückgespielt). Seitdem setzt `sh24-config.php` oberhalb von `public_html` den Speicherort auf `sh24-daten/` daneben. Geprüft: vorhandene Daten vollständig umgezogen und lesbar, Probe über die echte Website schreibt nur noch am neuen Ort, von außen nicht abrufbar. Keine Codeänderung. Offen: nach dem nächsten Push einmal prüfen, dass `sh24-daten` unverändert ist.
 
-## Shipped (Quellstand, Deployment folgt) · LEAD-2026-01 · Anfragen dürfen nicht unbemerkt bleiben, 17.11.2026
+## Shipped (live seit 30.12.2026) · LEAD-2026-01 · Anfragen dürfen nicht unbemerkt bleiben, 17.11.2026
 
 Betreiber meldet: weiterhin keine Anfragen. Befunde: (1) Formularmails landen nachweislich im Spam (MAIL-2026-01), eine Anfrage kann also eingegangen sein, ohne gesehen zu werden. (2) Fehler auf der Bestätigungsseite: `.btn` überschrieb das `hidden`-Attribut, nach erfolgreichem Absenden blieb „Vorhaben anfragen“ sichtbar – wirkt wie „nicht angekommen“. (3) Eine Websuche am 17.11. zeigt für schnellhelfer24.de noch den alten Seitenstand (Titel „Stressfreie Umzüge & Entrümpelungen“, „ab 69,99 €“, „24/7“) mit der **alten Nummer 0176 86066817**; site:-Abfrage ohne Treffer. Betreiber bestätigt am 17.11.: einzig gültige Nummer ist 0176 44457385 – Anrufe über die alte Nummer gehen verloren. Google-Profil und Verzeichnisse müssen geprüft und umgestellt werden (Anleitung oben in docs/VERZEICHNIS-CHECKLISTE.md). (4) Seit c524549 nichts mehr live (Deploy-Freigabe offen).
 Umgesetzt: globale Regel `[hidden] { display: none !important; }`; auf der Bestätigungsseite Knopf „Referenz per WhatsApp senden“ (nur Referenz und Leistung, Hinweis auf Datenschutz § 6), damit jede Anfrage zusätzlich auf dem Telefon erscheint. Geprüft: 83 Seiten ohne sichtbares `hidden`-Element beim Laden (alt/neu gleich), Formular in vier Varianten alt/neu identisch (Schritte, Datenmenge), Bestätigungsseite jetzt ohne „Vorhaben anfragen“ und mit WhatsApp-Knopf; Gate 0/0, audit:request:selftest 7/7.
 
-## Shipped (Quellstand, Deployment folgt) · SEO-2026-08 · Zwei Ratgeber zur Kündigung der Mietwohnung, 02.11.2026
+## Shipped (live seit 30.12.2026) · SEO-2026-08 · Zwei Ratgeber zur Kündigung der Mietwohnung, 02.11.2026
 
 Lücke vor den Stufe-A-Leistungen: Wer eine Nachlass- oder Wohnungsauflösung braucht, sucht vorher, wie die Wohnung gekündigt wird. Neu: `/ratgeber/mietvertrag-kuendigen-todesfall/` (Eintritt §§ 563/563a, Monatsfrist § 564, Frist § 573d, Form, Originalvollmacht § 174, Musterschreiben) und `/ratgeber/wohnung-kuendigen-pflegeheim/` (kein Sonderkündigungsrecht, § 573c, Vollmacht, Betreuer mit Genehmigung nach § 1833 Abs. 3, Ablauf, Hilfe zur Pflege). Rechtsangaben mit Gesetzesquellen (gesetze-im-internet.de, geprüft 02.11.2026), Hinweis „keine Rechtsberatung“, keine Preise, keine Leistungsversprechen über die bestehenden Seiten hinaus. Je ein Pexels-Beispielbild (IMAGE-SOURCES.md; ein Kandidat mit lesbarem englischem Abschiedsbrief verworfen). Eingehende Links von Nachlassauflösung, Seniorenumzug, Ratgeber Todesfall und Kosten Seniorenumzug. Gate: 84 Seiten / 64 indexierbar, 0 Fehler, 0 Warnungen, Kannibalisierung 0. Browser: beide Seiten bei 375/1280 px ohne Überlauf, Bild geladen, Article- und FAQPage-Schema, keine JavaScript-Fehler. **Offen:** Deployment, danach IndexNow und Search-Console-Einreichung beider URLs.
 
-## Shipped (Quellstand, Deployment folgt) · GROW-2026-03 · Herkunft der Anfragen nach Kanal + Unterlagen für Profile, Verzeichnisse, Anzeigen, Partner, 28.10.2026
+## Shipped (live seit 30.12.2026) · GROW-2026-03 · Herkunft der Anfragen nach Kanal + Unterlagen für Profile, Verzeichnisse, Anzeigen, Partner, 28.10.2026
 
 Umsetzung von docs/WACHSTUMSPLAN-ANFRAGEN.md, soweit ohne Betreiber möglich. **Code:** `detectSource()` (Analytics.astro) und `ALLOWED_CHANNELS` (events.php) kennen neu `profile`, `directory`, `portal`, `partner` (über `utm_medium` oder Verweis bekannter Verzeichnisse/Portale); das Nachfrageregister übernimmt den Kanal über das Feld `quelle`. Browserprüfung: acht Fälle inkl. Seitenwechsel liefern den erwarteten Kanal. **Unterlagen:** Eintrags-Kit mit Profilbeschreibung (`site.profileDescription`, 616/750 Zeichen, Kit bricht über 750 ab), Dienstleistungsliste ohne Maler/Tapezieren und Links mit Kennung je Portal; docs/GOOGLE-ADS-ENTWURF.md (Stufe A, Ausschlüsse, Texte, `npm run ads:laengen` prüft die Zeichengrenzen); docs/VORLAGEN-ANSPRACHE.md (Partnerbriefe, Gesprächsleitfaden, Bewertungsbitten, Antworten; § 7 UWG: keine Kalt-E-Mails); docs/VERZEICHNIS-CHECKLISTE.md (Anmeldewege, Abzockwarnung). **Nichts versendet, kein Profil angelegt, keine Anzeige geschaltet.** Offen beim Betreiber: Profile anlegen und URLs melden (→ `site.profiles`), Bewertungslink melden (→ `site.reviewLink`), Anzeigen erst nach MAIL-2026-01.
 
@@ -367,7 +367,7 @@ Prüfung durch den Betreiber. Keiner davon wurde eigenmächtig geändert.
 
 ### Dringend, weil rechtlich oder sicherheitsrelevant
 
-1. **Ist die Ablage auf dem Server wirklich geschützt?**
+1. **Erledigt am 30.12.2026 (OPS-2026-03):** Ablage liegt außerhalb der Website. Ursprüngliche Frage: **Ist die Ablage auf dem Server wirklich geschützt?**
    `public/api/_storage/` enthält hochgeladene Wohnungsfotos und künftig
    Messdaten. Der Schutz hängt allein daran, dass Apache die dortige
    `.htaccess` auswertet. Setzt Hostinger `AllowOverride None`, wären die

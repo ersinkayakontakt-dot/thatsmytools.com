@@ -165,9 +165,10 @@ genannten Stellen an.
 
 ## Datenschutz und Sicherheit
 
-- **Fotos** liegen in `public/api/_storage/uploads/`, geschützt allein durch
-  `.htaccess` (bestätigt: liefert 403). Robuster wäre `storageDir` in
-  `config.local.php` auf einen Pfad **oberhalb** des Webverzeichnisses.
+- **Anfragen, Fotos und Nachfrageregister** liegen auf dem Server seit
+  30.12.2026 in `sh24-daten/` **oberhalb** von `public_html` (`storageDir` in
+  `sh24-config.php`, OPS-2026-03). Diese Zeile nie entfernen: Der Standard
+  `api/_storage/` wird bei jedem Push auf `hostinger-live` geleert.
 - **Löschfrist** der Uploads: `retentionDays` (90). Muss mit der Angabe in
   `datenschutz.astro` übereinstimmen.
 - **Konfiguration** enthält seit dem SMTP-Versand ein Passwort. Niemals
@@ -243,10 +244,10 @@ davon behauptet, ohne es dort gemessen zu haben, behauptet zu viel.
   Postfächer die Mail stillschweigend. Deshalb der SMTP-Versand – und
   deshalb stehen `mailWeg` und `mailFehler` in der JSON-Ablage, damit „keine
   Mail da" auf eine Ursache eingrenzbar ist.
-- **Ein Push auf `hostinger-live` löscht gespeicherte Kundenanfragen.** Alles
-  Unversionierte in `public_html` verschwindet, auch `api/_storage/`. Vorher
-  sichern, danach zurückspielen (OPS-2026-02,
-  `docs/HOSTINGER-AKTUALISIEREN.md`).
+- **Ein Push auf `hostinger-live` löscht alles Unversionierte in
+  `public_html`.** So wurden gespeicherte Anfragen gelöscht, bis die Ablage
+  nach außerhalb umzog (OPS-2026-03, `docs/HOSTINGER-AKTUALISIEREN.md`). Nie etwas
+  Erhaltenswertes nur dort ablegen.
 - **LiteSpeed ist nicht Apache.** `\"` in `Header set` kommt mit Backslash an.
   Kopfzeilen nach jedem Deployment live nachmessen.
 - **Ein grüner Lauf über leeren Daten beweist nichts.** Gilt für die

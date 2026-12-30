@@ -2,13 +2,13 @@
 
 AGENT-2026-01, LEAD-2026-01, SEO-2026-08 und GROW-2026-03 mit Betreiberfreigabe veröffentlicht. 64 Sitemap-Adressen HTTP 200, Honeypot-Probe in Ordnung, Agent-Readiness-Scan 96/100. Keine echte Testanfrage gesendet, kein IndexNow.
 
-**Vor dem nächsten Push auf `hostinger-live`: Anfragen sichern.** Der Abgleich löscht `api/_storage/` vollständig (OPS-2026-02, Ablauf in docs/HOSTINGER-AKTUALISIEREN.md). Der Quellstand liegt auf `claude/trusting-carson-yh5vn7` und muss noch in den Quellbranch übernommen werden, sonst nimmt das nächste Deployment von dort diese Änderungen zurück.
+**Speicherort:** Anfragen und Fotos liegen seit OPS-2026-03 in `sh24-daten/` oberhalb von `public_html` und sind damit nicht mehr Ziel der Deployments. Nach dem nächsten Push einmal prüfen. Offen bleibt der SMTP-Versand (MAIL-2026-01): Zugangsdaten trägt der Betreiber in dieselbe `sh24-config.php` ein, ohne `storageDir` zu entfernen.
 
 # LEAD-2026-01 · 17.11.2026 · keine Anfragen: Ursachen und Sofortmaßnahmen
 
 Betreiber: weiterhin keine Anfragen. Reihenfolge nach Wirkung: (1) Deploy freigeben – seit c524549 ist nichts live, darunter der neue WhatsApp-Eingangsweg und der Fehler auf der Bestätigungsseite. (2) Spamordner von hello@schnellhelfer24.de durchsehen und Filter „nie als Spam“ für Betreff „Anfrage“ setzen; JSON-Ablage auf dem Server sichten (`api/_storage`). (3) Rufnummer im Google-Profil und allen Verzeichnissen prüfen: Die Suche zeigt noch 0176 86066817. (4) Search Console und Bing Webmaster: Sitemap einreichen, Startseite neu indexieren lassen; `npm run indexnow`. (5) SMTP-Zugang in sh24-config.php (MAIL-2026-01). Details: CONTENT-TODO.md LEAD-2026-01.
 
-# SEO-2026-08 · 02.11.2026 · zwei Kündigungsratgeber, noch nicht live
+# SEO-2026-08 · 02.11.2026 · zwei Kündigungsratgeber, live seit 30.12.2026
 
 Neue Ratgeber „Mietvertrag nach einem Todesfall kündigen“ und „Wohnung kündigen bei Umzug ins Pflegeheim“ führen Suchende vor der Nachlass- bzw. Wohnungsauflösung auf die Leistungsseiten. 84/64 Seiten, 0/0. Zusammen mit GROW-2026-03 (Kanalmessung) bereit fürs Deployment; der Push auf `hostinger-live` braucht die Freigabe des Betreibers. Danach: `npm run indexnow`, beide URLs in der Search Console zur Indexierung einreichen. Rechtliche Aussagen bei Gesetzesänderung (BGB §§ 563–564, 573c/d, 1833) nachprüfen.
 
