@@ -170,9 +170,13 @@ export const site = {
   areaServed: {
     primary: 'Berlin',
     secondary: 'Berliner Umland (Brandenburg)',
-    /** Radius in km ab Berlin-Mitte. Nur eintragen, wenn betrieblich zutreffend. */
-    radiusKm: 50,
-    note: '[TATSÄCHLICHES EINSATZGEBIET BESTÄTIGEN – wie weit fahren Sie wirklich?]',
+    /**
+     * Radius in km ab Berlin-Mitte, in dem jede Auftragsgröße übernommen wird.
+     * Betreiberangabe vom 30.12.2026 (E-018): bis 120 km alles, darüber hinaus
+     * nur Großaufträge.
+     */
+    radiusKm: 120,
+    note: 'Bis rund 120 Kilometer um Berlin übernehmen wir Aufträge jeder Größe. Weiter entfernt übernehmen wir Großaufträge wie komplette Häuser, Nachlässe, Betriebe und Fernumzüge.',
   },
 
   /* ------------------------------------------------------------------ */
@@ -249,7 +253,7 @@ export const site = {
 
   /** Kurzform für Karten- und Verzeichniseinträge (max. ca. 200 Zeichen). */
   shortDescription:
-    'Entrümpelung, Haushaltsauflösung und Umzug in Berlin und im Umland. Einschätzung nach Fotos oder Besichtigung, feste Absprache vor Beginn, auf Wunsch besenreine Übergabe.',
+    'Entrümpelung, Haushaltsauflösung und Umzug in Berlin und bis rund 120 km im Umland. Einschätzung nach Fotos oder Besichtigung, feste Absprache vor Beginn, Großaufträge auch weiter entfernt.',
 
   /**
    * Langbeschreibung für Google-Unternehmensprofil, Bing Places und Apple
@@ -258,7 +262,7 @@ export const site = {
    * wenn der Text zu lang wird.
    */
   profileDescription:
-    'Schnellhelfer24 ist ein Berliner Dienstleistungsbetrieb für Entrümpelung, Haushaltsauflösung, Wohnungsauflösung und Nachlassauflösung sowie Umzüge in Berlin und im angrenzenden Brandenburg. Wir räumen Wohnungen, Keller und Gewerbeflächen, holen Sperrmüll und einzelne Möbel ab, bauen Einbauküchen und Einbauten zurück und verlegen auf Wunsch neuen Bodenbelag. Steht ein Übergabetermin fest, planen wir Räumung, Rückbau und Endreinigung rückwärts von diesem Tag. Bei Nachlässen werden Unterlagen gesichert. Die Einschätzung erfolgt nach Fotos oder bei einer Besichtigung, der Umfang wird vor Beginn fest abgesprochen.',
+    'Schnellhelfer24 ist ein Berliner Dienstleistungsbetrieb für Entrümpelung, Haushaltsauflösung, Wohnungsauflösung und Nachlassauflösung sowie Umzüge in Berlin und bis rund 120 Kilometer im Umland. Große Aufträge übernehmen wir auch weiter entfernt. Wir räumen Wohnungen, Keller und Gewerbeflächen, holen Sperrmüll und einzelne Möbel ab, bauen Einbauküchen und Einbauten zurück und verlegen auf Wunsch neuen Bodenbelag. Steht ein Übergabetermin fest, planen wir Räumung, Rückbau und Endreinigung rückwärts von diesem Tag. Bei Nachlässen werden Unterlagen gesichert. Der Umfang wird vor Beginn fest abgesprochen.',
 
   /** Gründerin oder Gründer – nur eintragen, wenn öffentlich genannt werden soll. */
   founder: '[NAME DER GRÜNDERIN / DES GRÜNDERS ODER ZEILE LEER LASSEN]',

@@ -3,17 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
-import { towns, publishedTowns } from '../../data/towns';
+import { publishedTowns } from '../../data/towns';
 import { site } from '../../config/site';
 import { seoPage } from '../../data/seo-pages';
 import RelatedServiceLinks from '../../components/RelatedServiceLinks.astro';
-
-
-/* Metadaten kommen aus der zentralen Seitenkarte, damit Title,
-   Description, URL und Sitemap-Datum nur an einer Stelle stehen. */
-const page = seoPage('brandenburg');
-const { url: path, title, metaDescription: description } = page;
-
+import Icon from '../../components/Icon.astro';
+import { phone } from '../../lib/contact';
 import {
   buildGraph,
   organizationNode,
@@ -23,23 +18,67 @@ import {
   faqNode,
 } from '../../lib/schema';
 
+/* Metadaten kommen aus der zentralen Seitenkarte, damit Title,
+   Description, URL und Sitemap-Datum nur an einer Stelle stehen. */
+const page = seoPage('brandenburg');
+const { url: path, title, metaDescription: description } = page;
+const km = site.areaServed.radiusKm;
+
 const crumbs = [
   { name: 'Start', href: '/' },
   { name: 'Berliner Umland', href: path },
 ];
 
+const groups = [
+  {
+    id: 'orte-nah',
+    heading: 'Orte direkt um Berlin',
+    intro:
+      'Kurze Anfahrt, deshalb lassen sich hier auch kleinere Abholungen gut mit Terminen in Berlin verbinden.',
+    towns: publishedTowns.filter((t) => t.ring === 'nah'),
+  },
+  {
+    id: 'orte-weiter',
+    heading: `Weiter draußen, bis rund ${km} Kilometer`,
+    intro:
+      'Auch hier übernehmen wir jede Auftragsgröße. Wegen der Strecke lohnt es sich, Wohnung, Keller, Garage und Transport in einem Termin zu bündeln.',
+    towns: publishedTowns.filter((t) => t.ring === 'weiter'),
+  },
+];
+
+/* Orientierung ohne eigene Seiten und ohne Links: eine kurze Auswahl je
+   Himmelsrichtung statt einer Liste aller Gemeinden. */
+const directions = [
+  ['Norden', 'Hohen Neuendorf, Birkenwerder, Velten, Gransee, Templin'],
+  ['Nordosten', 'Panketal, Wandlitz, Angermünde, Schwedt, Prenzlau'],
+  ['Osten', 'Neuenhagen, Fredersdorf-Vogelsdorf, Rüdersdorf, Erkner, Seelow'],
+  ['Südosten', 'Zeuthen, Eichwalde, Wildau, Mittenwalde, Storkow, Beeskow, Lübben, Lübbenau'],
+  ['Süden', 'Blankenfelde-Mahlow, Großbeeren, Rangsdorf, Zossen, Luckenwalde, Jüterbog'],
+  ['Südwesten', 'Stahnsdorf, Michendorf, Werder (Havel), Beelitz, Bad Belzig'],
+  ['Westen', 'Dallgow-Döberitz, Wustermark, Nauen, Ketzin, Rathenow'],
+  ['Nordwesten', 'Kremmen, Fehrbellin, Neuruppin, Kyritz, Wittstock'],
+];
+
 const faq = [
   {
     q: 'Wie weit fahren Sie aus Berlin heraus?',
-    a: `Regelmäßig ins nähere Umland, ungefähr im Bereich bis ${site.areaServed.radiusKm} Kilometer ab Berlin. Für weitere Strecken fragen Sie an, dann sagen wir Ihnen, ob es sich für Ihren Auftrag rechnet. Die Anfahrt geht in die Kalkulation ein, deshalb lohnt sich bei kleinen Abholungen ein flexibler Termin.`,
+    a: `Bis rund ${km} Kilometer um Berlin übernehmen wir Aufträge jeder Größe, vom Kellerabteil bis zum ganzen Haus. Weiter entfernt übernehmen wir Großaufträge, zum Beispiel komplette Häuser, Nachlässe, Betriebe und Fernumzüge. Die Anfahrt ist Teil der Kalkulation und wird Ihnen vorher genannt.`,
+  },
+  {
+    q: 'Was zählt als Großauftrag?',
+    a: 'Eine feste Grenze gibt es nicht. Gemeint sind Aufträge, bei denen sich die weite Fahrt und ein bis mehrere Arbeitstage vor Ort lohnen: ein Haus mit Nebengebäuden, ein größerer Nachlass, ein Büro oder Lager, mehrere Wohnungen an einer Adresse oder ein kompletter Umzug. Im Zweifel fragen Sie einfach an.',
+  },
+  {
+    q: 'Lohnt sich eine kleine Abholung außerhalb von Berlin?',
+    a: 'Nahe der Stadtgrenze oft ja. Bei größerer Entfernung wird die Anfahrt schnell teurer als die Abholung selbst. Dann hilft ein flexibler Termin, den wir mit einer anderen Fahrt verbinden können, oder die Sperrmüllabholung Ihres Landkreises.',
   },
   {
     q: 'Warum ist eine Hausräumung im Umland oft teurer als gedacht?',
-    a: 'Weil Nebengebäude mitzählen. Keller, Garage, Schuppen, Gartenhaus und Garten enthalten bei einem Einfamilienhaus häufig mehr Volumen als das Wohnhaus selbst. Wer nur die Wohnfläche im Kopf hat, unterschätzt den Auftrag regelmäßig um die Hälfte.',
+    a: 'Weil Nebengebäude mitzählen. Keller, Garage, Schuppen, Gartenhaus und Garten enthalten bei einem Einfamilienhaus häufig mehr Volumen als das Wohnhaus selbst. Wer nur die Wohnfläche im Kopf hat, unterschätzt den Auftrag deutlich.',
   },
   {
     q: 'Brauche ich im Umland eine Halteverbotszone?',
-    a: 'In Einfamilienhausgebieten praktisch nie, dort können wir bis ans Grundstück fahren. In den Innenstadtlagen von Potsdam ist sie dagegen fast immer sinnvoll, weil die Straßen eng und die Parkflächen bewirtschaftet sind.',
+    a: 'In Einfamilienhausgebieten meist nicht, dort kann das Fahrzeug am Grundstück stehen. In den Innenstädten von Potsdam, Brandenburg an der Havel oder Frankfurt (Oder) ist sie bei Umzügen und größeren Räumungen dagegen oft sinnvoll.',
   },
   {
     q: 'Nehmen Sie auch Gartenabfälle und Bauschutt mit?',
@@ -51,11 +90,9 @@ const schema = buildGraph([
   organizationNode(),
   websiteNode(),
   breadcrumbNode(path, crumbs),
-  webPageNode({ url: path, name: title, description, dateModified: '2026-07-29' }),
+  webPageNode({ url: path, name: title, description, dateModified: page.lastmod }),
   faqNode(path, faq),
 ]);
-
-const draftTowns = towns.filter((t) => t.status !== 'published');
 ---
 
 <Base title={title} description={description} path={path} schema={schema}>
@@ -66,68 +103,138 @@ const draftTowns = towns.filter((t) => t.status !== 'published');
       <h1>Einsatzgebiet Berliner Umland</h1>
       <div class="answer">
         <p>
-          Wir arbeiten über die Stadtgrenze hinaus im angrenzenden Brandenburg. Dort ist die Zufahrt
-          fast immer einfacher als in Berlin: Zufahrt bis ans Grundstück, keine Halteverbotszone,
-          kein Treppenhaus. Dafür ist das Volumen bei Häusern regelmäßig höher als erwartet, weil
-          Keller, Garage, Schuppen, Gartenhaus und Garten dazukommen.
+          Entrümpelung, Haushaltsauflösung und Umzug bieten wir im Berliner Umland bis rund {km}
+          Kilometer an, und zwar in jeder Größe. Weiter entfernt übernehmen wir Großaufträge wie
+          komplette Häuser, Nachlässe, Betriebe oder Fernumzüge. Außerhalb der Stadt ist die Zufahrt
+          meist einfacher. Dafür kommen Keller, Garage, Schuppen und Garten dazu.
         </p>
       </div>
-      <p class="lede">
-        Für Orte, in denen wir regelmäßig arbeiten, gibt es eigene Seiten mit den örtlichen
-        Gegebenheiten.
-      </p>
+    </div>
+
+    <div class="rule-grid">
+      <section class="rule card" aria-labelledby="regel-nah">
+        <p class="rule__label">Bis rund {km} km um Berlin</p>
+        <h2 class="rule__head" id="regel-nah">Aufträge jeder Größe</h2>
+        <ul>
+          <li>Einzelne Möbel, Keller, Garage oder Wohnung</li>
+          <li>Ganze Häuser mit Nebengebäuden</li>
+          <li>Umzüge und Möbeltransporte in beide Richtungen</li>
+        </ul>
+        <a class="btn btn--primary" href="/angebot-anfragen/" data-track="estimate_cta_click" data-track-location="umland-regel-nah">
+          <Icon name="camera" size={18} />
+          Fotos senden
+        </a>
+      </section>
+      <section class="rule card" aria-labelledby="regel-weit">
+        <p class="rule__label">Weiter als {km} km</p>
+        <h2 class="rule__head" id="regel-weit">Großaufträge</h2>
+        <ul>
+          <li>
+            <a href="/leistungen/haushaltsaufloesung-ueberregional/">Häuser und Nachlässe auflösen</a>
+          </li>
+          <li><a href="/leistungen/fernumzug-berlin/">Fernumzug mit komplettem Haushalt</a></li>
+          <li><a href="/leistungen/bueroaufloesung-berlin/">Büro, Praxis oder Lager räumen</a></li>
+          <li><a href="/hausverwaltungen-immobilienpartner/">Mehrere Einheiten für eine Verwaltung</a></li>
+        </ul>
+        {
+          phone.available ? (
+            <a class="btn btn--secondary" href={phone.href} data-track="phone_click" data-track-location="umland-regel-weit">
+              <Icon name="phone" size={18} />
+              Großauftrag besprechen
+            </a>
+          ) : (
+            <a class="btn btn--secondary" href="/kontakt/">Großauftrag besprechen</a>
+          )
+        }
+      </section>
     </div>
   </div>
 
-  <section class="section" aria-labelledby="orte">
-    <div class="wrap">
-      <p class="kicker">Orte mit eigener Seite</p>
-      <h2 id="orte">Wo wir regelmäßig unterwegs sind</h2>
-
-      <ul class="town-grid">
-        {
-          publishedTowns.map((t) => (
-            <li>
-              <a class="card card--link card--plan" href={`/brandenburg/${t.slug}/`} data-track="location_click">
-                <span class="town__county">{t.county}</span>
-                <span class="card__title">{t.name}</span>
-                <span class="card__text">{t.answer.split('.').slice(0, 2).join('.') + '.'}</span>
-                <span class="card__more">Zur Ortsseite</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  {
+    groups.map((group, index) => (
+      <section class:list={['section', { 'section--paper': index === 0 }]} aria-labelledby={group.id}>
+        <div class="wrap">
+          <h2 id={group.id}>{group.heading}</h2>
+          <p class="lede">{group.intro}</p>
+          <ul class="town-grid">
+            {group.towns.map((t) => (
+              <li>
+                <a class="card card--link card--plan" href={`/brandenburg/${t.slug}/`} data-track="location_click">
+                  <span class="town__county">{t.county}</span>
+                  <span class="card__title">{t.name}</span>
+                  <span class="card__text">{t.quarters.slice(0, 4).join(', ')}</span>
+                  <span class="card__more">Zur Ortsseite</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
 
   <section class="section section--paper" aria-labelledby="weitere">
     <div class="wrap">
-      <p class="kicker">Ebenfalls im Einsatzgebiet</p>
-      <h2 id="weitere">Weitere Orte im Umland</h2>
+      <h2 id="weitere">Ihr Ort ist nicht dabei?</h2>
       <p class="lede">
-        Auch hier sind wir tätig. Eine eigene Seite legen wir erst an, wenn wir vor Ort genug
-        Erfahrung gesammelt haben, um etwas Konkretes über Bebauung, Zufahrt und typische Aufträge
-        schreiben zu können.
+        Dann gehört er wahrscheinlich trotzdem dazu. Diese Auswahl zeigt, wie weit das Gebiet in jede
+        Richtung reicht.
       </p>
-      <ul class="chips">
+      <dl class="directions">
         {
-          draftTowns.map((t) => (
-            <li>
-              <span class="chip">{t.name}</span>
-            </li>
+          directions.map(([direction, places]) => (
+            <div>
+              <dt>{direction}</dt>
+              <dd>{places}</dd>
+            </div>
           ))
         }
-      </ul>
-      <p class="text-muted">
-        Ihr Ort ist nicht dabei? Fragen Sie trotzdem an. Wir sagen Ihnen ehrlich, ob wir hinkommen
-        und was die Anfahrt für Ihren Auftrag bedeutet.
+      </dl>
+      <p class="text-muted edge">
+        Cottbus, Lutherstadt Wittenberg und Stendal liegen ungefähr am Rand des Gebiets. Dort
+        entscheidet die genaue Adresse, ob auch ein kleiner Auftrag möglich ist.
       </p>
-      <p><a class="btn btn--secondary" href="/angebot-anfragen/">Einschätzung anfordern</a></p>
+      <p><a class="btn btn--secondary" href="/angebot-anfragen/">Mit Postleitzahl anfragen</a></p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" aria-labelledby="planung">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="planung">Was Sie im Umland anders planen</h2>
+        <ul>
+          <li>
+            <strong>Nebengebäude mitzählen.</strong> Fotografieren Sie Garage, Schuppen, Scheune und
+            Garten genauso wie die Wohnräume.
+          </li>
+          <li>
+            <strong>Alles in einen Termin legen.</strong> Je weiter die Fahrt, desto mehr lohnt es
+            sich, Räumung, Transport und Übergabe zu verbinden.
+          </li>
+          <li>
+            <strong>Zustand offen nennen.</strong> Sind Räume so voll, dass Wege und Türen nicht mehr frei
+            sind, planen wir anders. Was dann zählt, steht unter
+            <a href="/leistungen/messiwohnung-raeumen/">Messiwohnung räumen</a>.
+          </li>
+          <li>
+            <strong>Halteverbot früh beantragen.</strong> In Brandenburg soll der Antrag mindestens
+            14 Tage vor dem Umzug bei der Straßenverkehrsbehörde sein. Die Schilder müssen einige Tage
+            vorher stehen. Die Regeln beschreibt das
+            <a
+              href="https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99108011153000/herausgeber/BB-102016417/region/120540000000"
+              rel="noopener">Bundesportal für Brandenburg</a
+            >.
+          </li>
+          <li>
+            <strong>Sperrmüll vergleichen.</strong> Manche Landkreise holen Sperrmüll einmal im Jahr
+            kostenlos ab, andere verlangen Gebühren. Für wenige Möbel ist das oft der günstigere Weg.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
     <div class="wrap wrap--mid">
       <Faq items={faq} title="Fragen zum Umland" id="faq-umland" />
     </div>
@@ -135,28 +242,53 @@ const draftTowns = towns.filter((t) => t.status !== 'published');
 
   <section class="wrap wrap--mid section--tight">
     <RelatedServiceLinks
-      slugs={['haushaltsaufloesung-berlin', 'wohnungsaufloesung-berlin', 'entruempelung-berlin']}
-      heading="Was im Umland am häufigsten anfällt"
+      slugs={['haushaltsaufloesung-berlin', 'wohnungsaufloesung-berlin', 'entruempelung-berlin', 'umzug-berlin']}
+      heading="Passende Leistungen im Umland"
       intro="Bei Häusern mit Grundstück und Nebengebäuden sieht der Auftrag anders aus als in einer Berliner Etagenwohnung."
       variant="wide"
     />
   </section>
 
-  <CtaBand location="umland-hub" />
+  <CtaBand
+    location="umland-hub"
+    headline="Ort, Fotos und Wunschtermin schicken"
+    text="Wir sagen Ihnen, ob Ihr Auftrag in unser Gebiet passt und was die Anfahrt bedeutet. Kostenlos und unverbindlich."
+  />
 </Base>
 
 <style>
-  .town-grid {
-    list-style: none;
-    margin: var(--sp-5) 0 0;
-    padding: 0;
+  .rule-grid,
+  .town-grid,
+  .directions {
     display: grid;
     gap: var(--sp-4);
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    list-style: none;
   }
-  @media (min-width: 40em) {
-    .town-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .rule {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rule__label,
+  .town__county {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin: 0 0 var(--sp-2);
+  }
+  .rule__head {
+    font-size: 1.4rem;
+    margin: 0 0 var(--sp-3);
+  }
+  .rule ul {
+    margin: 0 0 var(--sp-5);
+    padding-left: 1.1rem;
+  }
+  .rule .btn {
+    margin-top: auto;
   }
   .town-grid li {
     margin: 0;
@@ -164,13 +296,54 @@ const draftTowns = towns.filter((t) => t.status !== 'published');
   .town-grid a {
     height: 100%;
   }
-  .town__county {
-    display: block;
-    font-size: 0.78rem;
+  .directions > div {
+    border-top: 1px solid var(--line-strong);
+    padding-top: var(--sp-3);
+  }
+  .directions dt {
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: var(--sp-2);
+  }
+  .directions dd {
+    margin: 0.2rem 0 0;
+    color: var(--ink-2);
+  }
+  @media (min-width: 40em) {
+    .rule-grid,
+    .town-grid,
+    .directions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .edge {
+    margin-top: var(--sp-5);
+  }
+  @media (min-width: 62em) {
+    .town-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .directions {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* Am Handy genügen Name und Landkreis: Mit Ortsteilen und Verweiszeile
+     wäre die Liste mehrere Bildschirme lang. */
+  @media (max-width: 39.99em) {
+    .town-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-3);
+    }
+    .town-grid a {
+      padding: var(--sp-4) var(--sp-3);
+    }
+    .town-grid .card__title {
+      font-size: 1rem;
+      margin: 0;
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
+    .town-grid .card__text,
+    .town-grid .card__more {
+      display: none;
+    }
   }
 </style>

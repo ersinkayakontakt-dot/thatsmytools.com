@@ -3,7 +3,7 @@
 > **Diese Datei wird erzeugt.** Sie nicht von Hand ändern —
 > `npm run kit` überschreibt sie. Quelle ist `src/config/site.ts`.
 >
-> Erzeugt am 28.10.2026.
+> Erzeugt am 30.12.2026.
 
 Beim Anlegen eines Profils **nichts abtippen, sondern von hier kopieren.**
 Eine einzige abweichende Schreibweise macht die Nennung wertlos: Sie wird
@@ -43,7 +43,7 @@ Sa: **FEHLT**
 
 ### Kurzbeschreibung (bis ca. 200 Zeichen)
 
-> Entrümpelung, Haushaltsauflösung und Umzug in Berlin und im Umland. Einschätzung nach Fotos oder Besichtigung, feste Absprache vor Beginn, auf Wunsch besenreine Übergabe.
+> Entrümpelung, Haushaltsauflösung und Umzug in Berlin und bis rund 120 km im Umland. Einschätzung nach Fotos oder Besichtigung, feste Absprache vor Beginn, Großaufträge auch weiter entfernt.
 
 ### Namensvarianten
 
@@ -66,9 +66,9 @@ Für Profilfelder, die einen längeren Text erlauben:
 
 ## Google-, Bing- und Apple-Profil
 
-### Beschreibung (616 von 750 Zeichen)
+### Beschreibung (608 von 750 Zeichen)
 
-> Schnellhelfer24 ist ein Berliner Dienstleistungsbetrieb für Entrümpelung, Haushaltsauflösung, Wohnungsauflösung und Nachlassauflösung sowie Umzüge in Berlin und im angrenzenden Brandenburg. Wir räumen Wohnungen, Keller und Gewerbeflächen, holen Sperrmüll und einzelne Möbel ab, bauen Einbauküchen und Einbauten zurück und verlegen auf Wunsch neuen Bodenbelag. Steht ein Übergabetermin fest, planen wir Räumung, Rückbau und Endreinigung rückwärts von diesem Tag. Bei Nachlässen werden Unterlagen gesichert. Die Einschätzung erfolgt nach Fotos oder bei einer Besichtigung, der Umfang wird vor Beginn fest abgesprochen.
+> Schnellhelfer24 ist ein Berliner Dienstleistungsbetrieb für Entrümpelung, Haushaltsauflösung, Wohnungsauflösung und Nachlassauflösung sowie Umzüge in Berlin und bis rund 120 Kilometer im Umland. Große Aufträge übernehmen wir auch weiter entfernt. Wir räumen Wohnungen, Keller und Gewerbeflächen, holen Sperrmüll und einzelne Möbel ab, bauen Einbauküchen und Einbauten zurück und verlegen auf Wunsch neuen Bodenbelag. Steht ein Übergabetermin fest, planen wir Räumung, Rückbau und Endreinigung rückwärts von diesem Tag. Bei Nachlässen werden Unterlagen gesichert. Der Umfang wird vor Beginn fest abgesprochen.
 
 Keine URLs, Telefonnummern, Preise oder Aktionen in dieses Feld. Google
 lehnt sie ab oder sperrt das Profil.
@@ -94,6 +94,10 @@ Tabelle „Leistungen" unten:
 - Innenausbau
 - Trockenbau
 - Möbelmontage
+- Fernumzug von und nach Berlin
+- Haushaltsauflösung überregional: Großaufträge ab 120 km
+- Dachboden entrümpeln
+- Möbeltransport und Kleintransport
 
 Streichen und Tapezieren **nicht** als Leistung oder Kategorie anlegen –
 sie laufen nur über einen Fachbetrieb (docs/HANDWERKSRECHT.md).
@@ -129,10 +133,10 @@ ersetzen (z. B. `myhammer`, `hv-mitte`).
 
 ## Einsatzgebiet
 
-Pankow, Marzahn-Hellersdorf, Charlottenburg-Wilmersdorf, Mitte, Friedrichshain-Kreuzberg, Spandau, Steglitz-Zehlendorf, Tempelhof-Schöneberg, Neukölln, Treptow-Köpenick, Lichtenberg, Reinickendorf, Potsdam, Falkensee
+Pankow, Marzahn-Hellersdorf, Charlottenburg-Wilmersdorf, Mitte, Friedrichshain-Kreuzberg, Spandau, Steglitz-Zehlendorf, Tempelhof-Schöneberg, Neukölln, Treptow-Köpenick, Lichtenberg, Reinickendorf, Potsdam, Falkensee, Hennigsdorf, Oranienburg, Bernau bei Berlin, Ahrensfelde, Hoppegarten, Schönefeld, Königs Wusterhausen, Teltow, Kleinmachnow, Ludwigsfelde, Strausberg, Eberswalde, Fürstenwalde, Brandenburg an der Havel, Frankfurt (Oder)
 
 Nur Gebiete eintragen, die tatsächlich bedient werden.
-**Offen:** Das tatsächliche Einsatzgebiet ist in `areaServed.note` noch nicht bestätigt.
+
 
 ## Leistungen
 
@@ -159,6 +163,10 @@ als Fließtext.
 | Malerarbeiten in Berlin – mit Fachbetrieb abstimmen | Wände und Decken streichen lassen: Umfang, Farbton und Ausführung mit einem Fachbetrieb abstimmen. |
 | Tapezieren in Berlin – Tapeten und Untergrund abstimmen | Raufaser, Vlies- und Mustertapeten mit einem Fachbetrieb passend zu Raum und Untergrund planen. |
 | Möbelmontage in Berlin – Schränke, Betten und Regale | Fertigmöbel, Schränke, Betten und Regale nach Anleitung aufbauen oder für den Umzug abbauen. |
+| Fernumzug von und nach Berlin | Kompletter Haushalt von oder nach Berlin, mit geplantem Volumen und beiden Adressen im Blick. |
+| Haushaltsauflösung überregional: Großaufträge ab 120 km | Häuser, Nachlässe und Betriebe auflösen, die weiter als 120 Kilometer von Berlin entfernt sind. |
+| Dachboden entrümpeln lassen in Berlin | Dachböden, Speicher und Verschläge räumen, auch bei engen Zugängen. |
+| Möbeltransport und Kleintransport in Berlin | Sofa, Schrank oder Waschmaschine abholen, tragen und an die neue Adresse bringen. |
 
 ## Bilder
 

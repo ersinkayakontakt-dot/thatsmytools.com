@@ -1,6 +1,6 @@
 /** Fragen richten sich nach dem Vorhaben; keine Preise oder Verfügbarkeiten ableiten. */
 export interface RequestProfile {
-  kind: 'clearance' | 'assembly' | 'project' | 'surface' | 'advice';
+  kind: 'clearance' | 'assembly' | 'transport' | 'project' | 'surface' | 'advice';
   areaLabel: string; areaHint: string; areaPlaceholder: string;
   description: string; photoHint: string; note: string;
 }
@@ -33,6 +33,21 @@ export function requestProfileFor(slug: string): RequestProfile {
     description: 'Was möchten Sie verändern? Beschreiben Sie den jetzigen Zustand, das gewünschte Ergebnis und bereits geplante Arbeiten.',
     photoHint: 'Zeigen Sie die betroffenen Räume und Anschlussstellen. Ein vorhandener Plan kann später gemeinsam besprochen werden.',
     note: 'Wir klären zuerst Umfang und Zuständigkeiten. Erforderliche Facharbeiten werden gesondert abgestimmt.'
+  };
+  if (slug === 'kleintransport-moebeltransport-berlin') return {
+    ...general, kind: 'transport', areaLabel: 'Möbel oder Geräte', areaHint: '', areaPlaceholder: '',
+    description: 'Was soll transportiert werden, und wohin? Bitte Zieladresse mit Postleitzahl, Etage und Aufzug, Maße und ungefähres Gewicht nennen.',
+    photoHint: 'Ein Foto des Möbelstücks oder aus der Anzeige genügt. Hilfreich ist auch die engste Stelle im Treppenhaus.',
+    note: 'Unten geben Sie die Abholadresse an. Die Zieladresse schreiben Sie bitte in die Beschreibung.'
+  };
+  if (['umzug-berlin', 'seniorenumzug-berlin', 'fernumzug-berlin'].includes(slug)) return {
+    ...general, areaLabel: 'Wie groß ist der Haushalt ungefähr?',
+    description: 'Wohin geht der Umzug? Bitte Zieladresse mit Postleitzahl, Etage und Aufzug nennen. Was kommt mit, was soll entsorgt werden?',
+    note: 'Unten geben Sie die Adresse an, an der wir verladen. Die Zieladresse schreiben Sie bitte in die Beschreibung.'
+  };
+  if (slug === 'haushaltsaufloesung-ueberregional') return {
+    ...general, description: 'Welche Gebäude und Nebenräume sollen geräumt werden? Wer hat Schlüssel, bis wann muss alles leer sein, und soll etwas nach Berlin gebracht werden?',
+    note: 'Bitte Postleitzahl und Ort des Objekts angeben, nicht Ihre eigene Adresse.'
   };
   return general;
 }

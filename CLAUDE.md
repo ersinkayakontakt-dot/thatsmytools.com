@@ -88,6 +88,10 @@ Torwächter: Metadaten, Linkgraph, Kannibalisierung, Schema, Bilder,
 Kontrast. **FEHLER blockieren die Veröffentlichung, Warnungen brauchen eine
 redaktionelle Entscheidung.**
 
+Stand 30.12.2026 (REGION-2026-01): 0 Fehler, **2 Warnungen** (91 Seiten, 83 indexierbar).
+Beide sind in E-018 begründet: Umzug liegt knapp vor Hausverwaltungen und Messiwohnung,
+weil alle Ortsseiten „Entrümpelung und Umzug“ heißen. Jede weitere ist neu.
+
 Stand 02.11.2026 (SEO-2026-08): 0 Fehler, **0 Warnungen** (84 Seiten, 64 indexierbar). Davor 21.10.2026 (SEO-2026-05): 0 Fehler, 0 Warnungen (80 Seiten, 60 indexierbar).
 Von 11 auf 0 durch kontextuelle Verweise im Fließtext von Leistungsseiten und
 zwei neue Ratgeber – ohne Prioritäten oder Prüfschwellen zu ändern.

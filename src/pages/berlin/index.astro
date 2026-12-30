@@ -51,7 +51,7 @@ const schema = buildGraph([
   organizationNode(),
   websiteNode(),
   breadcrumbNode(path, crumbs),
-  webPageNode({ url: path, name: title, description, dateModified: '2026-07-29' }),
+  webPageNode({ url: path, name: title, description, dateModified: page.lastmod }),
   faqNode(path, faq),
 ]);
 
@@ -130,8 +130,9 @@ const schema = buildGraph([
       <p class="kicker">Über die Stadtgrenze hinaus</p>
       <h2 id="umland">Berliner Umland</h2>
       <p class="lede">
-        Im angrenzenden Brandenburg arbeiten wir ebenfalls. Dort ist die Zufahrt meist einfacher, das
-        Volumen bei Häusern mit Grundstück dafür oft deutlich höher als erwartet.
+        Auch bis rund 120 Kilometer um Berlin übernehmen wir jede Auftragsgröße. Dort ist die Zufahrt
+        meist einfacher, das Volumen bei Häusern mit Grundstück dafür oft höher als erwartet. Für
+        diese Orte gibt es eigene Seiten:
       </p>
       <ul class="chips">
         {
@@ -144,7 +145,7 @@ const schema = buildGraph([
           ))
         }
       </ul>
-      <p><a class="btn btn--secondary" href="/brandenburg/">Einsatzgebiet Umland</a></p>
+      <p><a class="btn btn--secondary" href="/brandenburg/">Alle Orte im Umland ansehen</a></p>
     </div>
   </section>
 

@@ -812,6 +812,7 @@ export const guides: Guide[] = [
         p: [
           'Ein großer Teil der Nachlassauflösungen wird von Angehörigen beauftragt, die weit entfernt wohnen. Das ist gut machbar, wenn drei Dinge geklärt sind: Wer hat einen Schlüssel, wer darf beauftragen und wie werden Entscheidungen dokumentiert.',
           'Praktisch bewährt hat sich: eine Besichtigung mit Fotoprotokoll, eine schriftliche Absprache darüber, was gesichert wird, und eine Fotodokumentation der Fundstücke, bevor endgültig entschieden wird. Die Übergabe an den Vermieter können wir mit Vollmacht übernehmen.',
+          'Umgekehrt geht es auch: Sie leben in Berlin, das Elternhaus steht in einem anderen Bundesland. Wie eine [Auflösung über 120 Kilometer Entfernung](/leistungen/haushaltsaufloesung-ueberregional/) abläuft, steht auf der Leistungsseite.',
         ],
       },
       {
@@ -843,7 +844,7 @@ export const guides: Guide[] = [
     related: ['mietvertrag-kuendigen-todesfall', 'wohnungsaufloesung-checkliste-pdf', 'kosten-haushaltsaufloesung-berlin'],
     services: ['nachlassaufloesung-berlin', 'haushaltsaufloesung-berlin', 'wohnungsaufloesung-berlin'],
     published: '2026-07-29',
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -1091,7 +1092,7 @@ export const guides: Guide[] = [
         steps: [
           {
             title: 'Zuständigkeit klären',
-            text: 'Zuständig ist das Straßen- und Grünflächenamt bzw. die Straßenverkehrsbehörde des Bezirks, in dem die Adresse liegt. Bei einem Umzug innerhalb Berlins mit zwei Adressen in verschiedenen Bezirken brauchen Sie zwei Anträge.',
+            text: 'Zuständig ist das Straßen- und Grünflächenamt bzw. die Straßenverkehrsbehörde des Bezirks, in dem die Adresse liegt. Bei einem Umzug innerhalb Berlins mit zwei Adressen in verschiedenen Bezirken brauchen Sie zwei Anträge. Beim [Fernumzug](/leistungen/fernumzug-berlin/) gelten am anderen Ort die Fristen der dortigen Stadt.',
           },
           {
             title: 'Antrag stellen',
@@ -1155,7 +1156,7 @@ export const guides: Guide[] = [
     related: ['umzugskosten-jobcenter-berlin', 'checkliste-wohnungsuebergabe', 'entruempelung-vorbereiten'],
     services: ['umzug-berlin', 'seniorenumzug-berlin'],
     published: '2026-07-29',
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */

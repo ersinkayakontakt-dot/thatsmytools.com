@@ -277,7 +277,8 @@ const steps = [
           data-validate="Bitte geben Sie eine fünfstellige Postleitzahl ein."
         />
         <p class="field__hint" id="plz-hint">
-          Fünf Ziffern. Daran erkennen wir Anfahrt und Parksituation.
+          Fünf Ziffern der Adresse, an der wir räumen, abholen oder arbeiten. Bis rund {site.areaServed.radiusKm} km um
+          Berlin übernehmen wir jede Auftragsgröße, weiter entfernt große Aufträge.
         </p>
         <!--
           Hinweis zum Einsatzgebiet. Bleibt leer und verborgen, solange keine
@@ -1306,11 +1307,11 @@ const steps = [
       var selected = form.querySelector('input[name="leistung"]:checked');
       activeProfile = selected && Object.prototype.hasOwnProperty.call(profiles,selected.value) ? profiles[selected.value] : adviceProfile;
       var isClearance = activeProfile.kind === 'clearance';
-      var isAssembly = activeProfile.kind === 'assembly' || activeProfile.kind === 'advice';
+      var isAssembly = activeProfile.kind === 'assembly' || activeProfile.kind === 'transport' || activeProfile.kind === 'advice';
       activeSteps = isClearance ? [1,2,3,4,5,6] : isAssembly ? [1,2,4,6] : [1,2,4,5,6];
       clearanceGroups.forEach(function(group){ enableGroup(group,isClearance); });
       enableGroup(handoverToggleWrap, isClearance);
-      enableGroup(areaGroup, activeProfile.kind !== 'assembly');
+      enableGroup(areaGroup, activeProfile.kind !== 'assembly' && activeProfile.kind !== 'transport');
       if (isClearance) accessMarker.after(access); else steps[1].querySelector('.nav-row').before(access);
       if (isAssembly) steps[3].querySelector('.nav-row').before(photoFields); else photoMarker.after(photoFields);
       root.querySelector('label[for="flaeche"]').textContent = activeProfile.areaLabel;
@@ -1496,7 +1497,7 @@ const steps = [
         var label = li.querySelector('.progress__label');
         if (label) {
           if (!label.dataset.original) label.dataset.original=label.textContent;
-          label.textContent = i===1 ? 'Ort & Details' : i===3 && (activeProfile.kind==='assembly'||activeProfile.kind==='advice') ? 'Fotos & Wunschzeit' : i===5 ? 'Prüfen & Senden' : label.dataset.original;
+          label.textContent = i===1 ? 'Ort & Details' : i===3 && (activeProfile.kind==='assembly'||activeProfile.kind==='transport'||activeProfile.kind==='advice') ? 'Fotos & Wunschzeit' : i===5 ? 'Prüfen & Senden' : label.dataset.original;
         }
         if (i + 1 === n) li.setAttribute('data-current', '');
         else if (i + 1 < n) li.setAttribute('data-done', '');
@@ -1794,6 +1795,10 @@ const steps = [
       updateHandover();
       save();
     }
+    /* Ort von einer Standortseite übernehmen, eigene Eingaben gehen vor. */
+    var requestedPlace = new URLSearchParams(window.location.search).get('ort');
+    var placeField = root.querySelector('#ort');
+    if (requestedPlace && placeField && !placeField.value) placeField.value = requestedPlace.trim().slice(0, 80);
     var filterBar = root.querySelector('[data-service-filter]');
     if (filterBar) filterBar.hidden = false;
     filterServices('start');

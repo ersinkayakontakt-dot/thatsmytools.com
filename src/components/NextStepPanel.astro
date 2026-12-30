@@ -41,9 +41,11 @@ interface Props {
   text?: string;
   /** Zusätzliche Verweise unter der Handlung. */
   links?: { href: string; label: string }[];
+  /** Abweichendes Ziel der Anfrage, z. B. mit übernommenem Ort. */
+  requestHref?: string;
 }
 
-const { pageId, heading, text, links = [] } = Astro.props;
+const { pageId, heading, text, links = [], requestHref } = Astro.props;
 const page = seoPage(pageId);
 
 /**
@@ -106,7 +108,7 @@ const GOALS: Record<
 
 const baseGoal = GOALS[page.conversionGoal];
 const requestedService = page.id.startsWith('service:') ? page.id.slice(8) : page.requiredOutboundLinks.find(id=>id.startsWith('service:'))?.slice(8);
-const goal = {...baseGoal, href: baseGoal.href===primaryCta.href ? requestHrefForService(requestedService) : baseGoal.href};
+const goal = {...baseGoal, href: baseGoal.href===primaryCta.href ? (requestHref ?? requestHrefForService(requestedService)) : baseGoal.href};
 const isExternal = goal.href.startsWith('http');
 ---
 

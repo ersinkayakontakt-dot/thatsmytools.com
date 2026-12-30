@@ -96,7 +96,7 @@ export function mcpData() {
       einsatzgebiet: {
         berlin: publishedDistricts.map((d) => d.name),
         umland: publishedTowns.map((t) => t.name),
-        hinweis: 'Aufgeführt sind Orte mit eigener Seite. Weitere Orte im Berliner Umland bitte anfragen.',
+        hinweis: `Aufgeführt sind Orte mit eigener Seite, weitere Orte gehören ebenfalls dazu. ${realValue(site.areaServed.note) ?? ''}`.trim(),
       },
       anfrageformular: absoluteUrl('/angebot-anfragen/'),
       ueberUns: absoluteUrl('/ueber-uns/'),

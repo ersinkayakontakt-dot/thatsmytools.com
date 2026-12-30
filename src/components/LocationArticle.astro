@@ -13,6 +13,8 @@ import { casesForLocation } from '../data/cases';
 import { formatDate } from '../lib/text';
 import { checkLocation } from '../lib/publishGuard';
 import { seoPage } from '../data/seo-pages';
+import { requestHrefForPlace } from '../lib/contact';
+import { site } from '../config/site';
 
 /**
  * Gemeinsame Darstellung für Bezirks- und Ortsseiten.
@@ -29,7 +31,10 @@ interface Props {
 const { loc, hub, indexable } = Astro.props;
 const guard = checkLocation(loc);
 const cases = casesForLocation(loc.slug);
-const quartersLabel = hub === 'berlin' ? 'Ortsteile im Bezirk' : 'Ortsteile';
+const quartersLabel = hub === 'berlin' ? 'Ortsteile im Bezirk' : `Ortsteile und Wohngebiete in ${loc.name}`;
+/* Der Ort steht dann schon im Formular, bleibt dort aber änderbar. */
+const requestHref = requestHrefForPlace(hub === 'berlin' ? (loc as District).fullName : loc.name);
+const nearby = hub === 'brandenburg' ? (loc as Town).nearby : undefined;
 
 const pageId = `${hub === 'berlin' ? 'district' : 'town'}:${loc.slug}`;
 
@@ -83,7 +88,7 @@ const focus = loc.focusServices
           <p>
             {hub === 'berlin'
               ? 'Zum Bezirk gehören diese Ortsteile:'
-              : 'Zu diesem Einsatzgebiet gehören unter anderem diese Ortsteile:'}
+              : 'Wir kommen in alle Teile des Orts. Dazu gehören unter anderem:'}
           </p>
           <ul class="chips">
             {loc.quarters.map((q) => (
@@ -99,10 +104,10 @@ const focus = loc.focusServices
     {
       loc.buildings.length > 0 && (
         <section>
-          <h2>Welche Gebäude uns hier begegnen</h2>
+          <h2>{hub === 'berlin' ? 'Welche Gebäude uns hier begegnen' : 'Welche Gebäude hier typisch sind'}</h2>
           <p>
-            Die Bauform entscheidet über den Aufwand oft stärker als die Wohnungsgröße. Was hier
-            typisch ist:
+            Die Bauform entscheidet über den Aufwand oft stärker als die Wohnungsgröße.
+            {hub === 'berlin' ? ' Was hier typisch ist:' : ''}
           </p>
           <ul class="marked">
             {loc.buildings.map((b) => (
@@ -135,7 +140,7 @@ const focus = loc.focusServices
     {
       focus.length > 0 && (
         <section>
-          <h2>Hier besonders häufig angefragt</h2>
+          <h2>{hub === 'berlin' ? 'Hier besonders häufig angefragt' : `Passende Leistungen für ${loc.name}`}</h2>
           <ul class="focus">
             {focus.map((s) => (
               <li>
@@ -153,7 +158,28 @@ const focus = loc.focusServices
       )
     }
 
-    <section>
+    {
+      hub === 'brandenburg' && (loc as Town).ring === 'weiter' && (
+        <section>
+          <h2>Von {loc.name} noch weiter weg?</h2>
+          <p>
+            {loc.name} liegt innerhalb der rund {site.areaServed.radiusKm} Kilometer um Berlin, in
+            denen wir jede Auftragsgröße übernehmen. Führt der Umzug weiter hinaus, passt der{' '}
+            <a href="/leistungen/fernumzug-berlin/">Fernumzug</a>. Steht das Haus selbst außerhalb
+            dieses Gebiets, übernehmen wir{' '}
+            <a href="/leistungen/haushaltsaufloesung-ueberregional/">
+              größere Auflösungen über 120 Kilometer
+            </a>
+            .
+          </p>
+        </section>
+      )
+    }
+
+    {/* Umlandorte ohne freigegebenen Bericht zeigen hier nichts: Ein Absatz
+        darüber, dass es noch keine Berichte gibt, stünde sonst wortgleich auf
+        jeder Ortsseite. */}
+    {(hub === 'berlin' || cases.length > 0) && <section>
       <h2>Einsätze in {loc.name}</h2>
       {
         cases.length > 0 ? (
@@ -177,14 +203,19 @@ const focus = loc.focusServices
           </>
         )
       }
-    </section>
+    </section>}
 
     <Faq items={loc.faq} title={`Häufige Fragen zu ${loc.name}`} id={`faq-${loc.slug}`} />
 
     <NextStepPanel
       pageId={pageId}
       heading={`Einsatz in ${loc.name} anfragen`}
-      text={`Schicken Sie Fotos aus jedem Raum, dazu Etage, Aufzug und die Halteposition vor dem Haus. Für ${loc.name} können wir den Aufwand dann ohne Besichtigung einschätzen.`}
+      text={
+        hub === 'berlin'
+          ? `Schicken Sie Fotos aus jedem Raum, dazu Etage, Aufzug und die Halteposition vor dem Haus. Für ${loc.name} können wir den Aufwand dann ohne Besichtigung einschätzen.`
+          : `Schicken Sie Fotos aus jedem Raum und von den Nebengebäuden, dazu Etage, Zufahrt und Wunschtermin. Damit bekommen Sie eine erste Einschätzung. Bei größeren Häusern sehen wir uns das Objekt vorher an.`
+      }
+      requestHref={requestHref}
     />
 
     <p class="updated">
@@ -198,18 +229,21 @@ const focus = loc.focusServices
       location={`standort-${loc.slug}`}
       headline={`Einsatz in ${loc.name} anfragen`}
       text="Schicken Sie Fotos aus jedem Raum, dazu Etage und Aufzug. Dann können wir den Aufwand einschätzen."
+      requestHref={requestHref}
     />
 
     <RelevantLocations
       scope={hub}
       current={loc.slug}
-      heading="Weitere Gebiete"
+      heading={hub === 'berlin' ? 'Weitere Gebiete' : 'Weitere Orte in der Region'}
       limit={6}
+      only={nearby}
     />
 
     <ContactCard
       location={`standort-${loc.slug}-folgend`}
       headline={`Einsatz in ${loc.name} anfragen`}
+      requestHref={requestHref}
       follow
     />
   </div>

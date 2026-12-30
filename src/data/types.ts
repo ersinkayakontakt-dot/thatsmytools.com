@@ -182,6 +182,10 @@ export interface Town {
   name: string;
   /** Landkreis */
   county: string;
+  /** Lage zu Berlin: 'nah' = grenznah, 'weiter' = weiter draußen, bis rund 120 km. */
+  ring: 'nah' | 'weiter';
+  /** Slugs benachbarter Orte, die auf der Ortsseite verlinkt werden. */
+  nearby: string[];
   metaTitle: string;
   metaDescription: string;
   h1: string;

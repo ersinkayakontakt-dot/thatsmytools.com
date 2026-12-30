@@ -5,6 +5,7 @@ import LocationArticle from '../../components/LocationArticle.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { towns } from '../../data/towns';
 import { locationIsIndexable } from '../../lib/publishGuard';
+import { requestHrefForPlace } from '../../lib/contact';
 import {
   buildGraph,
   organizationNode,
@@ -58,6 +59,11 @@ const schema = buildGraph([
   <CtaBand
     location={`ort-${town.slug}`}
     headline={`Einsatz in ${town.name} anfragen`}
-    text="Bei Häusern mit Grundstück gehören Garage, Schuppen, Gartenhaus und Garten in die Anfrage. Sie machen oft den größeren Teil des Volumens aus."
+    text={
+      town.ring === 'nah'
+        ? 'Bei Häusern mit Grundstück gehören Garage, Schuppen, Gartenhaus und Garten in die Anfrage. Sie machen oft den größeren Teil des Volumens aus.'
+        : 'Nennen Sie alle Räume und Nebengebäude, die Etage und Ihren Wunschtermin. Je vollständiger die Angaben, desto eher reicht eine einzige Anfahrt.'
+    }
+    requestHref={requestHrefForPlace(town.name)}
   />
 </Base>

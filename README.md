@@ -110,9 +110,8 @@ Sitemap heraus. Die Regel lässt sich nicht versehentlich umgehen.
 
 So entstehen keine zwölf fast identischen Bezirksseiten.
 
-Aktuell veröffentlicht: 12 von 12 Bezirken, 2 von 12 Orten im Umland. Die
-zehn übrigen Umlandorte existieren als Entwurf und warten auf bestätigte
-Einsatzgebiete.
+Aktuell veröffentlicht: 12 Bezirke und 17 Orte im Umland (Einsatzgebiet
+rund 120 km, E-018). Quellen der Ortstexte: `docs/QUELLEN-ORTSSEITEN.md`.
 
 ### 3. Eine Quelle für Unternehmensdaten
 
@@ -138,13 +137,14 @@ zwischen Seiten sind dadurch ausgeschlossen.
 | `docs/EINTRAGS-KIT.md` | **Wird erzeugt.** Alle Unternehmensangaben in der Form, in der sie in Portale und Verzeichnisse kopiert werden |
 | `docs/HOSTINGER-AKTUALISIEREN.md` | Website bei Hostinger aktualisieren: PowerShell-Skript und GitHub-Ablauf |
 | `docs/ARCHITEKTUR.md` | Warum Astro, warum PHP fürs Formular, Deployment, Performance-Budget |
+| `docs/QUELLEN-ORTSSEITEN.md` | Woher die Angaben auf den Umlandseiten stammen |
 | `docs/KI-CRAWLER.md` | Welche KI-Bots erlaubt sind und warum |
 
 ---
 
 ## Stand
 
-50 indexierbare Seiten, 18 weitere Inhalte als Entwurf.
+83 indexierbare Seiten, zwei Leistungen als Entwurf (Stand 30.12.2026).
 
 Was fehlt, sind keine Funktionen, sondern echte Unternehmensdaten. Die Liste
 steht in `CONTENT-TODO.md`, Abschnitt A.

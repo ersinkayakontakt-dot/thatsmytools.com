@@ -20,6 +20,8 @@ interface Props {
   limit?: number;
   /** Slug der aktuellen Standortseite – nie auf sich selbst verlinken. */
   current?: string;
+  /** Nur diese Umlandorte zeigen, in dieser Reihenfolge (Nachbarorte). */
+  only?: string[];
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   variant = 'side',
   limit = 8,
   current,
+  only,
 } = Astro.props;
 
 const districts =
@@ -41,18 +44,21 @@ const districts =
 const towns =
   scope === 'berlin'
     ? []
-    : publishedTowns
+    : (only
+        ? only.map((slug) => publishedTowns.find((t) => t.slug === slug)).filter((t) => t !== undefined)
+        : publishedTowns
+      )
         .filter((t) => t.slug !== current)
         .map((t) => ({ href: `/brandenburg/${t.slug}/`, label: t.name, meta: t.county }));
 
 const hub =
   scope === 'brandenburg'
-    ? [{ href: '/brandenburg/', label: 'Alle Orte im Berliner Umland', meta: 'Übersicht' }]
+    ? [{ href: '/brandenburg/', label: 'Alle Orte im Umland bis 120 km', meta: 'Übersicht' }]
     : scope === 'berlin'
       ? [{ href: '/berlin/', label: 'Alle zwölf Berliner Bezirke', meta: 'Übersicht' }]
       : [
           { href: '/berlin/', label: 'Alle zwölf Berliner Bezirke', meta: 'Übersicht' },
-          { href: '/brandenburg/', label: 'Alle Orte im Berliner Umland', meta: 'Übersicht' },
+          { href: '/brandenburg/', label: 'Alle Orte im Umland bis 120 km', meta: 'Übersicht' },
         ];
 
 const items = [...districts, ...towns].slice(0, limit).concat(hub);

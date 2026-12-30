@@ -15,6 +15,13 @@ import Todo from './Todo.astro';
 const year = new Date().getFullYear();
 const addr = addressLine();
 const hoursNote = realValue(site.openingHoursNote);
+
+/* Nur einige Umlandorte im Fuß jeder Seite, alle übrigen stehen auf der
+   Übersichtsseite. Sonst wird hieraus der Ortslisten-Block, den die Regel
+   oben ausschließt. */
+const footerTowns = ['potsdam', 'falkensee', 'oranienburg', 'bernau-bei-berlin', 'koenigs-wusterhausen']
+  .map((slug) => publishedTowns.find((t) => t.slug === slug))
+  .filter((t) => t !== undefined);
 ---
 
 <footer class="site-footer">
@@ -23,7 +30,8 @@ const hoursNote = realValue(site.openingHoursNote);
       <div class="footer-col footer-col--brand">
         <p class="footer-name">Schnellhelfer<span>24</span></p>
         <p class="footer-claim">
-          Entrümpelung, Auflösung und Umzug in Berlin und im Berliner Umland.
+          Entrümpelung, Auflösung und Umzug in Berlin und bis rund 120 km im Umland. Großaufträge auch
+          weiter entfernt.
         </p>
 
         <ul class="footer-contact">
@@ -98,9 +106,9 @@ const hoursNote = realValue(site.openingHoursNote);
               </li>
             ))
           }
-          <li><a href="/brandenburg/">Berliner Umland</a></li>
+          <li><a href="/brandenburg/">Umland bis 120 km</a></li>
           {
-            publishedTowns.map((t) => (
+            footerTowns.map((t) => (
               <li>
                 <a href={`/brandenburg/${t.slug}/`}>{t.name}</a>
               </li>
@@ -113,6 +121,7 @@ const hoursNote = realValue(site.openingHoursNote);
         <h2 class="footer-head" id="f-info">Information</h2>
         <ul>
           <li><a href="/kosten/">Kosten & Preisfaktoren</a></li>
+          <li><a href="/leistungen/haushaltsaufloesung-ueberregional/">Großaufträge über 120 km</a></li>
           <li><a href="/hausverwaltungen-immobilienpartner/">Für Hausverwaltungen</a></li>
           <li><a href="/ratgeber/">Ratgeber</a></li>
           <li><a href="/einsatzberichte/">Einsatzberichte</a></li>

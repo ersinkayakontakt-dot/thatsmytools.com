@@ -31,7 +31,7 @@ const schema = buildGraph([
   organizationNode(),
   websiteNode(),
   breadcrumbNode(path, crumbs),
-  webPageNode({ url: path, name: title, description, dateModified: '2026-07-29' }),
+  webPageNode({ url: path, name: title, description, dateModified: page.lastmod }),
 ]);
 
 const addr = addressLine();
@@ -192,10 +192,11 @@ const dayNames: Record<string, string> = {
         <section class="side-box">
           <h2 class="side-box__head">Einsatzgebiet</h2>
           <p>
-            {site.areaServed.primary} und {site.areaServed.secondary}.
+            {site.areaServed.primary} und {site.areaServed.secondary}. {site.areaServed.note}
           </p>
           <p class="text-muted">
-            <a href="/berlin/">Berliner Bezirke</a> · <a href="/brandenburg/">Umland</a>
+            <a href="/berlin/">Berliner Bezirke</a> · <a href="/brandenburg/">Umland bis 120 km</a> ·{' '}
+            <a href="/leistungen/haushaltsaufloesung-ueberregional/">Großaufträge</a>
           </p>
         </section>
       </div>

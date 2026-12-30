@@ -21,13 +21,15 @@ interface Props {
    * übergebene `headline`/`text` haben weiterhin Vorrang.
    */
   pageId?: string;
+  /** Abweichendes Ziel der Anfrage, z. B. mit übernommenem Ort. */
+  requestHref?: string;
 }
-const { headline, text, location = 'cta-band', pageId } = Astro.props;
+const { headline, text, location = 'cta-band', pageId, requestHref: givenHref } = Astro.props;
 
 const page = pageId ? seoPage(pageId) : undefined;
 const goal = page?.conversionGoal ?? 'complete_project_request';
 const requestedService = page?.id.startsWith('service:') ? page.id.slice(8) : page?.requiredOutboundLinks.find(id=>id.startsWith('service:'))?.slice(8);
-const requestHref=requestHrefForService(requestedService);
+const requestHref = givenHref ?? requestHrefForService(requestedService);
 
 /**
  * Formulierungen je Conversion-Ziel. Sie stehen hier und nicht in jeder

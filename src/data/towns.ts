@@ -1,4 +1,5 @@
 import type { Town } from './types.ts';
+import { additionalTowns } from './additionalTowns.ts';
 
 /**
  * BERLINER UMLAND (BRANDENBURG)
@@ -7,6 +8,10 @@ import type { Town } from './types.ts';
  * online, wenn sie eigenständige Inhalte hat. Alles andere bleibt Entwurf.
  *
  * Bewusst KEINE automatisch erzeugten Kombinationen aus Leistung und Ort.
+ *
+ * Einsatzgebiet seit 30.12.2026 (Betreiberangabe, REGION-2026-01): bis rund
+ * 120 km alle Leistungen, darüber hinaus nur Großaufträge. Die weiteren Orte
+ * stehen in additionalTowns.ts.
  */
 
 export const towns: Town[] = [
@@ -14,6 +19,8 @@ export const towns: Town[] = [
   {
     slug: 'potsdam',
     status: 'published',
+    ring: 'nah',
+    nearby: ['kleinmachnow', 'teltow', 'falkensee'],
     name: 'Potsdam',
     county: 'kreisfreie Stadt',
     h1: 'Entrümpelung und Umzug in Potsdam',
@@ -39,7 +46,7 @@ export const towns: Town[] = [
       'Fahrland',
     ],
     intro: [
-      'Potsdam liegt für uns am westlichen Rand des regelmäßigen Einsatzgebiets und ist über die Anbindung Richtung Zehlendorf und über die A115 gut erreichbar. Wir fahren dort regelmäßig hin, planen aber die Anfahrt in die Kalkulation ein, weil sie länger dauert als ein innerstädtischer Einsatz in Berlin.',
+      'Potsdam schließt südwestlich an Berlin an und ist über Zehlendorf und die A115 gut erreichbar. Wir fahren dort regelmäßig hin, planen aber die Anfahrt in die Kalkulation ein, weil sie länger dauert als ein innerstädtischer Einsatz in Berlin.',
       'Für die Einschätzung ist in Potsdam der Stadtteil die wichtigste Angabe. In der Innenstadt und in Babelsberg sind die Straßen eng, das Halten vor dem Haus ist oft nur mit Genehmigung möglich, und viele Gebäude stehen unter Denkmalschutz. In den Wohngebieten im Süden und Osten ist die Zufahrt dagegen unproblematisch.',
     ],
     buildings: [
@@ -68,7 +75,7 @@ export const towns: Town[] = [
       {
         h: 'Villengrundstücke in den Vorstädten',
         p: [
-          'Bei Haus- und Villenräumungen in der Berliner Vorstadt, in Nauen oder in Bornim ist die Zufahrt selten das Problem. Der Aufwand steckt im Volumen: Keller, Dachboden, Garage, Gartenhaus, Terrasse und Garten kommen zusammen.',
+          'Bei Haus- und Villenräumungen in der Berliner Vorstadt, der Nauener Vorstadt oder in Bornim ist die Zufahrt selten das Problem. Der Aufwand steckt im Volumen: Keller, Dachboden, Garage, Gartenhaus, Terrasse und Garten kommen zusammen.',
           'Für eine belastbare Einschätzung brauchen wir Fotos von allen Nebengebäuden. Bei Grundstücken über 800 Quadratmetern empfehlen wir statt einer Fotoeinschätzung eine Besichtigung, weil der Umfang sonst regelmäßig unterschätzt wird.',
         ],
       },
@@ -100,13 +107,15 @@ export const towns: Town[] = [
     ],
     differentiator:
       'Drei klar unterschiedliche Bebauungsformen in einer Stadt, Denkmalschutz in der Innenstadt, Villengrundstücke mit unterschätztem Volumen. Eigener Abschnitt zum Arbeiten in denkmalgeschützten Treppenhäusern.',
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
   {
     slug: 'falkensee',
     status: 'published',
+    ring: 'nah',
+    nearby: ['hennigsdorf', 'potsdam', 'brandenburg-an-der-havel'],
     name: 'Falkensee',
     county: 'Landkreis Havelland',
     h1: 'Entrümpelung und Umzug in Falkensee',
@@ -197,45 +206,11 @@ export const towns: Town[] = [
     ],
     differentiator:
       'Reines Einfamilienhausgebiet direkt an der Stadtgrenze. Schwerpunkt auf Grundstücksräumung, Nebengebäuden und dem systematisch unterschätzten Volumen, statt auf Etagen und Halteverbotszone.',
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
-  /* ================================================================== */
-  /* ENTWÜRFE – noindex, nicht in Sitemap, nicht verlinkt               */
-  /* ================================================================== */
-  draftTown('hennigsdorf', 'Hennigsdorf', 'Landkreis Oberhavel'),
-  draftTown('oranienburg', 'Oranienburg', 'Landkreis Oberhavel'),
-  draftTown('bernau-bei-berlin', 'Bernau bei Berlin', 'Landkreis Barnim'),
-  draftTown('ahrensfelde', 'Ahrensfelde', 'Landkreis Barnim'),
-  draftTown('hoppegarten', 'Hoppegarten', 'Landkreis Märkisch-Oderland'),
-  draftTown('schoenefeld', 'Schönefeld', 'Landkreis Dahme-Spreewald'),
-  draftTown('koenigs-wusterhausen', 'Königs Wusterhausen', 'Landkreis Dahme-Spreewald'),
-  draftTown('teltow', 'Teltow', 'Landkreis Potsdam-Mittelmark'),
-  draftTown('kleinmachnow', 'Kleinmachnow', 'Landkreis Potsdam-Mittelmark'),
-  draftTown('ludwigsfelde', 'Ludwigsfelde', 'Landkreis Teltow-Fläming'),
+  ...additionalTowns,
 ];
-
-function draftTown(slug: string, name: string, county: string): Town {
-  return {
-    slug,
-    status: 'draft',
-    name,
-    county,
-    h1: `Entrümpelung und Umzug in ${name}`,
-    metaTitle: `Entrümpelung & Umzug ${name}`,
-    metaDescription: `Entrümpelung, Auflösung und Umzug in ${name}. Diese Seite befindet sich in Vorbereitung.`,
-    answer: `${name} liegt im ${county}. Diese Ortsseite wird derzeit mit ortsspezifischen Inhalten ergänzt und ist noch nicht veröffentlicht.`,
-    quarters: [],
-    intro: [],
-    buildings: [],
-    access: [],
-    cases: [],
-    focusServices: [],
-    faq: [],
-    differentiator: '',
-    updated: '2026-07-29',
-  };
-}
 
 export const publishedTowns = towns.filter((t) => t.status === 'published');
 

@@ -98,7 +98,7 @@ const staticPages: StaticPage[] = [
     ],
     allowedSchemaTypes: ['WebPage', 'FAQPage'],
     ownOgImage: true,
-    lastmod: '2026-10-22',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {
@@ -115,7 +115,7 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'complete_project_request',
     targetRegion: ['Berlin', 'Berliner Umland'],
     allowedSchemaTypes: [...HUB_SCHEMA, 'FAQPage'],
-    lastmod: '2026-10-19',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {
@@ -149,16 +149,16 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'complete_project_request',
     targetRegion: ['Berlin'],
     allowedSchemaTypes: [...HUB_SCHEMA, 'FAQPage'],
-    lastmod: '2026-07-29',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {
     id: 'brandenburg',
     url: '/brandenburg/',
     pageType: 'hub',
-    title: 'Einsatzgebiet Berliner Umland | Schnellhelfer24',
+    title: 'Entrümpelung & Umzug im Berliner Umland bis 120 km',
     metaDescription:
-      'Entrümpelung, Haushaltsauflösung und Umzug im Berliner Umland: Potsdam, Falkensee und weitere Orte in Brandenburg. Was bei Häusern mit Grundstück zu beachten ist.',
+      'Entrümpelung, Haushaltsauflösung und Umzug im Berliner Umland bis rund 120 km, darüber hinaus Großaufträge. Mit Ortsseiten von Potsdam bis Frankfurt (Oder).',
     h1: 'Einsatzgebiet Berliner Umland',
     primaryQuery: 'entruempelung berliner umland',
     searchIntent: 'transactional',
@@ -166,7 +166,7 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'complete_project_request',
     targetRegion: ['Brandenburg', 'Berliner Umland'],
     allowedSchemaTypes: [...HUB_SCHEMA, 'FAQPage'],
-    lastmod: '2026-07-29',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {
@@ -255,7 +255,7 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'phone_call',
     targetRegion: ['Berlin'],
     allowedSchemaTypes: ['ContactPage', 'WebPage', 'BreadcrumbList'],
-    lastmod: '2026-07-29',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {
@@ -289,7 +289,7 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'callback',
     targetRegion: ['Berlin', 'Berliner Umland'],
     allowedSchemaTypes: ['AboutPage', 'WebPage', 'BreadcrumbList'],
-    lastmod: '2026-07-29',
+    lastmod: '2026-12-30',
     indexable: true,
   },
   {
@@ -398,8 +398,20 @@ const servicePriority = (slug: string): BusinessPriority => {
    * Boden und Küche folgen derselben Logik: Sie setzen die Kette nach
    * der Räumung fort (Familie `herrichten`, E-005/E-006) und stehen
    * deshalb auf derselben Stufe wie der Rückbau, nicht darüber.
+   *
+   * Dachboden und Möbeltransport (E-018) sind ebenfalls kleine Aufträge,
+   * die meist an eine Räumung oder einen Umzug andocken.
    */
-  if (['demontage-rueckbau', 'bodenbelag-verlegen-berlin', 'kuechenmontage-berlin'].includes(slug)) return 2;
+  if (
+    [
+      'demontage-rueckbau',
+      'bodenbelag-verlegen-berlin',
+      'kuechenmontage-berlin',
+      'dachbodenentruempelung-berlin',
+      'kleintransport-moebeltransport-berlin',
+    ].includes(slug)
+  )
+    return 2;
   return 3;
 };
 
@@ -428,6 +440,26 @@ const ownOgServices = new Set([
 
 /* Suchbegriffe beschreiben die Absicht; Gesprächsfragen sind keine Keywords. */
 const serviceQueries: Record<string, string[]> = {
+  "fernumzug-berlin": [
+    "fernumzug berlin",
+    "umzug von berlin nach hamburg",
+    "umzug nach berlin"
+  ],
+  "haushaltsaufloesung-ueberregional": [
+    "haushaltsauflösung überregional",
+    "elternhaus auflösen anderes bundesland",
+    "haushaltsauflösung deutschlandweit"
+  ],
+  "dachbodenentruempelung-berlin": [
+    "dachboden entrümpeln berlin",
+    "dachbodenentrümpelung berlin",
+    "speicher entrümpeln berlin"
+  ],
+  "kleintransport-moebeltransport-berlin": [
+    "möbeltransport berlin",
+    "kleintransport berlin",
+    "sofa transportieren berlin"
+  ],
   "innenausbau-berlin": [
     "innenausbau berlin",
     "innenausbau komplett berlin",
@@ -533,7 +565,7 @@ const townPages: SeoPage[] = towns.map((town) => {
     searchIntent: 'transactional',
     businessPriority: 3,
     conversionGoal: 'complete_project_request',
-    targetRegion: [town.name, town.county, 'Brandenburg'],
+    targetRegion: [town.name, ...(town.county.startsWith('Landkreis') ? [town.county] : []), 'Brandenburg'],
     requiredOutboundLinks: [],
     requiredInboundContexts: indexable ? ['brandenburg'] : [],
     mustNotCompeteWith: [],

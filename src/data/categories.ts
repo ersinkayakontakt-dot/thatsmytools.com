@@ -37,8 +37,10 @@ export const categories: ServiceCategory[] = [
       'nachlassaufloesung-berlin',
       'messiwohnung-raeumen',
       'kellerentruempelung-berlin',
+      'dachbodenentruempelung-berlin',
+      'haushaltsaufloesung-ueberregional',
     ],
-    updated: '2026-09-26',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -50,8 +52,14 @@ export const categories: ServiceCategory[] = [
     title: 'Transportieren und entsorgen',
     teaser:
       'Einzelne Stücke oder ganze Haushalte bewegen, getrennt entsorgen, sicher übergeben.',
-    services: ['umzug-berlin', 'seniorenumzug-berlin', 'sperrmuellabholung-berlin'],
-    updated: '2026-09-26',
+    services: [
+      'umzug-berlin',
+      'seniorenumzug-berlin',
+      'fernumzug-berlin',
+      'kleintransport-moebeltransport-berlin',
+      'sperrmuellabholung-berlin',
+    ],
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */

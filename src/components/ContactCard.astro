@@ -19,12 +19,15 @@ interface Props {
   headline?: string;
   text?: string;
   follow?: boolean;
+  /** Abweichendes Ziel der Anfrage, z. B. mit übernommenem Ort. */
+  requestHref?: string;
 }
 const {
   location = 'sidebar',
   headline = 'Aufwand einschätzen lassen',
   text = 'Fotos schicken oder Besichtigung vereinbaren. Kostenlos und unverbindlich.',
   follow = false,
+  requestHref = primaryCta.href,
 } = Astro.props;
 ---
 
@@ -32,7 +35,7 @@ const {
   <h2 class="ccard__head" id={`ccard-${location}`}>{headline}</h2>
   <p class="ccard__text">{text}</p>
 
-  <a class="btn btn--primary btn--wide" href={primaryCta.href} data-track="estimate_cta_click" data-track-location={location}>
+  <a class="btn btn--primary btn--wide" href={requestHref} data-track="estimate_cta_click" data-track-location={location}>
     <Icon name="camera" size={18} />
     Fotos senden
   </a>

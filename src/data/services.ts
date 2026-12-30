@@ -1,5 +1,6 @@
 import type { Service } from './types.ts';
 import { constructionServices } from './constructionServices.ts';
+import { additionalServices } from './additionalServices.ts';
 
 /**
  * LEISTUNGEN
@@ -223,6 +224,7 @@ export const services: Service[] = [
         p: [
           'Der Umfang ist der eine Unterschied: Eine Haushaltsauflösung betrifft den kompletten Hausrat, nicht nur einen Raum. Der zweite Unterschied ist die Sichtung. Bei einer Auflösung geht es auch darum, was erhalten bleibt, was noch einen Wert hat und was zurück an die Familie geht.',
           'Deshalb dauert eine Haushaltsauflösung im Verhältnis länger als eine reine Entrümpelung gleicher Größe. Der Zeitaufwand steckt im Sortieren, nicht im Tragen.',
+          'Steht das Haus nicht in Berlin? Bis rund 120 Kilometer im Umland arbeiten wir ohne Mindestgröße. Für ein komplettes Haus in einem anderen Bundesland gibt es die [überregionale Haushaltsauflösung](/leistungen/haushaltsaufloesung-ueberregional/).',
         ],
       },
       {
@@ -330,7 +332,7 @@ export const services: Service[] = [
       'entruempelung-berlin',
     ],
     guides: ['kosten-haushaltsaufloesung-berlin', 'haushaltsaufloesung-nach-todesfall', 'wohnungsaufloesung-checkliste-pdf'],
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -537,6 +539,7 @@ export const services: Service[] = [
           'Eine Nachlassauflösung ist kein normaler Räumungsauftrag. Es geht um die Wohnung eines Menschen, der gestorben ist, und häufig um Angehörige, die gleichzeitig viele andere Dinge zu regeln haben.',
           'Praktisch heißt das: Wir drängen nicht auf einen schnellen Termin. Wir gehen die Wohnung mit Ihnen durch, bevor irgendetwas bewegt wird. Und wir fragen nach, statt zu entscheiden, wenn unklar ist, ob etwas weg soll.',
           'Wenn Sie nicht dabei sein möchten oder es nicht schaffen, ist das ebenfalls in Ordnung. Dann klären wir vorher schriftlich, worauf wir achten, und Sie bekommen alles Gesammelte in beschrifteten Kisten.',
+          'Liegt das Elternhaus weit außerhalb von Berlin, beschreibt die Seite zu [Großaufträgen über 120 Kilometer](/leistungen/haushaltsaufloesung-ueberregional/), wie sich ein Nachlass mit wenigen Reisen auflösen lässt.',
         ],
       },
       {
@@ -642,7 +645,7 @@ export const services: Service[] = [
     ],
     related: ['haushaltsaufloesung-berlin', 'wohnungsaufloesung-berlin', 'messiwohnung-raeumen'],
     guides: ['haushaltsaufloesung-nach-todesfall', 'mietvertrag-kuendigen-todesfall', 'wohnungsaufloesung-checkliste-pdf', 'kosten-haushaltsaufloesung-berlin', 'geerbte-wohnung-verkaufsfertig-machen'],
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -798,7 +801,7 @@ export const services: Service[] = [
       {
         "h": "Einzelne Stücke abholen oder einen ganzen Haushalt planen?",
         "p": [
-          "Sollen Möbel erhalten bleiben und an eine neue Adresse kommen, ist ein [Umzug](/leistungen/umzug-berlin/) mit gegebenenfalls ergänzender [Möbelmontage](/leistungen/moebelmontage-berlin/) passender als eine Entsorgungsanfrage.",
+          "Sollen Möbel erhalten bleiben und an eine neue Adresse kommen, ist ein [Möbeltransport](/leistungen/kleintransport-moebeltransport-berlin/) oder ein ganzer [Umzug](/leistungen/umzug-berlin/) passender als eine Entsorgungsanfrage.",
           "Für vollständig zugestellte Räume ist eine einzelne Abholung häufig zu eng gefasst. Unter [Messiwohnung räumen](/leistungen/messiwohnung-raeumen/) werden Zugang, Trennung der Materialien und ein abgestimmter Räumungsumfang beschrieben."
         ]
       },
@@ -886,7 +889,7 @@ export const services: Service[] = [
     ],
     related: ['entruempelung-berlin', 'kellerentruempelung-berlin', 'kleintransport-moebeltransport-berlin'],
     guides: ['sperrmuell-moebel-entsorgen-berlin', 'kosten-sperrmuellabholung-berlin'],
-    updated: '2026-10-21',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -926,7 +929,8 @@ export const services: Service[] = [
         "h": "Möbelaufbau und besondere Wohnwechsel mitplanen",
         "p": [
           "Sollen Schrank, Bett oder Regal am Zielort wieder aufgebaut werden, nehmen Sie die [Möbelmontage](/leistungen/moebelmontage-berlin/) ausdrücklich in die Anfrage auf. Modelle, Zustand und Aufstellmaße müssen vor dem Abbau geklärt sein.",
-          "Beim Wechsel in eine kleinere Wohnung oder ins betreute Wohnen verbindet der [Seniorenumzug](/leistungen/seniorenumzug-berlin/) den Transport mit der Auswahl der mitgenommenen Möbel und der Übergabe des bisherigen Haushalts."
+          "Beim Wechsel in eine kleinere Wohnung oder ins betreute Wohnen verbindet der [Seniorenumzug](/leistungen/seniorenumzug-berlin/) den Transport mit der Auswahl der mitgenommenen Möbel und der Übergabe des bisherigen Haushalts.",
+          "Bis rund 120 Kilometer um Berlin übernehmen wir Umzüge jeder Größe. Geht es weiter weg, lesen Sie die Seite [Fernumzug](/leistungen/fernumzug-berlin/). Für ein einzelnes Sofa oder eine Waschmaschine reicht ein [Möbeltransport](/leistungen/kleintransport-moebeltransport-berlin/)."
         ]
       },
       {
@@ -993,7 +997,7 @@ export const services: Service[] = [
       {
         name: 'Entfernung',
         effect: 'mittel',
-        why: 'Innerhalb Berlins fällt die Fahrzeit kaum ins Gewicht. Ins Umland kommen Fahrzeit und Kilometer dazu.',
+        why: 'Innerhalb Berlins fällt die Fahrzeit kaum ins Gewicht. Ins Umland kommen Fahrzeit und Kilometer dazu. Über rund 120 Kilometer übernehmen wir nur größere Umzüge.',
       },
       {
         name: 'Montageaufwand',
@@ -1024,9 +1028,9 @@ export const services: Service[] = [
         a: 'Sprechen Sie uns direkt am Umzugstag an, dann halten wir es gemeinsam fest. Welcher Versicherungsschutz besteht, sagen wir Ihnen vor der Beauftragung konkret. Fragen Sie danach, das ist ein berechtigter Punkt bei jedem Umzugsangebot.',
       },
     ],
-    related: ['seniorenumzug-berlin', 'kleintransport-moebeltransport-berlin', 'entruempelung-berlin'],
+    related: ['seniorenumzug-berlin', 'fernumzug-berlin', 'kleintransport-moebeltransport-berlin', 'entruempelung-berlin'],
     guides: ['umzugskosten-jobcenter-berlin', 'halteverbotszone-berlin-umzug', 'checkliste-wohnungsuebergabe'],
-    updated: '2026-10-21',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -1062,6 +1066,7 @@ export const services: Service[] = [
         p: [
           'Beim Umzug in eine kleinere Wohnung oder ins Heim passt nicht alles mit. Das ist der schwierige Teil, und er braucht Zeit. Wir planen deshalb den Besichtigungstermin länger und drängen nicht auf schnelle Entscheidungen.',
           'Am Umzugstag selbst ist es hilfreich, wenn eine vertraute Person dabei ist. Wenn Angehörige nicht in Berlin wohnen, halten wir sie per Telefon auf dem Laufenden.',
+          'Ziehen die Eltern aus einem anderen Bundesland in Ihre Nähe, kommt die lange Strecke dazu. Wie sich das planen lässt, steht unter [Fernumzug von und nach Berlin](/leistungen/fernumzug-berlin/).',
         ],
       },
       {
@@ -1157,7 +1162,7 @@ export const services: Service[] = [
     ],
     related: ['umzug-berlin', 'haushaltsaufloesung-berlin', 'wohnungsaufloesung-berlin'],
     guides: ['wohnung-kuendigen-pflegeheim', 'kosten-seniorenumzug-berlin', 'umzugskosten-jobcenter-berlin', 'checkliste-wohnungsuebergabe'],
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -1193,6 +1198,7 @@ export const services: Service[] = [
           'Ein Keller enthält weniger Volumen als eine Wohnung, macht aber pro Kubikmeter mehr Arbeit. Die Gründe: enge Gänge, schmale Treppen, oft schlechtes Licht und Gegenstände, die seit Jahren nicht bewegt wurden.',
           'Dazu kommt, dass in Kellern überdurchschnittlich viel Material anfällt, das getrennt entsorgt werden muss: alte Farben, Autoteile, Elektroschrott, Holz, Metall. Das Sortieren macht bei Kellerräumungen einen größeren Anteil aus als bei Wohnungen.',
           'Liegen im Abteil nur einzelne große Stücke wie alte Möbel, Matratzen oder Teppiche, ist oft keine vollständige Räumung nötig. Dann genügt eine [Sperrmüllabholung](/leistungen/sperrmuellabholung-berlin/) für genau diese Teile.',
+          'Steht auch unter dem Dach noch etwas, lässt sich beides verbinden. Was dort anders ist, steht unter [Dachbodenentrümpelung](/leistungen/dachbodenentruempelung-berlin/).',
         ],
       },
       {
@@ -1258,7 +1264,7 @@ export const services: Service[] = [
     ],
     related: ['entruempelung-berlin', 'sperrmuellabholung-berlin', 'dachbodenentruempelung-berlin'],
     guides: ['sperrmuell-moebel-entsorgen-berlin', 'was-kostet-eine-entruempelung-in-berlin', 'entruempelung-vorbereiten'],
-    updated: '2026-07-29',
+    updated: '2026-12-30',
   },
 
   /* ================================================================== */
@@ -1381,35 +1387,6 @@ export const services: Service[] = [
   /* ================================================================== */
   /* ENTWÜRFE – noindex, nicht in Sitemap, nicht intern verlinkt        */
   /* ================================================================== */
-  {
-    slug: 'dachbodenentruempelung-berlin',
-    status: 'draft',
-    h1: 'Dachboden entrümpeln lassen in Berlin',
-    navLabel: 'Dachbodenentrümpelung',
-    metaTitle: 'Dachbodenentrümpelung Berlin',
-    metaDescription: 'Dachboden entrümpeln in Berlin: Räumung über enge Treppen, getrennte Entsorgung.',
-    answer:
-      'Wir räumen Dachböden und Speicher in Berlin. Der Aufwand hängt vor allem von der Zugangssituation ab: enge Bodentreppen, niedrige Durchgänge und fehlendes Licht bestimmen die Arbeitszeit stärker als die Menge.',
-    teaser: 'Dachböden und Speicher räumen, auch bei engen Zugängen.',
-    icon: 'stairs',
-    serviceType: 'Dachbodenentrümpelung',
-    situations: ['Der Dachboden soll ausgebaut werden.', 'Die Hausverwaltung verlangt freie Flächen.'],
-    includes: ['Räumung des Dachbodens', 'Abtransport und getrennte Entsorgung', 'Kehren der geräumten Fläche'],
-    blocks: [
-      {
-        h: 'Diese Seite ist ein Entwurf',
-        p: [
-          'Die Seite wird veröffentlicht, sobald individuelle Inhalte ergänzt sind: typische Berliner Dachbodensituationen, mindestens ein echter Einsatz, eigene FAQ.',
-        ],
-      },
-    ],
-    priceFactors: [
-      { name: 'Zugang', effect: 'hoch', why: 'Bodentreppe, Luke oder feste Treppe bestimmen den Aufwand.' },
-    ],
-    faq: [],
-    related: ['kellerentruempelung-berlin', 'entruempelung-berlin'],
-    updated: '2026-07-29',
-  },
   {
     slug: 'demontage-rueckbau',
     status: 'published',
@@ -1776,31 +1753,6 @@ export const services: Service[] = [
     updated: '2026-10-21',
   },
   {
-    slug: 'kleintransport-moebeltransport-berlin',
-    status: 'draft',
-    h1: 'Kleintransport und Möbeltransport in Berlin',
-    navLabel: 'Kleintransport',
-    metaTitle: 'Kleintransport und Möbeltransport Berlin',
-    metaDescription: 'Einzelne Möbel und kleine Mengen in Berlin transportieren lassen.',
-    answer:
-      'Wir transportieren einzelne Möbel, Küchengeräte und kleinere Mengen innerhalb Berlins und ins Umland. Typische Fälle sind ein Möbelkauf ohne eigenen Transporter oder die Weitergabe von Möbeln innerhalb der Familie.',
-    teaser: 'Einzelne Möbel und kleine Mengen transportieren.',
-    icon: 'truck',
-    serviceType: 'Möbeltransport',
-    situations: ['Ein gekauftes Möbelstück muss abgeholt werden.', 'Einzelne Möbel sollen umgestellt werden.'],
-    includes: ['Abholung und Lieferung', 'Tragen in die Wohnung', 'Einfache Montage nach Absprache'],
-    blocks: [
-      {
-        h: 'Diese Seite ist ein Entwurf',
-        p: ['Vor der Veröffentlichung müssen Mindestpauschale, Einsatzradius und Beispiele ergänzt werden.'],
-      },
-    ],
-    priceFactors: [{ name: 'Entfernung und Etage', effect: 'hoch', why: 'Bestimmt Fahrzeit und Trageaufwand.' }],
-    faq: [],
-    related: ['umzug-berlin', 'sperrmuellabholung-berlin'],
-    updated: '2026-07-29',
-  },
-  {
     slug: 'besenreine-wohnungsuebergabe',
     status: 'draft',
     h1: 'Besenreine Wohnungsübergabe',
@@ -1851,6 +1803,7 @@ export const services: Service[] = [
     updated: '2026-07-29',
   },
   ...constructionServices,
+  ...additionalServices,
 ];
 
 /** Nur veröffentlichte Leistungen – für Navigation, Übersichten, Sitemap. */

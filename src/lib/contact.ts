@@ -37,6 +37,11 @@ export const primaryCta = {
   labelShort: 'Projekt anfragen',
 };
 
+/** Ort von einer Standortseite ins Formular übernehmen (Feld bleibt änderbar). */
+export function requestHrefForPlace(name: string): string {
+  return primaryCta.href + '?ort=' + encodeURIComponent(name);
+}
+
 /** Leistungswahl übernehmen; ausschließlich veröffentlichte Registry-Slugs. */
 export function requestHrefForService(slug?: string): string {
   return slug && publishedServices.some(s=>s.slug===slug) ? primaryCta.href+'?leistung='+encodeURIComponent(slug) : primaryCta.href;

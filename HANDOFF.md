@@ -1,3 +1,7 @@
+# REGION-2026-01 · 30.12.2026 · Umland bis 120 km, bereit zur Freigabe, NICHT live
+
+15 Ortsseiten, vier Leistungsseiten, neue Umland-Übersicht und die Einsatzregel auf allen Kernseiten (E-018, Quellen in docs/QUELLEN-ORTSSEITEN.md). 91/83 Seiten, 0 Fehler, 2 begründete Hinweise. Veröffentlichung braucht die Freigabe des Betreibers. Danach: alle 83 Sitemap-Adressen prüfen, `sh24-daten/` auf unveränderte Dateizahl prüfen, `npm run indexnow`, neue Seiten in der Search Console einreichen.
+
 # Live seit 30.12.2026: Quelle d8e5dc1, hostinger-live d32dc52
 
 AGENT-2026-01, LEAD-2026-01, SEO-2026-08 und GROW-2026-03 mit Betreiberfreigabe veröffentlicht. 64 Sitemap-Adressen HTTP 200, Honeypot-Probe in Ordnung, Agent-Readiness-Scan 96/100. Keine echte Testanfrage gesendet, kein IndexNow.
@@ -331,7 +335,10 @@ Ortstausch-Templates als Fehler gemeldet.
 
 ## Priorität 1 — Zehn Umlandorte, gleiche Regeln
 
-`src/data/towns.ts`, aktuell 2 von 12 veröffentlicht. Entwürfe:
+**Erledigt am 30.12.2026 (REGION-2026-01, E-018).** Alle zehn sind
+veröffentlichungsreif, fünf weitere Orte kamen dazu. Ursprünglicher Stand:
+
+`src/data/towns.ts`, 2 von 12 veröffentlicht. Entwürfe:
 `teltow`, `kleinmachnow`, `hennigsdorf`, `oranienburg`, `bernau-bei-berlin`,
 `ahrensfelde`, `hoppegarten`, `schoenefeld`, `koenigs-wusterhausen`,
 `ludwigsfelde`.
@@ -498,7 +505,7 @@ Diese brauchen eine Antwort vom Betreiber, nicht Recherche:
 - Echte Erreichbarkeitszeiten (`openingHours` steht auf Platzhaltern)
 - Fahrzeuge über 3,5 t? Dann Erlaubnis nach § 3 GüKG ins Impressum
 - Betriebshaftpflicht vorhanden? Nur dann darf sie erwähnt werden
-- Welche Umlandorte werden wirklich bedient?
+- ~~Welche Umlandorte werden wirklich bedient?~~ Beantwortet: 120 km (E-018)
 - Ist die Lindenstraße für Kundschaft aufsuchbar? Dann
   `hasVisitableAddress: true`
 

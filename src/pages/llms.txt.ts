@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
 
 - Name: ${site.name}
 ${legalName ? `- Firmierung: ${legalName}` : ''}
-- Einsatzgebiet: Berlin (alle zwölf Bezirke) und Berliner Umland in Brandenburg
+- Einsatzgebiet: Berlin (alle zwölf Bezirke) und Umland bis rund ${site.areaServed.radiusKm} Kilometer mit jeder Auftragsgröße; darüber hinaus nur Großaufträge (komplette Häuser, Nachlässe, Betriebe, Fernumzüge)
 - Leistungsart: Wohnungsauflösung, Nachlassauflösung, Seniorenumzug, Haushaltsauflösung, Büroauflösung, Umzug, Räumung, Entsorgung, Innenausbau, Trockenbau, Bodenverlegung, Küchenmontage, Möbelmontage; Koordination von Maler- und Tapezierarbeiten
 ${address ? `- Anschrift: ${address}` : ''}
 ${phone ? `- Telefon: ${phone}` : '- Telefon: (noch nicht veröffentlicht)'}

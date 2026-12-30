@@ -1,5 +1,13 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## Bereit zur Freigabe · REGION-2026-01 · Umland bis 120 km und Großaufträge darüber, 30.12.2026
+
+Vorgabe des Betreibers: bis 120 km um Berlin jede Auftragsgröße, darüber nur Großaufträge (E-018). Neu: 15 Ortsseiten (`src/data/additionalTowns.ts`), vier Leistungsseiten (`src/data/additionalServices.ts`: Fernumzug, Großaufträge über 120 km, Dachboden, Möbeltransport), Übersicht `/brandenburg/` neu geschrieben. Die Regel steht jetzt auch in Startseite, Berlin, Kontakt, Leistungen, Über uns, Footer, llms.txt und MCP-Daten. Ortsseiten öffnen das Formular mit eingetragenem Ort, Umzug und Transport fragen nach der Zieladresse. Quellen: docs/QUELLEN-ORTSSEITEN.md.
+
+Geprüft: 91 Seiten, 83 indexierbar (vorher 84/64), 0 Fehler, zwei begründete Linkgraph-Hinweise (E-018). `seo:selftest` 20/20; ein Fall hatte `/brandenburg/teltow/` fest als Entwurf eingetragen und sucht seinen Entwurf jetzt selbst.
+
+**Offen beim Betreiber:** Ortstexte gegenlesen, Erlaubnis nach GüKG bei Fahrzeugen über 3,5 t prüfen, „Großauftrag“ bei Bedarf enger fassen. **Nach dem Deployment:** neue Adressen per IndexNow und in der Search Console einreichen, Einsatzgebiet im Google-Unternehmensprofil auf dieselbe Regel stellen.
+
 ## Shipped (live) · AGENT-2026-01 · Zugang für KI-Agenten, 30.12.2026
 
 Anlass: Hostinger-Scan „Agent Readiness“, Stand 30.12.2026 80/100. Umgesetzt (E-017, Übersicht in docs/KI-CRAWLER.md): Content-Signal in der robots.txt, Startseite als Markdown bei `Accept: text/markdown`, `Link`-Kopfzeile auf `/llms.txt`, lesender MCP-Server `/api/mcp.php` mit Server Card, Startseitenformular als WebMCP-Werkzeug. Kontakt, Impressum und Über uns waren bereits verlinkt (Scan: bestanden).
@@ -226,8 +234,7 @@ Wohnungsauflösung, Nachlass und Seniorenumzug" umgestellt. Umgesetzt sind:
    alle 12 Bezirke eigenständige, indexierbare Seiten. Neun neue Inhalte
    liegen in `src/data/additionalDistricts.ts`; der Publish Guard verlangt
    zusätzlich mindestens zwei Inhaltsblöcke und 1.800 Zeichen Gesamtinhalt.
-   Offen bleiben 10 Umlandorte, bis das tatsächliche Einsatzgebiet bestätigt
-   ist.
+   Die zehn Umlandorte folgten am 30.12.2026 mit REGION-2026-01.
 5. ✅ **Drei Hauptprodukte – umgesetzt als Abschnitt statt eigener URL (E-015, 21.10.2026).**
    Baustein-Tabellen „Komplettauftrag" auf Nachlass und Seniorenumzug; die
    übergabefertige Immobilie über Partnerseite und Ratgeber. Ursprünglicher Punkt:
@@ -739,9 +746,11 @@ die Auswertungen je Bezirk erzeugen, die für Antwortsysteme zitierfähig sind.
 ## F. Standortseiten freischalten
 
 **Stand 30.07.2026:** Alle zwölf Berliner Bezirke sind veröffentlicht und
-werden intern verlinkt. Zwei Orte im Umland (Potsdam, Falkensee) sind
-veröffentlicht; zehn weitere bleiben Entwurf, bis das tatsächliche
-Einsatzgebiet bestätigt ist.
+werden intern verlinkt.
+
+**Stand 30.12.2026:** Das Einsatzgebiet ist bestätigt (E-018). 17 Orte im
+Umland haben eine eigene Seite, keiner ist mehr Entwurf. Weitere Orte nur,
+wenn es dort Anfragen oder einen echten Einsatz gibt.
 
 Die neuen Berliner Seiten beschreiben objektive Gebäude-, Zugangs- und
 Verkehrssituationen und behaupten keine konkreten Einsätze. Der Audit prüft
@@ -808,8 +817,8 @@ mit Freigabe in `cases.ts`.
       beschrieben.
 - [ ] Für `bau-renovierungsabfaelle` zulässige Abfallarten und tatsächliche
       Entsorgungswege bestätigen; die Seite bleibt bis dahin Entwurf.
-- [ ] `areaServed.note`: Wie weit wird tatsächlich gefahren? Der Radius von
-      50 km ist eine Annahme.
+- [x] `areaServed.note`: bestätigt am 30.12.2026, rund 120 km für jede
+      Auftragsgröße, darüber nur Großaufträge (E-018).
 - [ ] Alte URLs der bisherigen Website aus Google Search Console oder
       Serverlogs sammeln und in `public/.htaccess` weiterleiten. Öffentliche
       Websuche und Wayback-CDX fanden am 30.07.2026 keine belegten alten

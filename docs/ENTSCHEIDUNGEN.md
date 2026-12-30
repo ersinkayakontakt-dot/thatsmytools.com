@@ -1,5 +1,23 @@
 # Entscheidungsprotokoll
 
+## E-018 · Einsatzgebiet: 120 Kilometer jede Größe, darüber nur Großaufträge (30.12.2026)
+
+Vorgabe des Betreibers vom 30.12.2026: im Umkreis von 120 km um Berlin alle Aufträge, weiter entfernt nur Großaufträge; alle offenen Seiten fertigstellen. Damit ist die Bedingung aus § F des Trackers („tatsächliches Einsatzgebiet bestätigt“) erfüllt.
+
+**Eine Quelle.** Radius und Regel stehen in `site.areaServed` (`src/config/site.ts`). Formularhinweis, Footer, Kontakt, llms.txt, MCP-Daten und strukturierte Daten folgen daraus. „Rund“ 120 km ist gewollt: Am Rand entscheidet die Adresse, nicht der Zirkel.
+
+**Was als Großauftrag gilt (Auslegung, nicht Vorgabe).** Komplette Häuser und Nachlässe, Betriebe, mehrere Einheiten, vollständige Fernumzüge. Keine Mindestsumme und kein Mindestvolumen genannt, weil keine Angabe vorliegt; im Zweifel entscheidet die Anfrage.
+
+**Welche Seiten entstanden sind.** 15 Orte (zehn Entwürfe am Stadtrand, dazu Strausberg, Eberswalde, Fürstenwalde, Brandenburg an der Havel, Frankfurt (Oder)) und vier Leistungen: Fernumzug, Großaufträge über 120 km, Dachboden, Möbeltransport. Weitere Orte stehen nur als Namen auf `/brandenburg/`: Für jeden eigene Seiten mit denselben Sätzen wären Doorway Pages. Auch für Städte jenseits von 120 km gibt es bewusst keine Ortsseiten.
+
+**Was Entwurf bleibt.** `besenreine-wohnungsuebergabe`: gleiche Suchabsicht wie Wohnungsauflösung und der Ratgeber zur Übergabe. `bau-renovierungsabfaelle`: angenommene Abfallarten und Entsorgungswege sind nicht bestätigt, und eine falsche Zusage wäre abfallrechtlich heikel.
+
+**Prioritäten.** Dachboden und Möbeltransport stehen auf P2 (kleine Aufträge, Regel „Kleinauftrag nie vor Hauptleistung“), Fernumzug und Großaufträge auf P3. Prüfschwellen unverändert. Zwei Hinweise im Linkgraph bleiben und sind gewollt: Umzug (P3) liegt mit 9,5 Punkten knapp vor Hausverwaltungen (9,1) und Messiwohnung (8,6). Grund: Alle Ortsseiten heißen „Entrümpelung und Umzug in …“ und verlinken deshalb die Umzugsseite. Den Link dort zu entfernen, würde Suchenden schaden.
+
+**Vier Hüte.** Staff: Regel an einer Stelle, keine erfundenen Einsätze, Preise oder Fahrzeiten. Architektur: vorhandene Vorlagen und Publish Guard unverändert, neue Daten in zwei eigenen Dateien. Daten: keine neuen Formularfelder, `?ort=` füllt nur ein leeres Feld und wird auf 80 Zeichen begrenzt, kein neuer Empfänger. QA: Ähnlichkeitsprüfung, SEO-Prüfungen, Browseransichten schmal und breit.
+
+**Rechtlich offen:** Bei gewerblichem Gütertransport mit Fahrzeugen über 3,5 t (samt Anhänger) ist eine Erlaubnis nach § 3 GüKG nötig. Der Betreiber muss Fahrzeuge und Erlaubnis selbst bestätigen; die Seiten sagen dazu nichts zu.
+
 ## E-017 · Zugang für KI-Agenten: lesender MCP-Server, Markdown-Startseite, WebMCP-Formular (30.12.2026)
 
 Auftrag: Punkte des Hostinger-Scans „Agent Readiness“ beheben (Stand vorher 80/100). Umgesetzt ist nur, was es tatsächlich gibt.

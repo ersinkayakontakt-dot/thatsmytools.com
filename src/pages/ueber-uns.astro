@@ -32,7 +32,7 @@ const schema = buildGraph([
   organizationNode(),
   websiteNode(),
   breadcrumbNode(path, crumbs),
-  webPageNode({ url: path, name: title, description, dateModified: '2026-07-29' }),
+  webPageNode({ url: path, name: title, description, dateModified: page.lastmod }),
 ]);
 
 const founding = realValue(site.foundingYear);
@@ -73,7 +73,8 @@ const principles = [
       <h1>Über Schnellhelfer24</h1>
       <div class="answer">
         <p>
-          Schnellhelfer24 räumt, löst auf und zieht um, in Berlin und im angrenzenden Brandenburg.
+          Schnellhelfer24 räumt, löst auf und zieht um, in Berlin und bis rund 120 Kilometer im
+          Umland. Große Aufträge übernehmen wir auch darüber hinaus.
           Ein großer Teil unserer Aufträge entsteht nicht aus einem Umzug, sondern aus einer
           Veränderung: einem Todesfall, einem Einzug ins Pflegeheim, einer Trennung, einer
           Wohnungsübergabe unter Zeitdruck. Entsprechend arbeiten wir: erst zuhören, dann planen,

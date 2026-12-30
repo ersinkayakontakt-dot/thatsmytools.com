@@ -141,11 +141,18 @@ const CASES = [
     name: 'noindex-Seite steht in der Sitemap',
     guard: 'metadata.mjs',
     expect: 'ist aber noindex',
+    /*
+     * Auch hier wird die Entwurfsseite gesucht. Fest eingetragen war
+     * /brandenburg/teltow/; mit deren Veröffentlichung am 30.12.2026 prüfte
+     * der Fall nichts mehr (derselbe Fehler wie oben beim Linkgraph).
+     */
     break: (dir) => {
+      const entwurf = findeEntwurfsseite(dir);
+      if (!entwurf) throw new Error('Keine Entwurfsseite unter /leistungen/ gefunden.');
       patch(join(dir, 'sitemap.xml'), (xml) =>
         xml.replace(
           '</urlset>',
-          '  <url><loc>https://schnellhelfer24.de/brandenburg/teltow/</loc><lastmod>2026-07-30</lastmod></url>\n</urlset>',
+          `  <url><loc>https://schnellhelfer24.de${entwurf}</loc><lastmod>2026-07-30</lastmod></url>\n</urlset>`,
         ),
       );
     },
