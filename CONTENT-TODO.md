@@ -1,6 +1,6 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
-## FILM-2026-01 · Markenfilm auf der Startseite, 30.12.2026
+## Shipped (live) · FILM-2026-01 · Markenfilm auf der Startseite, 30.12.2026
 
 Freigabe des Betreibers vom 30.12.2026. `MarkenFilm.astro` zwischen Vertrauenszeile und Leistungen, Start erst beim Klick, quer ab 48em, darunter hoch, Untertitel, Kennzeichnung als KI-generiert (E-021).
 

@@ -1,6 +1,6 @@
-# FILM-2026-01 · 30.12.2026 · Markenfilm auf der Startseite
+# Live seit 30.12.2026: FILM-2026-01, Quelle 47431b0, hostinger-live f1345c8
 
-Freigabe des Betreibers liegt vor. Neu: `src/components/MarkenFilm.astro`, `public/film/`, zwei Regeln in `.htaccess`. Details E-021. Offen: Beleg für die Zahl 700, echte Aufnahmen.
+Markenfilm auf der Startseite. Quellzweig `claude/wonderful-franklin-3itcjz` (enthält `claude/trusting-carson-yh5vn7`); wer von einem älteren Zweig veröffentlicht, nimmt den Film wieder heraus. 83 Adressen bytegleich mit dem Build, Film live am Desktop und in Handybreite abgespielt, IndexNow angenommen. Zurück: `hostinger-live` 91bd166. Neu: `src/components/MarkenFilm.astro`, `public/film/`, zwei Regeln in `.htaccess`. Details E-021. Offen: Beleg für die Zahl 700, echte Aufnahmen.
 
 # Live seit 30.12.2026: OPS-2026-04, Quelle 882b3ba, hostinger-live 91bd166
 
