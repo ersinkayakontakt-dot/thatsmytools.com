@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "de.schnellhelfer24/website",
+  "title": "Schnellhelfer24",
+  "version": "1.0.0",
+  "description": "Leistungen, Einsatzgebiet und Kontaktwege von Schnellhelfer24 in Berlin. Nur lesend.",
+  "websiteUrl": "https://schnellhelfer24.de/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://schnellhelfer24.de/api/mcp.php",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18"
+      ]
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  }
+}

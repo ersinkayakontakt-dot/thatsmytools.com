@@ -35,6 +35,17 @@ Options -Indexes
   RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
   # -------------------------------------------------------------------
+  # 2a. Startseite als Markdown für Agenten (E-017)
+  # -------------------------------------------------------------------
+  # Wer ausdrücklich text/markdown anfordert, bekommt dieselbe Startseite
+  # als index.md (erzeugt von scripts/homepage-markdown.mjs). Browser senden
+  # diesen Typ nicht. q=0 heißt „auf keinen Fall“ und wird beachtet.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{HTTP:Accept} !text/markdown\s*;\s*q=0(\.0*)?\s*(,|$) [NC]
+  RewriteRule ^$ /index.md [L]
+
+  # -------------------------------------------------------------------
   # 3. Weiterleitungen alter Adressen
   # -------------------------------------------------------------------
   # WICHTIG vor dem Livegang: Die Adressen der bisherigen Website hier
@@ -101,6 +112,35 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
 
   # -------------------------------------------------------------------
+  # Hinweise für Agenten (E-017)
+  # -------------------------------------------------------------------
+  # Link-Kopfzeile nach RFC 8288: llms.txt beschreibt die ganze Website,
+  # der Verweis stimmt deshalb auf jeder Seite.
+  # Vary, weil die Startseite je nach Accept-Kopf HTML oder Markdown ist.
+  <FilesMatch "^index\.html$">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header merge Vary "Accept"
+  </FilesMatch>
+
+  # Die Markdown-Fassung wird unter der Adresse der Startseite ausgeliefert.
+  # no-store: Ein CDN, das Vary nicht beachtet, könnte sie sonst Menschen
+  # zeigen. Canonical statt noindex, weil beides sonst für "/" gälte.
+  <FilesMatch "^index\.md$">
+    Header set Link "<https://schnellhelfer24.de/>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header merge Vary "Accept"
+    Header set Cache-Control "private, no-store"
+  </FilesMatch>
+
+  # Die MCP Server Card dürfen auch Clients auf anderen Websites lesen.
+  <FilesMatch "^server-card\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
+    Header set Access-Control-Expose-Headers "ETag"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+
+  # -------------------------------------------------------------------
   # HSTS – Strict-Transport-Security
   # -------------------------------------------------------------------
   # NOCH NICHT AKTIV. Bewusst.
@@ -154,13 +194,13 @@ ErrorDocument 404 /404.html
 # 7. Komprimierung
 # ---------------------------------------------------------------------
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/css text/xml
   AddOutputFilterByType DEFLATE application/javascript application/json
   AddOutputFilterByType DEFLATE application/xml image/svg+xml
 </IfModule>
 
 <IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/markdown text/css text/xml
   AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
   AddOutputFilterByType BROTLI_COMPRESS application/xml image/svg+xml
 </IfModule>
@@ -196,6 +236,7 @@ ErrorDocument 404 /404.html
   AddType image/avif .avif
   AddType image/webp .webp
   AddType application/manifest+json .webmanifest
+  AddType "text/markdown; charset=UTF-8" .md
 </IfModule>
 
 # ---------------------------------------------------------------------

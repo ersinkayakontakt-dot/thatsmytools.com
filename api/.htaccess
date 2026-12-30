@@ -1,6 +1,7 @@
 # Schutz des API-Verzeichnisses (Apache)
 #
-# Ziel: Nur anfrage.php ist von außen erreichbar. Alles andere,
+# Ziel: Nur die Endpunkte (anfrage.php, betrieb.php, events.php, mcp.php)
+# und mcp-daten.json sind von außen erreichbar. Alles andere,
 # insbesondere die Ablage mit den hochgeladenen Fotos und der lokalen
 # Konfiguration, ist nicht abrufbar.
 #

@@ -4,6 +4,7 @@
 # Klassische Suchmaschinen
 # ------------------------------------------------------------------
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
 
 # Endpunkte und Laufzeitdaten gehören nicht in den Index
@@ -20,6 +21,7 @@ Disallow: /*?grund=
 
 # ChatGPT Search: soll die Seite finden und als Quelle nennen können
 User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
@@ -28,6 +30,7 @@ Disallow: /*?grund=
 
 # Abruf im Auftrag eines Menschen im Gespräch
 User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
@@ -36,6 +39,7 @@ Disallow: /*?grund=
 
 # Perplexity
 User-agent: PerplexityBot
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
@@ -44,6 +48,7 @@ Disallow: /*?grund=
 
 # Claude: Suchindex und Abruf im Auftrag eines Menschen
 User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
@@ -51,6 +56,7 @@ Disallow: /*?fehler=
 Disallow: /*?grund=
 
 User-agent: Claude-User
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
@@ -59,6 +65,7 @@ Disallow: /*?grund=
 
 # DuckDuckGo-Antworten
 User-agent: DuckAssistBot
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
@@ -67,6 +74,7 @@ Disallow: /*?grund=
 
 # Apple-Suche / Siri
 User-agent: Applebot
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /anfrage-erhalten/
