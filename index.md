@@ -74,11 +74,15 @@ Einzelne Räume oder ein ganzer Haushalt: Wir besprechen, was bleiben soll und w
 -   [Nachlassauflösung](https://schnellhelfer24.de/leistungen/nachlassaufloesung-berlin/)
 -   [Vermüllte Wohnung räumen](https://schnellhelfer24.de/leistungen/messiwohnung-raeumen/)
 -   [Kellerentrümpelung](https://schnellhelfer24.de/leistungen/kellerentruempelung-berlin/)
+-   [Dachbodenentrümpelung](https://schnellhelfer24.de/leistungen/dachbodenentruempelung-berlin/)
+-   [Großaufträge über 120 km](https://schnellhelfer24.de/leistungen/haushaltsaufloesung-ueberregional/)
 
 ### Transportieren und entsorgen
 
 -   [Umzug](https://schnellhelfer24.de/leistungen/umzug-berlin/)
 -   [Seniorenumzug](https://schnellhelfer24.de/leistungen/seniorenumzug-berlin/)
+-   [Fernumzug](https://schnellhelfer24.de/leistungen/fernumzug-berlin/)
+-   [Möbeltransport](https://schnellhelfer24.de/leistungen/kleintransport-moebeltransport-berlin/)
 -   [Sperrmüll & Möbel](https://schnellhelfer24.de/leistungen/sperrmuellabholung-berlin/)
 
 ### Für Betriebe und Verwaltungen
@@ -182,13 +186,13 @@ Erzählen Sie uns von Ihrem Vorhaben. Noch offene Fragen sind willkommen.
 
 [Unverbindlich anfragen ↗](https://schnellhelfer24.de/angebot-anfragen/) [Erst per WhatsApp schreiben](https://wa.me/4917644457385?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Ihre%20Dienstleistungen%20und%20m%C3%B6chte%20mein%20Vorhaben%20mit%20Ihnen%20besprechen.)
 
-Wir helfen in [Berlin](https://schnellhelfer24.de/berlin/) und im [Berliner Umland](https://schnellhelfer24.de/brandenburg/). [Mehr über Schnellhelfer24](https://schnellhelfer24.de/ueber-uns/)
+Wir helfen in [Berlin](https://schnellhelfer24.de/berlin/) und im [Umland bis rund 120 km](https://schnellhelfer24.de/brandenburg/), bei [Großaufträgen](https://schnellhelfer24.de/leistungen/haushaltsaufloesung-ueberregional/) auch weiter. [Mehr über Schnellhelfer24](https://schnellhelfer24.de/ueber-uns/)
 
 ---
 
 Schnellhelfer24
 
-Entrümpelung, Auflösung und Umzug in Berlin und im Berliner Umland.
+Entrümpelung, Auflösung und Umzug in Berlin und bis rund 120 km im Umland. Großaufträge auch weiter entfernt.
 
 -   [0176 44457385](tel:+4917644457385)
 -   [WhatsApp](https://wa.me/4917644457385?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Ihre%20Dienstleistungen%20und%20m%C3%B6chte%20mein%20Vorhaben%20mit%20Ihnen%20besprechen.)
@@ -222,13 +226,17 @@ Entrümpelung, Auflösung und Umzug in Berlin und im Berliner Umland.
 -   [Treptow-Köpenick](https://schnellhelfer24.de/berlin/treptow-koepenick/)
 -   [Lichtenberg](https://schnellhelfer24.de/berlin/lichtenberg/)
 -   [Reinickendorf](https://schnellhelfer24.de/berlin/reinickendorf/)
--   [Berliner Umland](https://schnellhelfer24.de/brandenburg/)
+-   [Umland bis 120 km](https://schnellhelfer24.de/brandenburg/)
 -   [Potsdam](https://schnellhelfer24.de/brandenburg/potsdam/)
 -   [Falkensee](https://schnellhelfer24.de/brandenburg/falkensee/)
+-   [Oranienburg](https://schnellhelfer24.de/brandenburg/oranienburg/)
+-   [Bernau bei Berlin](https://schnellhelfer24.de/brandenburg/bernau-bei-berlin/)
+-   [Königs Wusterhausen](https://schnellhelfer24.de/brandenburg/koenigs-wusterhausen/)
 
 ## Information
 
 -   [Kosten & Preisfaktoren](https://schnellhelfer24.de/kosten/)
+-   [Großaufträge über 120 km](https://schnellhelfer24.de/leistungen/haushaltsaufloesung-ueberregional/)
 -   [Für Hausverwaltungen](https://schnellhelfer24.de/hausverwaltungen-immobilienpartner/)
 -   [Ratgeber](https://schnellhelfer24.de/ratgeber/)
 -   [Einsatzberichte](https://schnellhelfer24.de/einsatzberichte/)
