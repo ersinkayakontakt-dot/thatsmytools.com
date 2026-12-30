@@ -1,8 +1,8 @@
-# Wartet auf Freigabe: MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
+# Live seit 30.12.2026: MAIL-2026-02, Quelle a821dd6, hostinger-live 99e3f45
 
-Verkleinerte Kopien im Anhang, Originale weiter in `sh24-daten/` (E-019). Neue Datei `public/api/lib/fotos.php`, Datenschutzerklärung § 5 und § 8 angepasst. Noch nicht auf `hostinger-live`. Nach dem Deployment bei der ersten echten Anfrage mit Fotos `mailFotos` in der JSON-Ablage prüfen. Der Spam-Befund MAIL-2026-01 bleibt offen: Ohne SMTP-Zugang geht auch die Mail mit Fotos über `mail()`.
+Fotos hängen an der Anfrage-Mail: verkleinerte Kopien im Anhang, Originale weiter in `sh24-daten/` (E-019). Neue Datei `public/api/lib/fotos.php`, Datenschutzerklärung § 5 und § 8 angepasst. 83 Adressen bytegleich mit dem Build, `sh24-daten/` unverändert. Offen: bei der ersten echten Anfrage mit Fotos `mailFotos` in der JSON-Ablage und die Mail im Postfach prüfen. Der Spam-Befund MAIL-2026-01 bleibt offen: Ohne SMTP-Zugang geht auch die Mail mit Fotos über `mail()`.
 
-# Live seit 30.12.2026: REGION-2026-01, Quelle 5a352a8, hostinger-live eb28d09
+# Vorheriger Stand 30.12.2026: REGION-2026-01, Quelle 5a352a8, hostinger-live eb28d09
 
 15 Ortsseiten, vier Leistungsseiten, neue Umland-Übersicht und die Einsatzregel auf allen Kernseiten (E-018, Quellen in docs/QUELLEN-ORTSSEITEN.md). 91/83 Seiten, 0 Fehler, 2 begründete Hinweise. Live geprüft: 83 Adressen bytegleich mit dem Build, `sh24-daten/` unverändert, IndexNow mit 78 Adressen angenommen. Offen: neue Seiten in der Search Console einreichen, Google-Profil angleichen.
 

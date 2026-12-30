@@ -1,12 +1,14 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
-## Fertig, wartet auf Freigabe · MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
+## Shipped (live) · MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
 
 Anlass: Der Betreiber fand die Fotos einer Anfrage nur über den Dateimanager. Neu (E-019): Kopien mit höchstens 1600 Pixeln hängen an der Mail, die Originale bleiben auf dem Server. Zusammen höchstens 12 MB, über `mail()` 7 MB; was nicht passt, nennt die Mail als „NICHT im Anhang“. Nimmt der Mailserver die Mail mit Fotos nicht an, geht sie sofort ohne Fotos raus. Die JSON-Ablage hält `mailFotos` und gegebenenfalls `mailFotosFehler` fest. Abschalten mit `'mailFotos' => false` in `sh24-config.php`.
 
 Datenschutzerklärung: § 5 nennt die Kopie im Postfach und deren Löschung, § 8 den Mailanbieter (vorher Platzhalter).
 
 **Offen beim Betreiber:** Anfrage-Mails mit Fotos spätestens nach 90 Tagen löschen, das Datum steht in jeder Mail. SMTP-Zugang eintragen (MAIL-2026-01), sonst landen auch diese Mails im Spam. Das Postfach fasst 1 GB; bei zwölf Fotos kommen je Anfrage etwa 5 bis 10 MB dazu.
+
+Live seit 30.12.2026 mit Freigabe des Betreibers (Quelle a821dd6, `hostinger-live` 99e3f45): 83 Sitemap-Adressen HTTP 200 und bytegleich mit dem Build, Endpunkt nimmt an und weist unvollständige Anfragen ab, `api/lib/` gesperrt, `sh24-daten/` unverändert. **Noch nicht belegt:** eine echte Mail mit Fotos im Postfach. Das zeigt erst die nächste Anfrage oder eine Testanfrage des Betreibers.
 
 ## Shipped (live) · REGION-2026-01 · Umland bis 120 km und Großaufträge darüber, 30.12.2026
 
