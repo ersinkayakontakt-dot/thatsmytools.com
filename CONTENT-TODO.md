@@ -1,12 +1,18 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
-## Shipped (Quellstand, Deployment folgt) · AGENT-2026-01 · Zugang für KI-Agenten, 30.12.2026
+## Shipped (live) · AGENT-2026-01 · Zugang für KI-Agenten, 30.12.2026
 
 Anlass: Hostinger-Scan „Agent Readiness“, Stand 30.12.2026 80/100. Umgesetzt (E-017, Übersicht in docs/KI-CRAWLER.md): Content-Signal in der robots.txt, Startseite als Markdown bei `Accept: text/markdown`, `Link`-Kopfzeile auf `/llms.txt`, lesender MCP-Server `/api/mcp.php` mit Server Card, Startseitenformular als WebMCP-Werkzeug. Kontakt, Impressum und Über uns waren bereits verlinkt (Scan: bestanden).
 
 Geprüft: Gate 0/0 (84 Seiten, 64 indexierbar), `seo:selftest` 20/20, `audit:mcp:selftest` 14/14, offizielle MCP-Clients gegen lokalen Apache, Server Card gegen das v1-Schema, Formularwerkzeug in Chromium 159 erkannt, Startseite oben bei 390 und 1280 px pixelgleich zum Stand davor.
 
-**Offen nach dem Deployment:** `.htaccess`-Regeln auf LiteSpeed und hinter dem CDN prüfen (drei `curl`-Aufrufe in docs/KI-CRAWLER.md; Browser muss weiter HTML bekommen), danach Scan wiederholen. Bewusst offen: Freigabe für Trainingsbots (−4 Punkte) und `ai-input` im Content-Signal – beides entscheidet der Betreiber.
+Live seit 30.12.2026 (Quelle d8e5dc1, `hostinger-live` d32dc52): Browser erhalten HTML, Agenten Markdown, alle 64 Sitemap-Adressen 200, Scan 96/100 (A). Nach dem ersten Deployment korrigiert: LiteSpeed gab maskierte Anführungszeichen in der `Link`-Kopfzeile mit Backslash aus.
+
+**Bewusst offen:** Freigabe für Trainingsbots (−4 Punkte) und `ai-input` im Content-Signal – beides entscheidet der Betreiber. IndexNow und Search Console für die beiden Kündigungsratgeber stehen noch aus.
+
+## Offen · OPS-2026-02 · Anfragen vor Deployments schützen, 30.12.2026
+
+Jeder Push auf `hostinger-live` löscht `api/_storage/` mit Anfragen, Fotos und Nachfrageregister (am 30.12.2026 zweimal gemessen, Inhalte vollständig zurückgespielt). Dauerhafte Lösung: `storageDir` außerhalb von `public_html` über `sh24-config.php`, siehe docs/HOSTINGER-AKTUALISIEREN.md. Bis dahin gilt dort die Reihenfolge Sichern, Pushen, Zurückspielen.
 
 ## Shipped (Quellstand, Deployment folgt) · LEAD-2026-01 · Anfragen dürfen nicht unbemerkt bleiben, 17.11.2026
 

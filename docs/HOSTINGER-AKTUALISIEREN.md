@@ -194,9 +194,17 @@ Konfiguration landet sie stumm im Spam-Pfad, ohne Mail und ohne Ablage.
    OPS-2026-01): Datei `domains/schnellhelfer24.de/sh24-config.php`.
    `storageDir` darin auf `domains/schnellhelfer24.de/sh24-daten` setzen.
 
-Ob beim selben Abgleich auch Inhalte aus `api/_storage/` (gespeicherte
-Anfragen, Fotos) verloren gingen, ist von außen nicht prüfbar – im
-Dateimanager nachsehen.
+**Bestätigt am 30.12.2026 bei zwei Deployments:** Der Abgleich löscht auch
+`api/_storage/anfragen/`, `uploads/`, `nachfrage/` und `rate/`, also echte
+Kundenanfragen samt Fotos. Bis `storageDir` außerhalb liegt (OPS-2026-02),
+gilt vor **jedem** Push auf `hostinger-live`:
+
+1. `api/_storage` in einen Ordner außerhalb von `public_html` kopieren
+   (SSH, vorher Freigabe des Betreibers) oder im Dateimanager herunterladen.
+2. Pushen und warten, bis Hostinger das Deployment als abgeschlossen meldet.
+   Nicht vorher zurückspielen.
+3. Sofort zurückspielen, ohne neuere Dateien zu überschreiben (`cp -an`),
+   Prüfsummen vergleichen, dann Kopie löschen und SSH wieder ausschalten.
 
 ## Was Hostingers eigene Git-Funktion nicht kann
 

@@ -243,6 +243,12 @@ davon behauptet, ohne es dort gemessen zu haben, behauptet zu viel.
   Postfächer die Mail stillschweigend. Deshalb der SMTP-Versand – und
   deshalb stehen `mailWeg` und `mailFehler` in der JSON-Ablage, damit „keine
   Mail da" auf eine Ursache eingrenzbar ist.
+- **Ein Push auf `hostinger-live` löscht gespeicherte Kundenanfragen.** Alles
+  Unversionierte in `public_html` verschwindet, auch `api/_storage/`. Vorher
+  sichern, danach zurückspielen (OPS-2026-02,
+  `docs/HOSTINGER-AKTUALISIEREN.md`).
+- **LiteSpeed ist nicht Apache.** `\"` in `Header set` kommt mit Backslash an.
+  Kopfzeilen nach jedem Deployment live nachmessen.
 - **Ein grüner Lauf über leeren Daten beweist nichts.** Gilt für die
   PLZ-Prüfung ebenso wie für neue Guards.
 - **Astro `is:inline`-Skripte können nichts importieren.** Daten kommen über

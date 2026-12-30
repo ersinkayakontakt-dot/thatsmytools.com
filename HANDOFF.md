@@ -1,6 +1,8 @@
-# AGENT-2026-01 · 30.12.2026 · Zugang für KI-Agenten, noch nicht live
+# Live seit 30.12.2026: Quelle d8e5dc1, hostinger-live d32dc52
 
-Content-Signal, Markdown-Startseite, `Link`-Kopfzeile, lesender MCP-Server mit Server Card und WebMCP-Formular (E-017). Quellstand geprüft, Push auf `hostinger-live` braucht die Freigabe des Betreibers und veröffentlicht zugleich LEAD-2026-01, SEO-2026-08 und GROW-2026-03. Danach sofort prüfen, dass ein Browser auf `/` weiter HTML bekommt; sonst § 2a in `public/.htaccess` entfernen. Prüfbefehle: docs/KI-CRAWLER.md.
+AGENT-2026-01, LEAD-2026-01, SEO-2026-08 und GROW-2026-03 mit Betreiberfreigabe veröffentlicht. 64 Sitemap-Adressen HTTP 200, Honeypot-Probe in Ordnung, Agent-Readiness-Scan 96/100. Keine echte Testanfrage gesendet, kein IndexNow.
+
+**Vor dem nächsten Push auf `hostinger-live`: Anfragen sichern.** Der Abgleich löscht `api/_storage/` vollständig (OPS-2026-02, Ablauf in docs/HOSTINGER-AKTUALISIEREN.md). Der Quellstand liegt auf `claude/trusting-carson-yh5vn7` und muss noch in den Quellbranch übernommen werden, sonst nimmt das nächste Deployment von dort diese Änderungen zurück.
 
 # LEAD-2026-01 · 17.11.2026 · keine Anfragen: Ursachen und Sofortmaßnahmen
 
