@@ -104,7 +104,10 @@ $config = [
 
 // Sucht zuerst oberhalb von public_html, dann neben dieser Datei (OPS-2026-01).
 require_once __DIR__ . '/lib/config.php';
-[$local, $configPath] = sh24_load_local_config(__DIR__);
+[$local, $configPath, $configFehler] = sh24_load_local_config(__DIR__);
+if ($configFehler !== '') {
+    error_log('[schnellhelfer24] ' . basename($configPath) . ' nicht gelesen: ' . $configFehler);
+}
 $config = array_merge($config, $local);
 
 /*
@@ -608,25 +611,21 @@ $schlussZeilen[] = 'Löschfrist der Fotos: ' . $config['retentionDays'] . ' Tage
  * Der Text nennt, welche Fotos anhängen. Er hängt also vom Versuch ab: Geht
  * die Mail beim zweiten Mal ohne Fotos raus, darf dort kein Anhang stehen.
  */
-$mailText = static function (array $anhaenge, array $fehlend) use ($lines, $schlussZeilen): string {
+$mailText = static function (array $anhaenge, array $fehlend, array $hinweise) use ($lines, $schlussZeilen): string {
     $loeschen = $anhaenge === [] ? [] : [
         'Auf dem Server geschieht das automatisch. Diese E-Mail bitte bis dahin selbst',
         'löschen: Die Fotos im Anhang sind eine zweite Kopie.',
     ];
-    return implode("\r\n", [...$lines, ...sh24_foto_zeilen($anhaenge, $fehlend), ...$schlussZeilen, ...$loeschen]);
+    return implode("\r\n", [...$hinweise, ...$lines, ...sh24_foto_zeilen($anhaenge, $fehlend), ...$schlussZeilen, ...$loeschen]);
 };
 
 $anhaenge = [];
 $fehlend  = array_map('basename', $saved);
 if (!empty($config['mailFotos']) && $saved !== []) {
-    $maxFotoBytes = (int) $config['mailFotosMaxBytes'];
-    if ((string) $config['smtpHost'] === '') {
-        $maxFotoBytes = min($maxFotoBytes, SH24_FOTO_MAX_MAILFUNKTION);
-    }
     // Die Anfrage ist gespeichert. Ein Fehler bei den Fotos darf die
     // Benachrichtigung nicht verhindern.
     try {
-        ['anhaenge' => $anhaenge, 'fehlend' => $fehlend] = sh24_fotos_fuer_mail($saved, $ref, $maxFotoBytes);
+        ['anhaenge' => $anhaenge, 'fehlend' => $fehlend] = sh24_fotos_fuer_mail($saved, $ref, (int) $config['mailFotosMaxBytes']);
     } catch (Throwable $e) {
         error_log('[schnellhelfer24] Fotos nicht angehaengt fuer ' . $ref . ': ' . $e->getMessage());
     }
@@ -652,8 +651,8 @@ $from = $config['from'] !== '' ? $config['from'] : $config['recipient'];
 /*
  * Versand. SMTP, sobald ein Host konfiguriert ist – sonst mail().
  *
- * Die Rückfallebene bleibt bestehen, damit eine Installation ohne
- * SMTP-Zugangsdaten weiterhin funktioniert. Welcher Weg genommen wurde,
+ * mail() bleibt bestehen, für Installationen ohne SMTP-Zugangsdaten und als
+ * Ersatz, wenn das Postfach ablehnt. Welcher Weg genommen wurde,
  * steht in der JSON-Ablage: Ohne diese Angabe lässt sich später nicht
  * unterscheiden, ob eine fehlende Mail am Versandweg oder an der
  * Zustellung lag.
@@ -662,12 +661,10 @@ $from = $config['from'] !== '' ? $config['from'] : $config['recipient'];
  * Subject bei, bei SMTP müssen sie im Datenteil stehen – ein gemeinsamer
  * Satz Kopfzeilen wäre für beide Wege falsch.
  */
-$transport = (string) $config['smtpHost'] !== '' ? 'smtp' : 'mail()';
+$senden = static function (string $weg, array $anhaenge, array $fehlend, array $hinweise) use ($config, $subject, $from, $fields, $ref, $mailText): array {
+    $body = $mailText($anhaenge, $fehlend, $hinweise);
 
-$senden = static function (array $anhaenge, array $fehlend) use ($config, $transport, $subject, $from, $fields, $ref, $mailText): array {
-    $body = $mailText($anhaenge, $fehlend);
-
-    if ($transport === 'smtp') {
+    if ($weg === 'smtp') {
         return sendViaSmtp(
             $config,
             headerSafe($config['recipient']),
@@ -712,8 +709,6 @@ $senden = static function (array $anhaenge, array $fehlend) use ($config, $trans
     return ['ok' => $ok, 'error' => $ok ? '' : 'mail() hat die Nachricht nicht uebernommen'];
 };
 
-['ok' => $sent, 'error' => $sendError] = $senden($anhaenge, $fehlend);
-
 /*
  * Lieber eine Mail ohne Fotos als keine Mail. Ein zweiter Versuch lohnt nur,
  * wenn die Größe schuld sein kann: Bei falschem Passwort oder nicht
@@ -721,20 +716,54 @@ $senden = static function (array $anhaenge, array $fehlend) use ($config, $trans
  * Hat der Server die erste Mail doch noch angenommen, kommt sie doppelt an;
  * das ist der kleinere Schaden.
  */
-if (!$sent && $anhaenge !== []
-    && ($transport === 'mail()' || preg_match('/^(Annahme|Uebertragung):/', $sendError) === 1)) {
-    $record['mailFotosFehler'] = $sendError;
-    $anhaenge = [];
-    $fehlend  = array_map('basename', $saved);
-    ['ok' => $sent, 'error' => $sendError] = $senden($anhaenge, $fehlend);
+$zustellen = static function (string $weg, array $hinweise) use ($senden, $anhaenge, $fehlend, $saved, &$record): array {
+    if ($weg === 'mail()') {
+        [$anhaenge, $fehlend] = sh24_fotos_begrenzen($anhaenge, $fehlend, SH24_FOTO_MAX_MAILFUNKTION);
+    }
+    $ergebnis = $senden($weg, $anhaenge, $fehlend, $hinweise);
+    if (!$ergebnis['ok'] && $anhaenge !== []
+        && ($weg === 'mail()' || preg_match('/^(Annahme|Uebertragung):/', $ergebnis['error']) === 1)) {
+        $record['mailFotosFehler'] = $ergebnis['error'];
+        $anhaenge = [];
+        $ergebnis = $senden($weg, [], array_map('basename', $saved), $hinweise);
+    }
+    $record['mailFotos'] = $ergebnis['ok'] ? count($anhaenge) : 0;
+    return $ergebnis;
+};
+
+$transport = (string) $config['smtpHost'] !== '' ? 'smtp' : 'mail()';
+$hinweise  = $configFehler === '' ? [] : [
+    'ACHTUNG: ' . basename($configPath) . ' auf dem Server ist fehlerhaft und wird nicht gelesen:',
+    $configFehler . '. Bis das behoben ist, landen diese Mails leicht im Spam.',
+    '',
+];
+['ok' => $sent, 'error' => $sendError] = $zustellen($transport, $hinweise);
+
+/*
+ * Ersatzweg: Nimmt das Postfach die Mail nicht an, etwa nach einem geänderten
+ * Passwort, geht sie über mail() raus. Dort landet sie leicht im Spam, aber
+ * das ist besser als gar keine Nachricht. Die Mail nennt den Grund selbst,
+ * sonst bliebe der Fehler unbemerkt.
+ */
+if (!$sent && $transport === 'smtp') {
+    $record['mailErsatz'] = $sendError;
+    error_log('[schnellhelfer24] SMTP fehlgeschlagen fuer ' . $ref . ', Ersatzweg mail(): ' . $sendError);
+    $transport = 'mail()';
+    ['ok' => $sent, 'error' => $sendError] = $zustellen($transport, [
+        'ACHTUNG: Der Versand über das eigene Postfach klappt nicht mehr. Diese Mail',
+        'kam über den Ersatzweg, solche Mails landen leicht im Spam.',
+        'Grund: ' . $record['mailErsatz'],
+        'Bitte Benutzer und Passwort in sh24-config.php auf dem Server prüfen.',
+        '',
+    ]);
 }
 
 // Empfang ist bereits gespeichert. Den Benachrichtigungsstatus anschließend aktualisieren.
 $record['mailVersand'] = $sent ? 'ok' : 'fehlgeschlagen';
 $record['mailWeg'] = $transport;
-$record['mailFotos'] = $sent ? count($anhaenge) : 0;
 if ($sendError !== '') { $record['mailFehler'] = $sendError; }
 if ($fromKorrigiert !== '') { $record['mailHinweis'] = $fromKorrigiert; }
+if ($configFehler !== '') { $record['configFehler'] = $configFehler; }
 $statusJson = json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
 $statusFile = $recordFile . '.tmp-' . bin2hex(random_bytes(4));
 if ($statusJson === false || @file_put_contents($statusFile, $statusJson, LOCK_EX) !== strlen($statusJson) || !@rename($statusFile, $recordFile)) {

@@ -1,5 +1,9 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## Fertig, Veröffentlichung läuft · OPS-2026-04 · Fehler in `sh24-config.php` kosten keine Anfrage, 30.12.2026
+
+Tippfehler in der Datei beenden das Formular nicht mehr mit HTTP 500, ein abgelehntes Postfach verhindert die Mail nicht mehr (E-020). Die JSON-Ablage hält `configFehler` und `mailErsatz` fest, die Mail beginnt dann mit „ACHTUNG“. Geprüft: `audit:config:selftest` 16 Fälle, `audit:request:selftest` 16 Fälle.
+
 ## Shipped (live) · MAIL-2026-02 · Fotos hängen an der Anfrage-Mail, 30.12.2026
 
 Anlass: Der Betreiber fand die Fotos einer Anfrage nur über den Dateimanager. Neu (E-019): Kopien mit höchstens 1600 Pixeln hängen an der Mail, die Originale bleiben auf dem Server. Zusammen höchstens 12 MB, über `mail()` 7 MB; was nicht passt, nennt die Mail als „NICHT im Anhang“. Nimmt der Mailserver die Mail mit Fotos nicht an, geht sie sofort ohne Fotos raus. Die JSON-Ablage hält `mailFotos` und gegebenenfalls `mailFotosFehler` fest. Abschalten mit `'mailFotos' => false` in `sh24-config.php`.
@@ -103,7 +107,7 @@ Keine Hostinger-/FTP-Zugangsdaten in den vorgesehenen Umgebungsvariablen, keine 
 
 ## Offen · MAIL-2026-01 · Testmail landet im Spam
 
-**Stand 30.12.2026:** Versand läuft jetzt über das eigene Postfach `website@schnellhelfer24.de` (SMTP mit Anmeldung, vom Betreiber in `sh24-config.php` eingetragen). Testanfrage SH-261230-B0AB2 mit zwei erzeugten Bildern: `mailWeg` smtp, `mailVersand` ok, `mailFotos` 2. Noch zu bestätigen: Ankunft im Posteingang statt im Spam. Beobachtet beim Einrichten: Ein Tippfehler in `sh24-config.php` lässt das Formular mit HTTP 500 ausfallen, und eine abgelehnte Anmeldung verhindert die Mail ganz, ohne Rückfall auf `mail()`. Nach jeder Änderung an der Datei deshalb sofort das Formular prüfen.
+**Stand 30.12.2026:** Versand läuft jetzt über das eigene Postfach `website@schnellhelfer24.de` (SMTP mit Anmeldung, vom Betreiber in `sh24-config.php` eingetragen). Testanfrage SH-261230-B0AB2 mit zwei erzeugten Bildern: `mailWeg` smtp, `mailVersand` ok, `mailFotos` 2. Noch zu bestätigen: Ankunft im Posteingang statt im Spam. Die beim Einrichten beobachteten Schwachstellen behebt OPS-2026-04.
 
 Ergänzung 22.10.: Browsersteuerung und Windows-Steuerung starten mit technischem Kernel-/Sandboxfehler nicht; keine vorgesehenen Hostinger-/FTP-/SMTP-Umgebungsvariablen vorhanden (nur Namen geprüft). Betreiber wählt ausdrücklich „Erst mit SEO weiterarbeiten“. Eine zu diesem Zeitpunkt ausstehende DNS-Abfrage wurde von der automatischen Freigabeprüfung deshalb abgelehnt und nicht ausgeführt; keine Umgehung, Mailarbeit zurückgestellt.
 

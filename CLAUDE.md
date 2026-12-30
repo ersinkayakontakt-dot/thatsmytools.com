@@ -132,7 +132,7 @@ hinweg. Sprunglinks innerhalb einer Seite (`#…`) zählt der Linkgraph nicht.
 | `public/api/lib/smtp.php` | `npm run audit:mail:selftest` (19 Fälle, echtes SMTP-Gespräch) und `audit:request:selftest` |
 | `public/api/lib/fotos.php` (Fotos an der Mail) | dieselben beiden Selbsttests; braucht PHP mit GD und EXIF |
 | `public/api/lib/nachfrage.php`, `betrieb.php`, `src/data/requestSignals.ts` | `npm run audit:demand:selftest` (Listenabgleich TS/PHP, Einheitsfälle, Integration mit Anmeldung/CSRF) |
-| `public/api/lib/config.php` | `npm run audit:config:selftest` (6 Fälle, Suchreihenfolge und „Deploy löscht die alte Datei“) |
+| `public/api/lib/config.php` | `npm run audit:config:selftest` (16 Fälle: Suchreihenfolge, Tippfehler in der Datei, sicherer Speicherort) |
 | `public/api/mcp.php`, `src/lib/agentInfo.ts` | `npm run audit:mcp:selftest` (14 Fälle, echter PHP-Server) |
 | irgendein PHP | `php -l` auf `public/api/anfrage.php`, `events.php`, `betrieb.php`, `mcp.php`, `lib/*.php` |
 
@@ -186,6 +186,9 @@ genannten Stellen an.
   `public_html`, erst danach `api/config.local.php`. Die erste gefundene
   Datei gilt allein, es wird nichts zusammengeführt. Dort oben kann kein
   Deployment sie löschen.
+- **Tippfehler in `sh24-config.php` legen das Formular nicht lahm** (E-020).
+  Die Datei gilt dann als leer, Mail und JSON-Ablage nennen die Zeile. Nie die
+  Fehlermeldung von PHP weiterreichen: Sie kann das Passwort zitieren.
 - **Kein Geheimnis in Fehlertexten oder der JSON-Ablage.** Der SMTP-Client
   hält nur die Antwort des Servers fest, nie den gesendeten Befehl – bei
   `AUTH LOGIN` stünde dort sonst das Passwort. Ein Selbsttestfall sichert das ab.

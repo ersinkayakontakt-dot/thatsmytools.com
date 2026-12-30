@@ -24,7 +24,7 @@ const windows=process.platform==='win32';
 const phpArgs=windows?['-d','extension_dir='+join(dirname(php),'ext'),...['mbstring','fileinfo','exif','gd'].flatMap(e=>['-d','extension='+e])]:[];
 // Stand-in for sendmail: keeps each message as a file, refuses large ones while "refuse" exists.
 const outbox=join(dir,'outbox');mkdirSync(outbox);
-const sendmail=join(dir,'sendmail.sh');writeFileSync(sendmail,`f="${outbox}/$$.eml"; cat > "$f"; if [ -e "${dir}/refuse" ] && [ $(wc -c < "$f") -gt 50000 ]; then rm "$f"; exit 69; fi\n`);
+const sendmail=join(dir,'sendmail.sh');writeFileSync(sendmail,`f="${outbox}/$$.eml"; cat > "$f"; if [ -e "${dir}/refuse-all" ]; then rm "$f"; exit 69; fi; if [ -e "${dir}/refuse" ] && [ $(wc -c < "$f") -gt 50000 ]; then rm "$f"; exit 69; fi\n`);
 // opcache off: it would serve a rewritten config.local.php from memory for up to two seconds.
 const server=spawn(php,[...phpArgs,'-d','opcache.enable=0','-d','upload_max_filesize=8M','-d','post_max_size=64M',...(windows?[]:['-d','sendmail_path=sh '+sendmail]),'-S','127.0.0.1:'+port,'-t',web],{stdio:'ignore'});
 let passed=0;
@@ -35,14 +35,19 @@ const records=()=>readdirSync(join(storage,'anfragen')).filter(x=>x.endsWith('.j
 let r=await send();assert.equal(r.status,303,'Response: '+await r.text());assert.match(r.headers.get('location'),/ref=SH-\d{6}-[A-F0-9]{5}$/);assert.equal(records()[0].mailVersand,'ok');assert.equal(mailCount,1);passed++;
 r=await send({kontaktart:'E-Mail'});assert.match(r.headers.get('location'),/unvollstaendig.*mail/);assert.equal(mailCount,1);passed++;
 r=await send({plz:'wrong'});assert.match(r.headers.get('location'),/unvollstaendig.*plz/);assert.equal(mailCount,1);passed++;
-rejectMail=true;r=await send();assert.equal(r.status,303);assert.equal(records().length,2);assert.ok(records().some(x=>x.mailVersand!=='ok'));assert.equal(mailCount,1);passed++;
+// Mailbox refuses: the notification goes out through mail() instead and names the reason (OPS-2026-04).
+const take=()=>{const files=readdirSync(outbox);assert.equal(files.length,1);const mail=readFileSync(join(outbox,files[0]),'utf8');rmSync(join(outbox,files[0]));return mail;};
+rejectMail=true;r=await send();assert.equal(r.status,303);assert.equal(records().length,2);assert.equal(mailCount,1);let fallback=records().find(x=>x.mailErsatz);assert.match(fallback.mailErsatz,/^RCPT TO: 550/);assert.equal(fallback.mailWeg,'mail()');
+if(!windows){assert.equal(fallback.mailVersand,'ok');const mail=take();assert.match(mail,/ACHTUNG: Der Versand über das eigene Postfach klappt nicht mehr/);assert.match(mail,/Grund: RCPT TO: 550 rejected/);assert.match(mail,/Neue Anfrage über/);assert.ok(!mail.includes(config.smtpPass));}passed++;
+// Neither way works: stored all the same, and the confirmation page says so.
+if(!windows){writeFileSync(join(dir,'refuse-all'),'');r=await send();assert.match(r.headers.get('location'),/versand=fehlgeschlagen/);assert.equal(records().length,3);assert.equal(records().filter(x=>x.mailVersand==='fehlgeschlagen'&&x.mailFehler).length,1);rmSync(join(dir,'refuse-all'));passed++;}
 // Block only the request-record directory; upload/rate directories remain writable.
 const blocked=join(dir,'blocked');mkdirSync(blocked);writeFileSync(join(blocked,'anfragen'),'blocked');config.storageDir=blocked;writeFileSync(join(web,'api/config.local.php'),'<?php return json_decode(base64_decode(\''+Buffer.from(JSON.stringify(config)).toString('base64')+'\'),true);');
 r=await send();assert.match(r.headers.get('location'),/grund=speicher-nicht-verfuegbar/);assert.equal(mailCount,1);passed++;
 config.storageDir=storage;writeFileSync(join(web,'api/config.local.php'),'<?php return json_decode(base64_decode(\''+Buffer.from(JSON.stringify(config)).toString('base64')+'\'),true);');
-r=await send({},true);assert.equal(r.status,303);assert.match(r.headers.get('location'),/fotoHinweis=1/);assert.equal(records().length,3);assert.ok(records().some(x=>x.fotosAbgelehnt===1 && x.fotos.length===0));passed++;
+r=await send({},true);assert.equal(r.status,303);assert.match(r.headers.get('location'),/fotoHinweis=1/);if(!windows)take();assert.ok(records().some(x=>x.fotosAbgelehnt===1 && x.fotos.length===0));passed++;
 delete config.recipient;delete config.from;rejectMail=false;writeFileSync(join(web,'api/config.local.php'),'<?php return json_decode(base64_decode(\''+Buffer.from(JSON.stringify(config)).toString('base64')+'\'),true);');
-r=await send();assert.equal(r.status,303);assert.match(r.headers.get('location'),/versand=ok/);assert.equal(records().length,4);assert.equal(mailCount,2);passed++;
+r=await send();assert.equal(r.status,303);assert.match(r.headers.get('location'),/versand=ok/);assert.equal(mailCount,2);passed++;
 
 /* Fotos an der Mail (MAIL-2026-02). Alle Bilder sind erzeugt. */
 const writeConfig=()=>writeFileSync(join(web,'api/config.local.php'),'<?php return json_decode(base64_decode(\''+Buffer.from(JSON.stringify(config)).toString('base64')+'\'),true);');
@@ -65,8 +70,8 @@ rejectPhotos=true;let before=mailCount;q=await submit({},photos);
 assert.equal(mailCount,before+1);assert.equal(q.record.mailVersand,'ok');assert.equal(q.record.mailFotos,0);assert.match(q.record.mailFotosFehler,/^Annahme: 552/);assert.equal(q.record.fotos.length,3);
 let plain=parse(lastMail);assert.equal(plain.length,1);assert.match(plain[0].data.toString('utf8'),/NICHT im Anhang: 3/);assert.doesNotMatch(plain[0].data.toString('utf8'),/zweite Kopie/);rejectPhotos=false;passed++;
 
-// Refused recipient has nothing to do with the photos: one attempt only.
-rejectMail=true;let tries=connections;q=await submit({},photos);assert.equal(connections,tries+1);assert.equal(q.record.mailVersand,'fehlgeschlagen');assert.equal(q.record.mailFotos,0);rejectMail=false;passed++;
+// Refused recipient has nothing to do with the photos: one SMTP attempt only, then mail() with the photos.
+rejectMail=true;let tries=connections;q=await submit({},photos);assert.equal(connections,tries+1);if(!windows){assert.equal(q.record.mailVersand,'ok');assert.equal(q.record.mailFotos,3);const mail=take();checkPhotos(mail,q.ref);assert.match(parse(mail)[0].data.toString('utf8'),/^ACHTUNG: Der Versand/);}rejectMail=false;passed++;
 
 // Limit and switch from the private configuration.
 config.mailFotosMaxBytes=heic.length+10;writeConfig();q=await submit({},photos);assert.equal(q.record.mailFotos,1);assert.match(parse(lastMail)[0].data.toString('utf8'),/NICHT im Anhang: 2/);
@@ -74,10 +79,14 @@ delete config.mailFotosMaxBytes;config.mailFotos=false;writeConfig();q=await sub
 
 // Same promises for mail(), the way the live server sends without SMTP settings.
 if(!windows){
-const take=()=>{const files=readdirSync(outbox);assert.equal(files.length,1);const mail=readFileSync(join(outbox,files[0]),'utf8');rmSync(join(outbox,files[0]));return mail;};
 config.smtpHost='';writeConfig();q=await submit({mail:'kundin@example.test'},photos);assert.equal(q.record.mailWeg,'mail()');assert.equal(q.record.mailFotos,3);let mail=take();checkPhotos(mail,q.ref);assert.match(mail,/^Reply-To: kundin@example\.test\r?$/m);passed++;
 writeFileSync(join(dir,'refuse'),'');q=await submit({},photos);mail=take();assert.equal(q.record.mailVersand,'ok');assert.equal(q.record.mailFotos,0);assert.ok(q.record.mailFotosFehler);assert.match(mail,/NICHT im Anhang: 3/);assert.match(mail,/^Content-Type: text\/plain; charset=UTF-8\r?$/m);rmSync(join(dir,'refuse'));passed++;
 q=await submit({});mail=take();assert.match(mail,/^Content-Transfer-Encoding: 8bit\r?$/m);assert.match(mail,/Übernommen: {6}0/);assert.doesNotMatch(mail,/multipart/);passed++;
+
+// The typo of 30.12.2026 in sh24-config.php: form keeps working, request lands in the safe folder, the mail says so.
+const safe=join(dir,'sh24-daten');mkdirSync(safe);writeFileSync(join(dir,'sh24-config.php'),"<?php\nreturn [\n'smtpUser' => 'a@b.test',',\n'smtpPass' => 'GeHeim-1234',\n];");
+r=await send({},photos);assert.equal(r.status,303);assert.match(r.headers.get('location'),/versand=ok/);const saved=readdirSync(join(safe,'anfragen'));assert.equal(saved.length,1);const raw=readFileSync(join(safe,'anfragen',saved[0]),'utf8');assert.match(raw,/"configFehler": "Schreibfehler in oder kurz vor Zeile 4"/);
+mail=parse(take())[0].data.toString('utf8');assert.match(mail,/^ACHTUNG: sh24-config\.php auf dem Server ist fehlerhaft/);assert.ok(!mail.includes('GeHeim')&&!raw.includes('GeHeim'));passed++;
 }else console.log('mail() cases need a sendmail stand-in and are skipped on Windows.');
 console.log(passed+' request integration cases passed; no external mail; synthetic files: '+dir);
 }finally{const stopped=new Promise(r=>server.once('exit',r));server.kill();await stopped;await new Promise(r=>smtp.close(r));}

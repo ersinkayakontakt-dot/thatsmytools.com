@@ -146,6 +146,9 @@ $paket = sh24_fotos_fuer_mail($pfade, 'SH-260101-ABCDE', 2000 * 1024);
 pruefe(array_column($paket['anhaenge'], 'name') === ['SH-260101-ABCDE-01.heic', 'SH-260101-ABCDE-02.heic', 'SH-260101-ABCDE-04.heic'] && $paket['fehlend'] === ['b-03.heic'], 'Obergrenze gilt für alle zusammen, kleinere Fotos rücken nach');
 pruefe($paket['anhaenge'][0]['data'] === file_get_contents($pfade[0]) && $paket['anhaenge'][0]['type'] === 'image/heic', 'HEIC geht unverändert als Original mit');
 
+[$behalten, $rest] = sh24_fotos_begrenzen($paket['anhaenge'], $paket['fehlend'], 1100 * 1024);
+pruefe(array_column($behalten, 'original') === ['b-01.heic', 'b-04.heic'] && $rest === ['b-03.heic', 'b-02.heic'], 'Kürzen für den Ersatzweg nennt jedes weggelassene Foto');
+
 copy("$tmp/gross.jpg", "$tmp/c-07.jpg");
 $paket = sh24_fotos_fuer_mail(["$tmp/c-07.jpg"], 'SH-X', 50 * 1024 ** 2, 0.0);
 pruefe($paket['anhaenge'][0]['data'] === file_get_contents("$tmp/c-07.jpg") && $paket['anhaenge'][0]['name'] === 'SH-X-07.jpg', 'nach Ablauf der Zeit wird das Original angehängt');

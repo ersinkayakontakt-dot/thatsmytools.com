@@ -1,5 +1,17 @@
 # Entscheidungsprotokoll
 
+## E-020 · Fehler in der Serverkonfiguration kosten keine Anfrage (30.12.2026)
+
+Anlass: Beim Eintragen des SMTP-Zugangs hat ein Komma zu viel in `sh24-config.php` jede Anfrage mit HTTP 500 beendet. Kurz davor führte ein falscher Benutzername dazu, dass gar keine Mail mehr kam. Die Datei wird von Hand im Dateimanager bearbeitet, solche Fehler kommen also wieder. Mit Freigabe des Betreibers vom 30.12.2026.
+
+**Fehlerhafte Datei gilt als leer.** Das Formular läuft mit den Standardwerten weiter, die Mail geht über `mail()`. Mail und JSON-Ablage nennen den Fehler mit Zeilennummer, sonst bliebe er unbemerkt. Die Meldung von PHP selbst wird nie weitergereicht, weil sie die Umgebung des Fehlers zitiert und das Passwort enthalten kann. Fehlt `<?php`, würde PHP die Datei als Text ausgeben; diese Ausgabe wird verworfen.
+
+**Sicherer Speicherort ohne Konfiguration.** Gibt es `sh24-daten/` oberhalb von `public_html` und nennt die Konfiguration keinen Ort, gilt dieser Ordner. Sonst lägen Anfragen ausgerechnet im Fehlerfall in `api/_storage/`, das jedes Deployment leert.
+
+**Ersatzweg für die Mail.** Lehnt das Postfach ab, geht die Nachricht über `mail()` raus und nennt den Grund am Anfang. Solche Mails landen leicht im Spam; das ist besser als keine. Verworfen: eine zweite Mailadresse als Ersatz (weiteres Passwort, weiterer Ort für Kundendaten).
+
+**Vier Hüte.** Staff: kein stiller Fehler, jeder steht in Mail und Ablage. Architektur: nur `lib/config.php` und die Versandstelle in `anfrage.php`, keine neue Datei. Daten: kein neuer Empfänger, Passwort weder in Mail, Ablage noch Browser. QA: Tippfehler-Fälle samt dem vom 30.12.2026 im Selbsttest, dazu falsches Postfach und Ausfall beider Wege über das ganze Formular.
+
 ## E-019 · Fotos hängen verkleinert an der Anfrage-Mail (30.12.2026)
 
 Vorgabe des Betreibers vom 30.12.2026: Die Fotos einer Anfrage sollen direkt an der Mail hängen, statt nur auf dem Server zu liegen.
