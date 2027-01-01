@@ -9,7 +9,7 @@ export const constructionServices: Service[] = [
     "h1": "Innenausbau in Berlin – komplett geplant",
     "navLabel": "Innenausbau komplett",
     "metaTitle": "Innenausbau Berlin: Bauleistungen komplett | Schnellhelfer24",
-    "metaDescription": "Innenausbau in Berlin: Rückbau, Trockenbau, Bodenverlegung und Küchenmontage zusammen planen. Leistungsumfang, Fachbetriebe und Übergabe vorab abstimmen.",
+    "metaDescription": "Innenausbau in Berlin: Rückbau, Trockenbau, Bodenverlegung und Küchenmontage zusammen planen. Leistungsumfang, Reihenfolge und Übergabe vorab abstimmen.",
     "serviceType": "Innenausbau und Projektkoordination",
     "teaser": "Rückbau, Raumaufteilung, Boden und Montage als zusammenhängendes Projekt planen.",
     "answer": "Beim Innenausbau in Berlin verbinden wir die Vorbereitung leerer Räume mit dem anschließenden Ausbau. Rückbau, Trockenbau, Bodenverlegung und Küchenmontage werden nach dem Zustand des Objekts und Ihrem Ziel zusammengestellt. Sie fragen das gesamte Vorhaben bei uns an; vor der Beauftragung klären wir die einzelnen Leistungen, Zuständigkeiten und Termine. Erforderliche Facharbeiten werden gesondert mit geeigneten Fachbetrieben abgestimmt.",
@@ -27,13 +27,13 @@ export const constructionServices: Service[] = [
     "notIncluded": [
       "Tragende Eingriffe, Schadstoffsanierung und genehmigungspflichtige Umbauten",
       "Elektro-, Gas-, Wasser- und Heizungsinstallationen in Eigenleistung",
-      "Maler-, Fliesen-, Parkett- und Estricharbeiten in Eigenleistung; erforderliche Facharbeiten separat abstimmen"
+      "Fliesen-, Parkett- und Estricharbeiten in Eigenleistung; erforderliche Facharbeiten separat abstimmen"
     ],
     "blocks": [
       {
         "h": "Welche Bauleistungen gehören zu Ihrem Innenausbau?",
         "p": [
-          "Ein kompletter Innenausbau beginnt mit der späteren Nutzung: Soll eine Wohnung bezogen, eine Küche erneuert oder ein Arbeitsbereich getrennt werden? Daraus ergibt sich, welche Arbeiten zusammengehören. Ein Bodenwechsel braucht einen anderen Ablauf als ein leergeräumtes Objekt mit neuen Raumtrennungen. Auch Maler- und Tapezierarbeiten können als gesonderte Fachbetriebsleistungen in die Abstimmung aufgenommen werden.",
+          "Ein kompletter Innenausbau beginnt mit der späteren Nutzung: Soll eine Wohnung bezogen, eine Küche erneuert oder ein Arbeitsbereich getrennt werden? Daraus ergibt sich, welche Arbeiten zusammengehören. Ein Bodenwechsel braucht einen anderen Ablauf als ein leergeräumtes Objekt mit neuen Raumtrennungen. Malerarbeiten führen wir im vereinbarten Umfang selbst aus. Tapezierarbeiten werden gesondert mit einem geeigneten Fachbetrieb abgestimmt.",
           "Wir halten fest, welche Bauteile bleiben, was entfernt werden soll und welche Oberflächen am Ende erwartet werden. Komplett bedeutet: Der vereinbarte Umfang wird zusammenhängend geplant. Notwendige Fachplanung und Leistungen anderer Betriebe werden vorab benannt."
         ],
         "list": [
@@ -41,7 +41,7 @@ export const constructionServices: Service[] = [
           "[Trockenbau](/leistungen/trockenbau-berlin/): nichttragende Wände und Decken abstimmen.",
           "[Bodenbelag verlegen](/leistungen/bodenbelag-verlegen-berlin/): Laminat, Klick-Vinyl oder Teppich auswählen.",
           "[Küchenmontage](/leistungen/kuechenmontage-berlin/): die neue Küche nach vorbereitetem Aufstellplan aufbauen.",
-          "[Malerarbeiten](/leistungen/malerarbeiten-berlin/): Wand- und Deckenanstriche gesondert mit einem Fachbetrieb abstimmen.",
+          "[Malerarbeiten](/leistungen/malerarbeiten-berlin/): Wand- und Deckenanstriche mit Untergrund und Farbton planen.",
           "[Tapezieren](/leistungen/tapezieren-berlin/): neue Wandbeläge und Vorbereitung über einen Fachbetrieb planen.",
           "[Möbelmontage](/leistungen/moebelmontage-berlin/): Fertigmöbel nach Fertigstellung der Räume aufbauen."
         ]
@@ -77,7 +77,7 @@ export const constructionServices: Service[] = [
       {
         "h": "Ein Gesamtprojekt mit klaren Zuständigkeiten",
         "p": [
-          "Im Angebot steht, welche Arbeiten wir selbst ausführen und welche geeignete Fachbetriebe übernehmen. Elektro-, Gas-, Wasser- und Heizungsinstallationen sowie Maler-, Fliesen-, Parkett- und Estricharbeiten werden hier nicht als Eigenleistung angeboten.",
+          "Im Angebot steht, welche Arbeiten wir selbst ausführen und welche geeignete Fachbetriebe übernehmen. Elektro-, Gas-, Wasser- und Heizungsinstallationen sowie Fliesen-, Parkett- und Estricharbeiten werden hier nicht als Eigenleistung angeboten.",
           "Ein Anschluss an die Elektroinstallation ist beispielsweise kein Bestandteil einer gewöhnlichen Küchenmontage. Bereits beauftragte Fachbetriebe sollten deshalb bei der Anfrage genannt werden. So können Übergänge geplant werden, ohne Leistungen doppelt zu bestellen oder wichtige Anschlüsse zu vergessen."
         ]
       },
@@ -226,7 +226,7 @@ export const constructionServices: Service[] = [
         "p": [
           "Raumtrennungen und Decken werden mit dem späteren Bodenaufbau und der Möblierung abgestimmt. Für einen zusammenhängenden Auftrag führt die Seite [Innenausbau komplett](/leistungen/innenausbau-berlin/) durch die möglichen Arbeitsschritte.",
           "Müssen zuerst alte Einbauten entfernt werden, beginnt das Projekt mit [Demontage und Rückbau](/leistungen/demontage-rueckbau/). Die anschließende [Bodenverlegung](/leistungen/bodenbelag-verlegen-berlin/) wird passend zum gewählten System eingeplant. Die tatsächliche Reihenfolge wird für das Objekt festgelegt.",
-          "Neue Gipskartonflächen sind nach dem Verspachteln der Fugen noch nicht fertig gestaltet. Ob sie gestrichen oder tapeziert werden, wird vorher festgelegt; [Malerarbeiten](/leistungen/malerarbeiten-berlin/) und [Tapezieren](/leistungen/tapezieren-berlin/) stimmen wir dafür gesondert mit einem Fachbetrieb ab.",
+          "Neue Gipskartonflächen sind nach dem Verspachteln der Fugen noch nicht fertig gestaltet. Ob sie gestrichen oder tapeziert werden, wird vorher festgelegt. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) übernehmen wir selbst; [Tapezieren](/leistungen/tapezieren-berlin/) wird gesondert mit einem Fachbetrieb abgestimmt.",
           "Wird eine Gewerbefläche neu aufgeteilt, muss die alte Ausstattung meist zuerst heraus. Akten, Mobiliar und Einbauten werden dann im Rahmen einer [Büroauflösung](/leistungen/bueroaufloesung-berlin/) getrennt geplant."
         ]
       },
@@ -268,7 +268,7 @@ export const constructionServices: Service[] = [
       },
       {
         "q": "Ist die neue Wand danach fertig gestrichen?",
-        "a": "Nicht automatisch. Unterkonstruktion, Bekleidung und Fugenbearbeitung werden mit einem festgelegten Übergabezustand angeboten. Welche Oberflächenqualität die spätere Beschichtung benötigt, sollte vor dem Aufbau geklärt werden. Malerarbeiten und flächige Beschichtungen sind keine enthaltene Eigenleistung; falls gewünscht, werden sie gesondert mit einem geeigneten Fachbetrieb abgestimmt."
+        "a": "Nicht automatisch. Unterkonstruktion, Bekleidung und Fugenbearbeitung werden mit einem festgelegten Übergabezustand angeboten. Welche Oberflächenqualität die spätere Beschichtung benötigt, sollte vor dem Aufbau geklärt werden. Malerarbeiten können wir auf Wunsch als eigene, gesondert vereinbarte Leistung übernehmen. Der gewünschte Oberflächenzustand wird vorab festgelegt."
       },
       {
         "q": "Kann ich Trockenbau zusammen mit einem neuen Boden anfragen?",
@@ -290,13 +290,13 @@ export const constructionServices: Service[] = [
     "icon": "home",
     "updated": '2026-10-22',
     "slug": "malerarbeiten-berlin",
-    "h1": "Malerarbeiten in Berlin – mit Fachbetrieb abstimmen",
+    "h1": "Malerarbeiten in Berlin – Wände und Decken streichen",
     "navLabel": "Malerarbeiten",
     "metaTitle": "Malerarbeiten Berlin: Wände und Decken | Schnellhelfer24",
-    "metaDescription": "Malerarbeiten in Berlin über einen geeigneten Fachbetrieb abstimmen: Wände und Decken streichen, Untergrund, Farbton und Termine gemeinsam vorbereiten.",
-    "serviceType": "Koordination von Malerarbeiten",
-    "teaser": "Wände und Decken streichen lassen: Umfang, Farbton und Ausführung mit einem Fachbetrieb abstimmen.",
-    "answer": "Neue Farbe verändert einen Raum erst dann dauerhaft zum Guten, wenn Untergrund und Beschichtung zusammenpassen. Für Malerarbeiten in Berlin nehmen wir Ihre Wünsche zu Wänden, Decken und Farbtönen auf und stimmen die Ausführung gesondert mit einem geeigneten Fachbetrieb ab. Schnellhelfer24 bietet diese Facharbeiten nicht als eigene Ausführung an. Im Angebot werden Auftragnehmer, Vorbereitung, Materialien und Übergabezustand vor Beginn eindeutig festgelegt.",
+    "metaDescription": "Malerarbeiten in Berlin anfragen: Wir streichen Wände und Decken. Untergrund, Farbton, Vorbereitung und Termin stimmen wir vorab mit Ihnen ab.",
+    "serviceType": "Malerarbeiten",
+    "teaser": "Wände und Decken streichen lassen: Umfang, Farbton und Ausführung vorab abstimmen.",
+    "answer": "Neue Farbe verändert einen Raum erst dann dauerhaft zum Guten, wenn Untergrund und Beschichtung zusammenpassen. Wir führen Malerarbeiten in Berlin selbst aus. Gemeinsam klären wir, welche Wände und Decken gestrichen werden, welche Vorbereitung nötig ist und welcher Farbton gewünscht wird. Im Angebot werden Auftragnehmer, Vorbereitung, Materialien und Übergabezustand vor Beginn eindeutig festgelegt.",
     "situations": [
       "Nach einer Wohnungsauflösung sollen Wände und Decken neu gestaltet werden.",
       "Vor dem Einzug stehen ein Farbwechsel und ein neuer Boden an.",
@@ -304,12 +304,12 @@ export const constructionServices: Service[] = [
     ],
     "includes": [
       "Aufnahme der betroffenen Räume, Flächen und gewünschten Farbtöne",
-      "Abstimmung von Untergrundprüfung, Abdeckung und Beschichtung mit einem Fachbetrieb",
+      "Prüfung von Untergrund, Abdeckung und vereinbarter Beschichtung",
       "Koordination der Übergänge zu Räumung, Trockenbau und Bodenverlegung",
       "Klärung von Auftragnehmer, Leistungsumfang und Übergabezustand vor der Beauftragung"
     ],
     "notIncluded": [
-      "Malerarbeiten in Eigenleistung durch Schnellhelfer24",
+      "Nicht vereinbarte Zusatz- und Spezialarbeiten",
       "Automatisch enthaltene Fassaden-, Lackier- oder Spezialbeschichtungsarbeiten",
       "Schimmel-, Feuchtigkeits- oder Schadstoffsanierung ohne gesonderte Fachprüfung"
     ],
@@ -318,7 +318,7 @@ export const constructionServices: Service[] = [
         "h": "Welche Malerarbeiten sollen ausgeführt werden?",
         "p": [
           "Bei einer Anfrage unterscheiden wir zwischen einem frischen Anstrich in derselben Farbe, einem deutlichen Farbwechsel und einer vollständig neuen Oberfläche. Auch Decken, Laibungen und schwer zugängliche Stellen gehören in die Flächenaufnahme. Fotos von den ganzen Wänden und von erkennbaren Schäden helfen bei der ersten Einordnung.",
-          "Die Auswahl richtet sich nach der Raumnutzung und dem Untergrund. Ob vorhandene Tapeten tragfähig sind, ein Voranstrich gebraucht wird oder alte Schichten entfernt werden müssen, entscheidet der ausführende Fachbetrieb. Die Zahl der notwendigen Arbeitsgänge wird deshalb nicht pauschal versprochen."
+          "Die Auswahl richtet sich nach der Raumnutzung und dem Untergrund. Ob vorhandene Tapeten tragfähig sind, ein Voranstrich gebraucht wird oder alte Schichten entfernt werden müssen, klären wir bei der Vorbereitung. Die Zahl der notwendigen Arbeitsgänge wird deshalb nicht pauschal versprochen."
         ],
         "list": [
           "Wände und Decken: Flächen, Raumhöhe und Farbton festhalten.",
@@ -334,8 +334,8 @@ export const constructionServices: Service[] = [
             "text": "Räume, Maße, Fotos und bisherige Wandoberflächen zusammentragen. Auffälligkeiten nicht überstreichen, sondern vorab klären."
           },
           {
-            "title": "Fachbetrieb und Ausführung abstimmen",
-            "text": "Geeigneten Fachbetrieb, Auftragnehmer und Umfang festlegen. Farbton, Material und Vorbereitung vor der Bestellung schriftlich bestätigen."
+            "title": "Ausführung abstimmen",
+            "text": "Umfang, Farbton, Material und Vorbereitung vor Beginn gemeinsam festlegen."
           },
           {
             "title": "Terminfolge planen",
@@ -351,7 +351,7 @@ export const constructionServices: Service[] = [
         "h": "Malerarbeiten, Tapezieren und Trockenbau unterscheiden",
         "p": [
           "Ein Anstrich ersetzt keine neue Wandbekleidung und keine Reparatur einer beschädigten Konstruktion. Soll eine Tapete entfernt oder neu angebracht werden, beschreiben Sie das unter [Tapezieren](/leistungen/tapezieren-berlin/). Neue Raumtrennungen und Gipskartonbekleidungen gehören zum [Trockenbau](/leistungen/trockenbau-berlin/).",
-          "Beim [Innenausbau komplett](/leistungen/innenausbau-berlin/) werden diese Arbeitsschritte zusammen betrachtet. Im Einzelangebot bleibt erkennbar, welche Arbeiten Schnellhelfer24 ausführt und welche der benannte Fachbetrieb übernimmt."
+          "Beim [Innenausbau komplett](/leistungen/innenausbau-berlin/) werden diese Arbeitsschritte zusammen betrachtet. Im Einzelangebot bleiben die vereinbarten Arbeiten und Zuständigkeiten nachvollziehbar."
         ]
       },
       {
@@ -370,7 +370,7 @@ export const constructionServices: Service[] = [
         "h": "Wandfläche und Wohnfläche vor der Anfrage trennen",
         "p": [
           "Ein Raum von 5 × 4 m hat 20 m² Bodenfläche. Bei 2,5 m Höhe ergeben seine vier Wände zusammen 45 m² vor Fenster- und Türabzügen. Dieses geometrische Rechenbeispiel zeigt, warum eine Wohnflächenangabe allein für ein Malerangebot nicht genügt. Decken werden zusätzlich erfasst.",
-          "Der [Wandflächenrechner](/werkzeuge/wandflaechenrechner/) hilft Ihnen, diese Angaben zu trennen und in die Anfrage zu übernehmen. Vorarbeiten, Farbwechsel, Material und das vereinbarte Aufmaß klären Sie anschließend mit dem geeigneten Fachbetrieb. Die [Angebots-Checkliste für Ausbauarbeiten](/ratgeber/innenausbau-angebote-vergleichen/) hilft beim Vergleich."
+          "Der [Wandflächenrechner](/werkzeuge/wandflaechenrechner/) hilft Ihnen, diese Angaben zu trennen und in die Anfrage zu übernehmen. Vorarbeiten, Farbwechsel, Material und Aufmaß klären wir anschließend gemeinsam. Die [Angebots-Checkliste für Ausbauarbeiten](/ratgeber/innenausbau-angebote-vergleichen/) hilft beim Vergleich."
         ]
       },
     ],
@@ -383,7 +383,7 @@ export const constructionServices: Service[] = [
       {
         "name": "Untergrund und Vorbereitung",
         "effect": "Mehr als die sichtbare Fläche zählt",
-        "why": "Lose Beschichtungen, Risse oder Tapeten können zusätzliche Vorbereitung durch den Fachbetrieb erfordern."
+        "why": "Lose Beschichtungen, Risse oder Tapeten können zusätzliche Vorbereitung erfordern."
       },
       {
         "name": "Material und Farbwechsel",
@@ -394,15 +394,15 @@ export const constructionServices: Service[] = [
     "faq": [
       {
         "q": "Führt Schnellhelfer24 die Malerarbeiten selbst aus?",
-        "a": "Die hier beschriebenen Malerarbeiten werden nicht als Eigenleistung angeboten. Wir nehmen den Bedarf im Zusammenhang mit Ihrem Vorhaben auf und stimmen die Ausführung gesondert mit einem geeigneten Fachbetrieb ab. Vor einem Auftrag müssen der ausführende Betrieb, Vertragspartner, Leistungsumfang und Termine feststehen. Eine konkrete Verfügbarkeit wird erst nach dieser Abstimmung bestätigt."
+        "a": "Ja. Wir führen die vereinbarten Malerarbeiten selbst aus. Vor der Beauftragung klären wir Flächen, Untergrund, Vorbereitung, Material und Termin mit Ihnen."
       },
       {
         "q": "Kann eine dunkle Wand einfach weiß überstrichen werden?",
-        "a": "Ob eine vorhandene Beschichtung überarbeitet werden kann, hängt von ihrer Haftung, dem Untergrund und dem gewünschten Ergebnis ab. Bei einem deutlichen Farbwechsel können mehrere Arbeitsgänge erforderlich sein. Eine bestimmte Deckung wird nicht allein anhand eines Fotos zugesagt. Der Fachbetrieb klärt den Aufbau und die nötige Vorbereitung vor der Ausführung."
+        "a": "Ob eine vorhandene Beschichtung überarbeitet werden kann, hängt von ihrer Haftung, dem Untergrund und dem gewünschten Ergebnis ab. Bei einem deutlichen Farbwechsel können mehrere Arbeitsgänge erforderlich sein. Eine bestimmte Deckung wird nicht allein anhand eines Fotos zugesagt. Wir klären den Aufbau und die nötige Vorbereitung vor der Ausführung."
       },
       {
         "q": "Sind Tapezieren und Lackierarbeiten automatisch enthalten?",
-        "a": "Nein. Wand- und Deckenanstrich, neue Tapeten, Türen und Heizkörper sind unterschiedliche Leistungen. Nennen Sie alle gewünschten Arbeiten, damit der Fachbetrieb sie getrennt aufnehmen kann. Welche Vorbereitung und Materialien enthalten sind, muss im Angebot stehen. Auch Schutzmaßnahmen und die Nutzung der Räume während der Arbeiten werden vor Beginn vereinbart."
+        "a": "Nein. Wand- und Deckenanstrich, neue Tapeten, Türen und Heizkörper sind unterschiedliche Leistungen. Nennen Sie alle gewünschten Arbeiten, damit wir sie getrennt aufnehmen können. Welche Vorbereitung und Materialien enthalten sind, muss im Angebot stehen. Auch Schutzmaßnahmen und die Nutzung der Räume während der Arbeiten werden vor Beginn vereinbart."
       }
     ],
     "guides": ["geerbte-wohnung-verkaufsfertig-machen"],

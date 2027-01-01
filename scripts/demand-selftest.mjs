@@ -119,7 +119,7 @@ try {
   const ledgerText = readFileSync(join(storage, 'nachfrage', readdirSync(join(storage, 'nachfrage')).find((f) => f.startsWith('register-'))), 'utf8');
   for (const pii of ['ERFUNDEN', '0309999999', 'example.test', 'Teststraße', '10969', '2030-01-15']) assert.ok(!ledgerText.includes(pii), 'Register enthält ' + pii);
   assert.match(lastMail, /Übergabe zum festen Termin/);
-  assert.match(lastMail, /Mit Fachbetrieb abstimmen:\n {2}- Wände oder Decken streichen/);
+  assert.match(lastMail, /Übernehmen wir selbst:\n(?: {2}- [^\n]+\n)* {2}- Wände oder Decken streichen/);
   assert.match(lastMail, /Vor der Entscheidung offen/);
   const stored = JSON.parse(readFileSync(join(storage, 'anfragen', readdirSync(join(storage, 'anfragen')).find((f) => f.includes(ref1))), 'utf8'));
   assert.deepEqual(stored.anforderungen, ['geraeumt', 'streichen']);

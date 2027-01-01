@@ -1,5 +1,13 @@
 # Entscheidungsprotokoll
 
+## E-022 · Malerarbeiten und Trockenbau als Eigenleistung
+
+Der Betreiber bestätigt, dass Schnellhelfer24 Malerarbeiten und Trockenbau selbst ausführt und die erforderliche Eintragung oder Berechtigung für Malerarbeiten besitzt. Die Darstellung als reine Fachbetriebskoordination aus E-011 wird für Malerarbeiten aufgehoben. Die eigene Ausführung von Tapezierarbeiten wurde nicht bestätigt und bleibt gesondert abgestimmt. Andere Gewerke bleiben unverändert.
+
+Die Bestätigung stammt vom Betreiber. Ein Nachweis der Kammer wurde für diese Änderung nicht eingesehen. Leistungsumfang und Termine werden weiterhin vor dem Auftrag vereinbart.
+
+---
+
 ## E-021 · Markenfilm auf der Startseite, selbst gehostet, Start erst beim Klick (30.12.2026)
 
 Vorgabe des Betreibers vom 30.12.2026: Der Markenfilm (59 Sekunden, quer und hoch) kommt auf die Website und wird veröffentlicht.

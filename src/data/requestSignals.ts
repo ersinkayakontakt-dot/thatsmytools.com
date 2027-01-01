@@ -28,8 +28,8 @@ export interface HandoverItem {
 /**
  * Was bis zur Übergabe erledigt sein muss.
  *
- * Zuständigkeit nach docs/HANDWERKSRECHT.md: Streichen und Tapezieren sind
- * Anlage-A-Arbeiten und laufen über einen Fachbetrieb (E-011). Reparaturen an
+ * Streichen erfolgt nach Betreiberbestätigung in Eigenleistung (E-022).
+ * Tapezieren bleibt eine gesonderte Fachbetriebsleistung. Reparaturen an
  * Fenstern, Türen, Sanitär und Elektrik bieten wir nicht an – sie stehen
  * trotzdem in der Liste, weil genau diese Lücke gezählt werden soll.
  */
@@ -41,7 +41,7 @@ export const handoverItems: readonly HandoverItem[] = [
   { key: 'boden-raus', label: 'Teppich oder alten Boden entfernen', responsibility: 'eigen' },
   { key: 'boden-neu', label: 'Neuen Bodenbelag verlegen', responsibility: 'eigen' },
   { key: 'reinigung', label: 'Endreinigung', responsibility: 'eigen' },
-  { key: 'streichen', label: 'Wände oder Decken streichen', responsibility: 'fachbetrieb' },
+  { key: 'streichen', label: 'Wände oder Decken streichen', responsibility: 'eigen' },
   { key: 'tapeten', label: 'Tapeten entfernen oder neu tapezieren', responsibility: 'fachbetrieb' },
   { key: 'reparaturen', label: 'Reparaturen an Fenstern, Türen, Sanitär oder Elektrik', responsibility: 'nicht' },
   { key: 'unklar', label: 'Noch unklar – Vertrag oder Protokoll liegt vor', responsibility: 'eigen' },

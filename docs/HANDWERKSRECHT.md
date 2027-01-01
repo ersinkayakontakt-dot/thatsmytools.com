@@ -1,5 +1,13 @@
 # Handwerksrecht — was angeboten und beworben werden darf
 
+## Aktueller Betreiberstand · E-022
+
+Der Betreiber bestätigt die Eigenleistung bei Malerarbeiten und Trockenbau sowie eine entsprechende Eintragung oder Ausübungsberechtigung für Malerarbeiten. Die früheren Einschränkungen zur Darstellung der Malerarbeiten als reine Fachbetriebskoordination (E-011) gelten damit für den bestätigten Umfang nicht mehr. Die Berechtigung wurde vom Betreiber bestätigt und hier nicht anhand eines Kammernachweises geprüft.
+
+Für Tapezierarbeiten liegt keine neue Bestätigung vor. Die bisherigen Hinweise zur gesonderten Abstimmung bleiben bestehen. Die Grenzen für andere Gewerke bleiben unverändert.
+
+---
+
 Stand der Recherche: **26.09.2026**
 
 **Diese Datei ist keine Rechtsberatung.** Sie hält fest, was recherchiert
