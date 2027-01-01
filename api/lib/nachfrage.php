@@ -40,7 +40,7 @@ const SH24_ANFORDERUNGEN = [
     'boden-neu'   => ['Neuen Bodenbelag verlegen', 'eigen'],
     'reinigung'   => ['Endreinigung', 'eigen'],
     'streichen'   => ['Wände oder Decken streichen', 'eigen'],
-    'tapeten'     => ['Tapeten entfernen oder neu tapezieren', 'fachbetrieb'],
+    'tapeten'     => ['Tapeten entfernen oder neu tapezieren', 'eigen'],
     'reparaturen' => ['Reparaturen an Fenstern, Türen, Sanitär oder Elektrik', 'nicht'],
     'unklar'      => ['Noch unklar – Vertrag oder Protokoll liegt vor', 'eigen'],
 ];
