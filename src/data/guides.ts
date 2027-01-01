@@ -1366,6 +1366,7 @@ export const guides: Guide[] = [
         p: [
           'Die günstigste Lösung ist nicht automatisch die passende. Ein kostenloser Recyclinghof hilft nur, wenn Fahrzeug, Tragende und Zeit vorhanden sind. Bei einem schweren Sofa aus dem vierten Stock kann der Transportaufwand größer sein als die eigentliche Entsorgung.',
           'Für eine einzelne Abholung bietet Schnellhelfer24 die [Sperrmüllabholung in Berlin](/leistungen/sperrmuellabholung-berlin/) an. Wenn zusätzlich Schränke geleert, Möbel demontiert oder mehrere Räume geräumt werden, passt eher eine [Entrümpelung](/leistungen/entruempelung-berlin/).',
+          'Sollen Sofa oder Matratze direkt aus der Wohnung abgeholt werden? Nennen Sie bei der [Abholanfrage](/angebot-anfragen/?leistung=sperrmuellabholung-berlin) die Stücke, Etage und den Aufzug. Fotos der Möbel und des Transportwegs helfen bei der Einschätzung.',
         ],
       },
       {

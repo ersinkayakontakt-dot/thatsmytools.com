@@ -799,6 +799,13 @@ export const services: Service[] = [
     ],
     blocks: [
       {
+        h: 'Sofa, Matratze oder einzelne Möbel abholen lassen',
+        p: [
+          'Für eine Einschätzung helfen die Anzahl der Stücke, ungefähre Maße, Etage und Aufzug. Bei einem großen Sofa oder Schrank geben Sie bitte an, ob eine Demontage nötig sein könnte.',
+          'Wenn möglich, fotografieren Sie die Möbel sowie den Zugang zum Treppenhaus. In der Anfrage können Sie auch Ihren gewünschten Zeitraum nennen. Umfang, Preis und Termin werden vor der Beauftragung abgestimmt.',
+        ],
+      },
+      {
         "h": "Einzelne Stücke abholen oder einen ganzen Haushalt planen?",
         "p": [
           "Sollen Möbel erhalten bleiben und an eine neue Adresse kommen, ist ein [Möbeltransport](/leistungen/kleintransport-moebeltransport-berlin/) oder ein ganzer [Umzug](/leistungen/umzug-berlin/) passender als eine Entsorgungsanfrage.",
