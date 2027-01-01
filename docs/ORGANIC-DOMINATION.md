@@ -81,3 +81,7 @@ Messbasis oben ist gemessen. Ranking- oder Klickzuwächse sind noch nicht gemess
 - Architektur: Suchabsichten bleiben auf Leistungs-, Ratgeber- und Bezirksseiten getrennt.
 - Daten: Keine Datenbankänderung. GSC-Seiten- und Suchanfragenwerte getrennt ausgewertet.
 - Qualität: Build und Prüfungen bestanden. Zwei bestehende Linkgewichtungshinweise bleiben. Live-Wirkung und mobile Felddaten sind offen.
+
+## Veröffentlichung
+
+Release 13a4907: vier freigegebene Seiten öffentlich mit dem Release verglichen, jeweils HTTP 200. IndexNow hat die vier URLs mit HTTP 200 angenommen. Eine Indexierung durch Google oder Rankingverbesserung ist damit nicht bestätigt. Zwei ältere Sperrmüll-Entwürfe blieben außerhalb dieses Releases.

@@ -4,7 +4,7 @@
 
 Lokaler Entwurf in src/data/services.ts und src/data/guides.ts. Titel und Beschreibung der Nachlassseite sowie zwei kontextuelle Links angepasst. Seitentitel fuer Charlottenburg-Wilmersdorf und Spandau lokal ueberarbeitet. Prüfungen build, check, audit:content, audit:build und seo:all bestanden. Zwei bestehende Hinweise zur Linkgewichtung bleiben offen. Details und Messbasis in docs/ORGANIC-DOMINATION.md.
 
-Offen: Betreiberfreigabe für Veröffentlichung. Danach tatsächliche Indexierung und Suchleistung nach 7, 14, 30, 60 und 90 Tagen vergleichen. Kein Rankinggewinn gemessen.
+Live freigegeben und veröffentlicht. Release 13a4907: vier Seiten öffentlich mit dem freigegebenen Stand verglichen, jeweils HTTP 200. IndexNow: vier URLs, HTTP 200. Tatsächliche Indexierung und Suchleistung nach 7, 14, 30, 60 und 90 Tagen vergleichen. Kein Rankinggewinn gemessen.
 
 ## Shipped (live) · FILM-2026-01 · Markenfilm auf der Startseite, 30.12.2026
 
