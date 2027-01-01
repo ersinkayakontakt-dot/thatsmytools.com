@@ -510,9 +510,9 @@ export const services: Service[] = [
     status: 'published',
     h1: 'Nachlassauflösung in Berlin',
     navLabel: 'Nachlassauflösung',
-    metaTitle: 'Nachlassauflösung Berlin: ruhig und in Ihrem Tempo',
+    metaTitle: 'Nachlassauflösung Berlin – Wohnung auflösen lassen',
     metaDescription:
-      'Nachlassauflösung in Berlin: Wohnung eines verstorbenen Angehörigen auflösen. Persönliche Unterlagen werden gesichert, Termine richten sich nach Ihnen.',
+      'Nachlassauflösung in Berlin anfragen. Wir klären die Räumung, das Sichern persönlicher Unterlagen und die Wohnungsübergabe. Mit Ablauf und Kostenfaktoren.',
     answer:
       'Bei einer Nachlassauflösung lösen wir die Wohnung einer verstorbenen Person auf. Persönliche Unterlagen, Fotos und Erinnerungsstücke werden gesichert statt entsorgt. Wir richten uns nach Ihrem Tempo und arbeiten auch mit Nachlasspflegern, Betreuerinnen und Hausverwaltungen zusammen. Auf Wunsch übernehmen wir die Übergabe an den Vermieter, wenn Sie nicht in Berlin sind.',
     teaser: 'Wohnung nach einem Todesfall auflösen. Unterlagen werden gesichert, Termine richten sich nach Ihnen.',
@@ -569,7 +569,7 @@ export const services: Service[] = [
       {
         h: 'Was ein Komplettauftrag nach einem Nachlass umfassen kann',
         p: [
-          'Viele Erben wollen nicht nur eine leere Wohnung, sondern eine, die sich verkaufen oder neu vermieten lässt. Die Bausteine dafür lassen sich in einem gemeinsamen Ablauf planen. Im Angebot steht jeder Baustein als eigene Position, damit Sie sehen, was entfällt, wenn Sie einen streichen.',
+          'Viele Erben wollen nicht nur eine leere Wohnung, sondern eine, die sich verkaufen oder neu vermieten lässt. Die Bausteine dafür lassen sich in einem gemeinsamen Ablauf planen. Im Angebot steht jeder Baustein als eigene Position, damit Sie sehen, was entfällt, wenn Sie einen streichen. Welche Faktoren die Kosten beeinflussen, erklärt die Übersicht zu [Haushalts- und Wohnungsauflösungskosten in Berlin](/kosten/kosten-haushaltsaufloesung-berlin/).',
         ],
         table: {
           caption: 'Bausteine eines Komplettauftrags nach einem Nachlass',

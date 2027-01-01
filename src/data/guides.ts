@@ -785,7 +785,7 @@ export const guides: Guide[] = [
           },
           {
             title: 'Räumung beauftragen',
-            text: 'Jetzt, nicht früher. Ein seriöser Betrieb wird Sie ohnehin fragen, ob die Erbfolge geklärt ist.',
+            text: 'Jetzt, nicht früher. Ein seriöser Betrieb wird Sie ohnehin fragen, ob die Erbfolge geklärt ist. Wie Räumung, gesicherte Unterlagen und Übergabe abgestimmt werden können, erfahren Sie unter [Nachlassauflösung in Berlin](/leistungen/nachlassaufloesung-berlin/).',
           },
         ],
         note: {

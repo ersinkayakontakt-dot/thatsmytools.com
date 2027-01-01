@@ -143,7 +143,7 @@ export const additionalDistricts: District[] = [
     name: 'Spandau',
     fullName: 'Berlin-Spandau',
     h1: 'Entrümpelung und Umzug in Spandau',
-    metaTitle: 'Entrümpelung & Umzug Spandau | Wohnung, Haus, Keller',
+    metaTitle: 'Entrümpelung Spandau | Wohnung, Haus und Keller',
     metaDescription:
       'Entrümpelung, Haushaltsauflösung und Umzug in Spandau. Planung für Altstadt, Großsiedlung, Einfamilienhaus, Keller, Garage und längere Anfahrten.',
     answer:

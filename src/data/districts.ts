@@ -209,7 +209,7 @@ export const districts: District[] = [
     name: 'Charlottenburg-Wilmersdorf',
     fullName: 'Berlin-Charlottenburg-Wilmersdorf',
     h1: 'Entrümpelung und Umzug in Charlottenburg-Wilmersdorf',
-    metaTitle: 'Entrümpelung & Umzug Charlottenburg-Wilmersdorf',
+    metaTitle: 'Entrümpelung Charlottenburg-Wilmersdorf | Räumung',
     metaDescription:
       'Entrümpelung, Haushaltsauflösung und Umzug in Charlottenburg-Wilmersdorf. Große Altbauwohnungen, Seniorenhaushalte und was bei Nachlässen zu beachten ist.',
     answer:

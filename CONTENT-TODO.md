@@ -1,5 +1,11 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## SEO-ORGANIC-01 · Nachlass und Todesfall-Ratgeber lokal vorbereitet
+
+Lokaler Entwurf in src/data/services.ts und src/data/guides.ts. Titel und Beschreibung der Nachlassseite sowie zwei kontextuelle Links angepasst. Seitentitel fuer Charlottenburg-Wilmersdorf und Spandau lokal ueberarbeitet. Prüfungen build, check, audit:content, audit:build und seo:all bestanden. Zwei bestehende Hinweise zur Linkgewichtung bleiben offen. Details und Messbasis in docs/ORGANIC-DOMINATION.md.
+
+Offen: Betreiberfreigabe für Veröffentlichung. Danach tatsächliche Indexierung und Suchleistung nach 7, 14, 30, 60 und 90 Tagen vergleichen. Kein Rankinggewinn gemessen.
+
 ## Shipped (live) · FILM-2026-01 · Markenfilm auf der Startseite, 30.12.2026
 
 Freigabe des Betreibers vom 30.12.2026. `MarkenFilm.astro` zwischen Vertrauenszeile und Leistungen, Start erst beim Klick, quer ab 48em, darunter hoch, Untertitel, Kennzeichnung als KI-generiert (E-021).
