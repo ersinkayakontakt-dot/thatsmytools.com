@@ -399,7 +399,7 @@ const prep = [
         steps.push(['Räumung', clear.length ? clear.join(', ') : 'Was mitgenommen, verwertet oder entsorgt wird, legen wir vorher fest.']);
         var back = ['einbauten', 'boden-raus'].filter(has).map(labelOf);
         if (back.length) steps.push(['Rückbau', back.join(', ')]);
-        var walls = ['duebel'].filter(has).map(labelOf).concat(['streichen', 'tapeten'].filter(has).map(function (k) { return labelOf(k) + (k === 'tapeten' ? ' (mit Fachbetrieb abgestimmt)' : ''); }));
+        var walls = ['duebel'].filter(has).map(labelOf).concat(['streichen', 'tapeten'].filter(has).map(function (k) { return labelOf(k); }));
         if (walls.length) steps.push(['Wände', walls.join(', ')]);
         if (has('boden-neu')) steps.push(['Boden', labelOf('boden-neu')]);
         var finish = ['reinigung', 'besenrein'].filter(has).map(labelOf);

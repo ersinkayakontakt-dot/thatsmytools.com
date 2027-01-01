@@ -24,7 +24,7 @@ export function requestProfileFor(slug: string): RequestProfile {
     areaPlaceholder: 'Zum Beispiel: 40 m² Wände und 15 m² Decke',
     description: slug === 'malerarbeiten-berlin' ? 'Welche Räume, Wände oder Decken sollen gestrichen werden? Nennen Sie Farbwechsel, Untergrund und ob Material schon vorhanden ist.' : 'Welche Tapete ist gewünscht? Raufaser, Vlies oder Muster? Müssen alte Tapeten entfernt werden, und ist Material vorhanden?',
     photoHint: 'Eine Raumübersicht und Details von Wandbelag, Ecken und Schäden sind hilfreich. Keine persönlichen Unterlagen fotografieren.',
-    note: slug === 'malerarbeiten-berlin' ? 'Malerarbeiten führen wir selbst aus. Umfang und Termin stimmen wir vorab ab.' : 'Tapezierarbeiten werden gesondert mit einem geeigneten Fachbetrieb abgestimmt.'
+    note: slug === 'malerarbeiten-berlin' ? 'Malerarbeiten führen wir selbst aus. Umfang und Termin stimmen wir vorab ab.' : 'Tapezierarbeiten führen wir selbst aus. Umfang und Termin stimmen wir vorab ab.'
   };
   if (['innenausbau-berlin','trockenbau-berlin','demontage-rueckbau','bodenbelag-verlegen-berlin'].includes(slug)) return {
     ...general, kind: 'project', areaLabel: slug === 'bodenbelag-verlegen-berlin' ? 'Wie groß ist die Bodenfläche?' : 'Welche Fläche oder welche Räume sind betroffen?',

@@ -30,14 +30,14 @@ export const GET: APIRoute = () => {
 
   const body = `# ${site.name}
 
-> Komplettservice für Wohnungsauflösung, Nachlassauflösung und Seniorenumzug in Berlin und im angrenzenden Brandenburg: Sichtung, Räumung, Transport, Entsorgung, Reinigung und besenreine Übergabe aus einer Hand. Einzelne Möbelabholungen und Sperrmüll sind ebenfalls möglich. Ergänzend: Innenausbau, Trockenbau, Bodenverlegung, Küchen- und Möbelmontage; Malerarbeiten führen wir selbst aus; Tapezieren wird gesondert mit einem geeigneten Fachbetrieb abgestimmt.
+> Komplettservice für Wohnungsauflösung, Nachlassauflösung und Seniorenumzug in Berlin und im angrenzenden Brandenburg: Sichtung, Räumung, Transport, Entsorgung, Reinigung und besenreine Übergabe aus einer Hand. Einzelne Möbelabholungen und Sperrmüll sind ebenfalls möglich. Ergänzend: Innenausbau, Trockenbau, Bodenverlegung, Küchen- und Möbelmontage; Maler- und Tapezierarbeiten führen wir selbst aus.
 
 ## Über dieses Unternehmen
 
 - Name: ${site.name}
 ${legalName ? `- Firmierung: ${legalName}` : ''}
 - Einsatzgebiet: Berlin (alle zwölf Bezirke) und Umland bis rund ${site.areaServed.radiusKm} Kilometer mit jeder Auftragsgröße; darüber hinaus nur Großaufträge (komplette Häuser, Nachlässe, Betriebe, Fernumzüge)
-- Leistungsart: Wohnungsauflösung, Nachlassauflösung, Seniorenumzug, Haushaltsauflösung, Büroauflösung, Umzug, Räumung, Entsorgung, Innenausbau, Trockenbau, Bodenverlegung, Küchenmontage, Möbelmontage; Malerarbeiten in Eigenleistung und Koordination von Tapezierarbeiten
+- Leistungsart: Wohnungsauflösung, Nachlassauflösung, Seniorenumzug, Haushaltsauflösung, Büroauflösung, Umzug, Räumung, Entsorgung, Innenausbau, Trockenbau, Bodenverlegung, Küchenmontage, Möbelmontage; Maler- und Tapezierarbeiten in Eigenleistung
 ${address ? `- Anschrift: ${address}` : ''}
 ${phone ? `- Telefon: ${phone}` : '- Telefon: (noch nicht veröffentlicht)'}
 ${email ? `- E-Mail: ${email}` : '- E-Mail: (noch nicht veröffentlicht)'}
@@ -94,7 +94,7 @@ Diese Angaben fehlen, weil sie nicht belegt sind, nicht weil sie vergessen wurde
 
 - Möbelmontage bedeutet Fertigmöbel nach Anleitung; keine individuelle Tischleranfertigung.
 - Keine Elektro-, Gas- oder Wasseranschlüsse im gewöhnlichen Montageumfang.
-- Malerarbeiten und Trockenbau führen wir im vereinbarten Umfang selbst aus. Tapezieren wird gesondert mit einem Fachbetrieb abgestimmt.
+- Malerarbeiten, Tapezieren und Trockenbau führen wir im vereinbarten Umfang selbst aus.
 - Beispielbilder auf den Bauleistungsseiten sind Stockfotos und keine eigenen Referenzaufträge.
 
 ## Leistungen

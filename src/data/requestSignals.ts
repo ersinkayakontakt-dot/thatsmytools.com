@@ -29,7 +29,7 @@ export interface HandoverItem {
  * Was bis zur Übergabe erledigt sein muss.
  *
  * Streichen erfolgt nach Betreiberbestätigung in Eigenleistung (E-022).
- * Tapezieren bleibt eine gesonderte Fachbetriebsleistung. Reparaturen an
+ * Tapezieren übernehmen wir selbst. Reparaturen an
  * Fenstern, Türen, Sanitär und Elektrik bieten wir nicht an – sie stehen
  * trotzdem in der Liste, weil genau diese Lücke gezählt werden soll.
  */
@@ -42,7 +42,7 @@ export const handoverItems: readonly HandoverItem[] = [
   { key: 'boden-neu', label: 'Neuen Bodenbelag verlegen', responsibility: 'eigen' },
   { key: 'reinigung', label: 'Endreinigung', responsibility: 'eigen' },
   { key: 'streichen', label: 'Wände oder Decken streichen', responsibility: 'eigen' },
-  { key: 'tapeten', label: 'Tapeten entfernen oder neu tapezieren', responsibility: 'fachbetrieb' },
+  { key: 'tapeten', label: 'Tapeten entfernen oder neu tapezieren', responsibility: 'eigen' },
   { key: 'reparaturen', label: 'Reparaturen an Fenstern, Türen, Sanitär oder Elektrik', responsibility: 'nicht' },
   { key: 'unklar', label: 'Noch unklar – Vertrag oder Protokoll liegt vor', responsibility: 'eigen' },
 ];

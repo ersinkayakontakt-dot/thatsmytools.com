@@ -85,7 +85,7 @@ export const categories: ServiceCategory[] = [
     name: 'Bauleistungen & Innenausbau',
     title: 'Bauleistungen & Innenausbau',
     teaser:
-      'Innenausbau zusammen planen: Rückbau, Trockenbau, neue Böden, Küchen- und Möbelmontage sowie Malerarbeiten in Eigenleistung und Tapezierarbeiten über Fachbetriebe.',
+      'Innenausbau zusammen planen: Rückbau, Trockenbau, neue Böden, Küchen- und Möbelmontage sowie Maler- und Tapezierarbeiten in Eigenleistung.',
     services: ['innenausbau-berlin', 'trockenbau-berlin', 'demontage-rueckbau', 'bodenbelag-verlegen-berlin', 'kuechenmontage-berlin', 'malerarbeiten-berlin', 'tapezieren-berlin', 'moebelmontage-berlin'],
     updated: '2026-10-21',
   },

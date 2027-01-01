@@ -4,7 +4,7 @@ Stand und Quellenabruf: 21.10.2026. Gemeinsame Arbeitsgrundlage für Codex und C
 
 ## Produkt und Menschen
 
-Schnellhelfer24 ist ein direkter Dienstleister für Räumung, Umzug, Montage und abgestimmte Ausbauvorhaben in Berlin und Umland. Kein Anbieter-Marktplatz und kein vorhandenes Kundenkonto-, Zahlungs- oder Dispositionssystem. Maler- und Tapezierarbeiten werden mit qualifizierten Fachbetrieben abgestimmt (docs/HANDWERKSRECHT.md). Ein eigener Anbieterbereich löst derzeit kein bestehendes Produktproblem.
+Schnellhelfer24 ist ein direkter Dienstleister für Räumung, Umzug, Montage und abgestimmte Ausbauvorhaben in Berlin und Umland. Kein Anbieter-Marktplatz und kein vorhandenes Kundenkonto-, Zahlungs- oder Dispositionssystem. Maler-, Tapezier- und Trockenbauarbeiten werden im vereinbarten Umfang selbst ausgeführt (docs/HANDWERKSRECHT.md). Ein eigener Anbieterbereich löst derzeit kein bestehendes Produktproblem.
 
 Private Auftraggeber möchten eine einzelne Aufgabe erledigen, ihr Zuhause verändern oder einen Haushalt auflösen. Angehörige benötigen oft Orientierung ohne Zeitdruck. Verwaltungen und Betriebe brauchen abgestimmte Leistungsumfänge. Hauptaufgabe: Vorhaben passend beschreiben, Kontaktweg wählen, Angaben prüfen und eine echte gespeicherte Anfrage erhalten. Eine Anfrage bucht keinen Termin und erzeugt keinen Auftrag.
 

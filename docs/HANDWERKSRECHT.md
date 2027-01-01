@@ -1,10 +1,14 @@
 # Handwerksrecht — was angeboten und beworben werden darf
 
+## Ergänzung E-023
+
+Der Betreiber bestätigt auch die eigene Ausführung von Tapezierarbeiten. Die Website beschreibt diese im vereinbarten Umfang als Eigenleistung. Die zuvor bestätigte Berechtigung für Malerarbeiten wurde nicht anhand eines Kammernachweises geprüft. Grenzen für andere Gewerke bleiben bestehen.
+
 ## Aktueller Betreiberstand · E-022
 
 Der Betreiber bestätigt die Eigenleistung bei Malerarbeiten und Trockenbau sowie eine entsprechende Eintragung oder Ausübungsberechtigung für Malerarbeiten. Die früheren Einschränkungen zur Darstellung der Malerarbeiten als reine Fachbetriebskoordination (E-011) gelten damit für den bestätigten Umfang nicht mehr. Die Berechtigung wurde vom Betreiber bestätigt und hier nicht anhand eines Kammernachweises geprüft.
 
-Für Tapezierarbeiten liegt keine neue Bestätigung vor. Die bisherigen Hinweise zur gesonderten Abstimmung bleiben bestehen. Die Grenzen für andere Gewerke bleiben unverändert.
+Die frühere Einschränkung für Tapezierarbeiten wurde durch E-023 aufgehoben. Die Grenzen für andere Gewerke bleiben unverändert.
 
 ---
 

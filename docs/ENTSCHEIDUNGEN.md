@@ -1,5 +1,9 @@
 # Entscheidungsprotokoll
 
+## E-023 · Tapezierarbeiten als Eigenleistung
+
+Der Betreiber bestätigt, dass Schnellhelfer24 auch Tapezierarbeiten selbst ausführt. Die bisherigen Hinweise auf gesonderte Fachbetriebskoordination gelten für diese Leistung nicht mehr. Umfang, Material und Termin werden vor dem Auftrag vereinbart. Andere Gewerke bleiben unverändert.
+
 ## E-022 · Malerarbeiten und Trockenbau als Eigenleistung
 
 Der Betreiber bestätigt, dass Schnellhelfer24 Malerarbeiten und Trockenbau selbst ausführt und die erforderliche Eintragung oder Berechtigung für Malerarbeiten besitzt. Die Darstellung als reine Fachbetriebskoordination aus E-011 wird für Malerarbeiten aufgehoben. Die eigene Ausführung von Tapezierarbeiten wurde nicht bestätigt und bleibt gesondert abgestimmt. Andere Gewerke bleiben unverändert.

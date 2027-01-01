@@ -33,7 +33,7 @@ export const constructionServices: Service[] = [
       {
         "h": "Welche Bauleistungen gehören zu Ihrem Innenausbau?",
         "p": [
-          "Ein kompletter Innenausbau beginnt mit der späteren Nutzung: Soll eine Wohnung bezogen, eine Küche erneuert oder ein Arbeitsbereich getrennt werden? Daraus ergibt sich, welche Arbeiten zusammengehören. Ein Bodenwechsel braucht einen anderen Ablauf als ein leergeräumtes Objekt mit neuen Raumtrennungen. Malerarbeiten führen wir im vereinbarten Umfang selbst aus. Tapezierarbeiten werden gesondert mit einem geeigneten Fachbetrieb abgestimmt.",
+          "Ein kompletter Innenausbau beginnt mit der späteren Nutzung: Soll eine Wohnung bezogen, eine Küche erneuert oder ein Arbeitsbereich getrennt werden? Daraus ergibt sich, welche Arbeiten zusammengehören. Ein Bodenwechsel braucht einen anderen Ablauf als ein leergeräumtes Objekt mit neuen Raumtrennungen. Malerarbeiten führen wir im vereinbarten Umfang selbst aus. Tapezierarbeiten führen wir ebenfalls selbst aus.",
           "Wir halten fest, welche Bauteile bleiben, was entfernt werden soll und welche Oberflächen am Ende erwartet werden. Komplett bedeutet: Der vereinbarte Umfang wird zusammenhängend geplant. Notwendige Fachplanung und Leistungen anderer Betriebe werden vorab benannt."
         ],
         "list": [
@@ -42,7 +42,7 @@ export const constructionServices: Service[] = [
           "[Bodenbelag verlegen](/leistungen/bodenbelag-verlegen-berlin/): Laminat, Klick-Vinyl oder Teppich auswählen.",
           "[Küchenmontage](/leistungen/kuechenmontage-berlin/): die neue Küche nach vorbereitetem Aufstellplan aufbauen.",
           "[Malerarbeiten](/leistungen/malerarbeiten-berlin/): Wand- und Deckenanstriche mit Untergrund und Farbton planen.",
-          "[Tapezieren](/leistungen/tapezieren-berlin/): neue Wandbeläge und Vorbereitung über einen Fachbetrieb planen.",
+          "[Tapezieren](/leistungen/tapezieren-berlin/): neue Wandbeläge und Vorbereitung mit uns planen.",
           "[Möbelmontage](/leistungen/moebelmontage-berlin/): Fertigmöbel nach Fertigstellung der Räume aufbauen."
         ]
       },
@@ -226,7 +226,7 @@ export const constructionServices: Service[] = [
         "p": [
           "Raumtrennungen und Decken werden mit dem späteren Bodenaufbau und der Möblierung abgestimmt. Für einen zusammenhängenden Auftrag führt die Seite [Innenausbau komplett](/leistungen/innenausbau-berlin/) durch die möglichen Arbeitsschritte.",
           "Müssen zuerst alte Einbauten entfernt werden, beginnt das Projekt mit [Demontage und Rückbau](/leistungen/demontage-rueckbau/). Die anschließende [Bodenverlegung](/leistungen/bodenbelag-verlegen-berlin/) wird passend zum gewählten System eingeplant. Die tatsächliche Reihenfolge wird für das Objekt festgelegt.",
-          "Neue Gipskartonflächen sind nach dem Verspachteln der Fugen noch nicht fertig gestaltet. Ob sie gestrichen oder tapeziert werden, wird vorher festgelegt. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) übernehmen wir selbst; [Tapezieren](/leistungen/tapezieren-berlin/) wird gesondert mit einem Fachbetrieb abgestimmt.",
+          "Neue Gipskartonflächen sind nach dem Verspachteln der Fugen noch nicht fertig gestaltet. Ob sie gestrichen oder tapeziert werden, wird vorher festgelegt. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) übernehmen wir selbst; [Tapezieren](/leistungen/tapezieren-berlin/) führen wir ebenfalls selbst aus.",
           "Wird eine Gewerbefläche neu aufgeteilt, muss die alte Ausstattung meist zuerst heraus. Akten, Mobiliar und Einbauten werden dann im Rahmen einer [Büroauflösung](/leistungen/bueroaufloesung-berlin/) getrennt geplant."
         ]
       },
@@ -421,10 +421,10 @@ export const constructionServices: Service[] = [
     "h1": "Tapezieren in Berlin – Tapeten und Untergrund abstimmen",
     "navLabel": "Tapezieren",
     "metaTitle": "Tapezieren Berlin: Tapeten und Vorbereitung | Schnellhelfer24",
-    "metaDescription": "Tapezieren in Berlin mit Fachbetrieb abstimmen: Raufaser, Vlies- und Mustertapeten, alte Beläge, Untergrundvorbereitung und Übergabe gemeinsam planen.",
-    "serviceType": "Koordination von Tapezierarbeiten",
-    "teaser": "Raufaser, Vlies- und Mustertapeten mit einem Fachbetrieb passend zu Raum und Untergrund planen.",
-    "answer": "Beim Tapezieren müssen Tapete, Kleister und Wanduntergrund zusammenpassen. In Berlin können Sie den Wechsel Ihrer Wandbekleidung gemeinsam mit Räumung oder Innenausbau bei uns anfragen. Wir nehmen die betroffenen Räume und Ihre Materialwünsche auf; die Tapezierarbeiten werden gesondert mit einem geeigneten Fachbetrieb abgestimmt. Ob alte Beläge entfernt werden müssen und welche Vorbereitung nötig ist, wird vor der Beauftragung geklärt. Eine eigene Fachausführung durch Schnellhelfer24 wird hier nicht angeboten.",
+    "metaDescription": "Tapezieren in Berlin durch uns: Raufaser, Vlies- und Mustertapeten, alte Beläge, Untergrundvorbereitung und Übergabe gemeinsam planen.",
+    "serviceType": "Tapezierarbeiten",
+    "teaser": "Raufaser, Vlies- und Mustertapeten passend zu Raum und Untergrund ausführen lassen.",
+    "answer": "Beim Tapezieren müssen Tapete, Kleister und Wanduntergrund zusammenpassen. In Berlin können Sie den Wechsel Ihrer Wandbekleidung gemeinsam mit Räumung oder Innenausbau bei uns anfragen. Wir nehmen die betroffenen Räume und Ihre Materialwünsche auf; die Tapezierarbeiten führen wir ebenfalls selbst aus. Ob alte Beläge entfernt werden müssen und welche Vorbereitung nötig ist, wird vor der Beauftragung geklärt.",
     "situations": [
       "Alte Tapeten sollen vor dem Einzug erneuert werden.",
       "Eine einzelne Wand soll eine Muster- oder Vliestapete erhalten.",
@@ -432,21 +432,21 @@ export const constructionServices: Service[] = [
     ],
     "includes": [
       "Erfassung von Flächen, vorhandenen Wandbelägen und gewünschter Tapetenart",
-      "Abstimmung von Altbelagentfernung und Untergrundvorbereitung mit dem Fachbetrieb",
+      "Vereinbarung von Altbelagentfernung und Untergrundvorbereitung",
       "Klärung von Materialbeschaffung, Musterverlauf und Übergabezustand",
       "Koordination mit Räumung, Bodenarbeiten und anschließendem Anstrich"
     ],
     "notIncluded": [
-      "Tapezierarbeiten in Eigenleistung durch Schnellhelfer24",
+      "Nicht vereinbarte Zusatzarbeiten",
       "Ungeprüftes Überkleben loser, feuchter oder unbekannter Altbeläge",
-      "Automatisch enthaltener Anstrich, Spezialbeschichtungen oder Schadstoffsanierung"
+      "Anstrich, Spezialbeschichtungen oder Schadstoffsanierung ohne gesonderte Vereinbarung"
     ],
     "blocks": [
       {
         "h": "Raufaser, Vlies oder Muster: Was ist gewünscht?",
         "p": [
           "Eine Raufasertapete, eine glatte Vliesbekleidung und eine gemusterte Tapete erfüllen unterschiedliche Gestaltungswünsche. Bei Mustern müssen Rapport und Bahnenaufteilung bei der Materialmenge berücksichtigt werden. Geben Sie deshalb die genaue Produktbezeichnung an, falls Sie die Tapete bereits ausgesucht oder gekauft haben.",
-          "Ob das Produkt zum vorhandenen Untergrund passt, muss der ausführende Fachbetrieb prüfen. Stark saugende, ungleichmäßige oder beschädigte Flächen können eine andere Vorbereitung verlangen als eine bereits geeignete Wand. Bestellen Sie größere Mengen erst, wenn Flächen und Verarbeitung abgestimmt sind."
+          "Ob das Produkt zum vorhandenen Untergrund passt, prüfen wir vor der Ausführung. Stark saugende, ungleichmäßige oder beschädigte Flächen können eine andere Vorbereitung verlangen als eine bereits geeignete Wand. Bestellen Sie größere Mengen erst, wenn Flächen und Verarbeitung abgestimmt sind."
         ],
         "list": [
           "Raufaser: gewünschten Endzustand und einen möglichen Anstrich mit aufnehmen.",
@@ -457,7 +457,7 @@ export const constructionServices: Service[] = [
       {
         "h": "Alte Tapeten entfernen und den Untergrund prüfen",
         "p": [
-          "Neue Tapete sollte nicht einfach auf ungeklärte Altbeläge geklebt werden. Lose Bahnen, mehrere Schichten, Kleisterreste und erkennbare Risse beeinflussen die Vorbereitung. Ob Entfernen, Ausbessern oder eine zusätzliche Untergrundbehandlung notwendig sind, wird im Angebot des Fachbetriebs getrennt beschrieben.",
+          "Neue Tapete sollte nicht einfach auf ungeklärte Altbeläge geklebt werden. Lose Bahnen, mehrere Schichten, Kleisterreste und erkennbare Risse beeinflussen die Vorbereitung. Ob Entfernen, Ausbessern oder eine zusätzliche Untergrundbehandlung notwendig sind, beschreiben wir im Angebot getrennt.",
           "Feuchtigkeit, Schimmel und verdächtige Altmaterialien sind keine gewöhnlichen Tapezierarbeiten. Solche Stellen müssen vorab fachlich untersucht und die Ursache geklärt werden. Ein neuer Wandbelag beseitigt weder einen Wasserschaden noch einen ungeeigneten Untergrund."
         ]
       },
@@ -470,7 +470,7 @@ export const constructionServices: Service[] = [
           },
           {
             "title": "Ausführung abstimmen",
-            "text": "Fachbetrieb, Tapete, Vorbereitung und Lieferumfang festlegen. Musterverlauf und Materialmenge vor der Bestellung prüfen lassen."
+            "text": "Tapete, Vorbereitung und Lieferumfang mit uns festlegen. Musterverlauf und Materialmenge vor der Bestellung prüfen lassen."
           },
           {
             "title": "Räume vorbereiten",
@@ -493,7 +493,7 @@ export const constructionServices: Service[] = [
         "h": "Wie viel Wand soll tapeziert werden?",
         "p": [
           "Für einen rechteckigen Raum lässt sich die Wandfläche aus Umfang mal Höhe berechnen. Fenster und Türen können geometrisch abgezogen werden. Im [Wandflächenrechner](/werkzeuge/wandflaechenrechner/) wählen Sie dafür „Wände tapezieren lassen“ und übernehmen den Plan auf Wunsch in die Anfrage.",
-          "Eine Flächensumme allein bestimmt noch nicht die Tapetenrollen: Rollenbreite, Rollenlänge, Raumhöhe und Musterversatz müssen zum konkreten Produkt passen. Erfasst werden sollten auch alte Beläge, Vorarbeiten und die Frage, wer Material stellt. Die Ausführung wird gesondert mit einem geeigneten Fachbetrieb abgestimmt."
+          "Eine Flächensumme allein bestimmt noch nicht die Tapetenrollen: Rollenbreite, Rollenlänge, Raumhöhe und Musterversatz müssen zum konkreten Produkt passen. Erfasst werden sollten auch alte Beläge, Vorarbeiten und die Frage, wer Material stellt. Die Ausführung und Materialmenge stimmen wir vorab mit Ihnen ab."
         ]
       },
     ],
@@ -517,15 +517,15 @@ export const constructionServices: Service[] = [
     "faq": [
       {
         "q": "Wer übernimmt die Tapezierarbeiten?",
-        "a": "Die fachliche Ausführung wird gesondert mit einem geeigneten Fachbetrieb abgestimmt. Schnellhelfer24 nimmt Ihre Anfrage und die Schnittstellen zum gesamten Vorhaben auf. Vor der Beauftragung werden der konkrete Auftragnehmer, Leistungsumfang und Termin genannt. Eine bestimmte Firma oder kurzfristige Verfügbarkeit ist durch das Absenden der Anfrage noch nicht zugesagt."
+        "a": "Wir führen die Tapezierarbeiten selbst aus. Vor der Beauftragung stimmen wir Leistungsumfang, Material und Termin mit Ihnen ab. Eine Anfrage ist noch keine Terminbestätigung."
       },
       {
         "q": "Kann ich selbst gekaufte Tapete verwenden?",
-        "a": "Nennen Sie Produkt, vorhandene Menge und nach Möglichkeit die Artikel- und Chargenangaben. Der Fachbetrieb muss prüfen, ob die Tapete geeignet ist und für die Flächen einschließlich Verschnitt ausreicht. Unterschiedliche Chargen können im Ergebnis auffallen. Klären Sie daher vor dem Kauf oder Nachbestellen, welche Mengen und Materialien benötigt werden."
+        "a": "Nennen Sie Produkt, vorhandene Menge und nach Möglichkeit die Artikel- und Chargenangaben. Wir prüfen, ob die Tapete geeignet ist und für die Flächen einschließlich Verschnitt ausreicht. Unterschiedliche Chargen können im Ergebnis auffallen. Klären Sie daher vor dem Kauf oder Nachbestellen, welche Mengen und Materialien benötigt werden."
       },
       {
         "q": "Ist nach dem Tapezieren alles fertig gestrichen?",
-        "a": "Ein Anstrich ist nur enthalten, wenn er ausdrücklich vereinbart wurde. Manche Wandbekleidungen werden gestrichen, andere bleiben in ihrer fertigen Gestaltung sichtbar. Tapetenart, Übergabezustand und Trocknungsablauf werden mit dem Fachbetrieb abgestimmt. Die anschließende Nutzung und mögliche Folgearbeiten sollten deshalb bereits vor Beginn feststehen."
+        "a": "Ein Anstrich ist nur enthalten, wenn er ausdrücklich vereinbart wurde. Manche Wandbekleidungen werden gestrichen, andere bleiben in ihrer fertigen Gestaltung sichtbar. Tapetenart, Übergabezustand und Trocknungsablauf stimmen wir mit Ihnen ab. Die anschließende Nutzung und mögliche Folgearbeiten sollten deshalb bereits vor Beginn feststehen."
       }
     ],
     "guides": ["geerbte-wohnung-verkaufsfertig-machen"],

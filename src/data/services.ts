@@ -392,7 +392,7 @@ export const services: Service[] = [
               'Einbauküche, Einbauschränke, Trennwände raus',
               'Ja, siehe [Demontage und Rückbau](/leistungen/demontage-rueckbau/)',
             ],
-            ['Schönheitsreparaturen', 'Streichen, Tapezieren', 'Malerarbeiten in Eigenleistung nach Vereinbarung, Tapezieren gesondert über Fachbetrieb'],
+            ['Schönheitsreparaturen', 'Streichen, Tapezieren', 'Maler- und Tapezierarbeiten in Eigenleistung nach Vereinbarung'],
           ],
         },
         p: [
@@ -409,7 +409,7 @@ export const services: Service[] = [
         p: [
           'Rufen Sie an und nennen Sie das Übergabedatum zuerst. Wir sagen Ihnen ehrlich, ob es sich ausgeht. Wenn nicht, ist es besser, Sie wissen es früh genug, um mit dem Vermieter über eine Verlängerung zu sprechen.',
           'Wenn nur ein Teil der Wohnung geräumt werden muss, weil Sie den Rest selbst schaffen, sagen Sie das. Ein Teilauftrag ist oft schneller planbar als eine komplette Räumung.',
-          'Soll die Wohnung nach der Räumung frisch gestrichen oder neu tapeziert übergeben werden, nennen Sie das gleich in der Anfrage. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) führen wir selbst aus, [Tapezieren](/leistungen/tapezieren-berlin/) stimmen wir gesondert mit einem Fachbetrieb ab. So lassen sich Räumung, Wandarbeiten und Übergabetermin in einem gemeinsamen Zeitplan prüfen.',
+          'Soll die Wohnung nach der Räumung frisch gestrichen oder neu tapeziert übergeben werden, nennen Sie das gleich in der Anfrage. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) führen wir selbst aus, [Tapezieren](/leistungen/tapezieren-berlin/) führen wir ebenfalls selbst aus. So lassen sich Räumung, Wandarbeiten und Übergabetermin in einem gemeinsamen Zeitplan prüfen.',
         ],
       },
 
@@ -578,7 +578,7 @@ export const services: Service[] = [
             ['Sichten, Sichern und Räumen', 'Immer. Unterlagen, Erinnerungsstücke und Wertsachen werden vor der Räumung gesichert'],
             ['Wertanrechnung', 'Wenn verwertbarer Hausrat vorhanden ist; der Betrag erscheint als eigene Position'],
             ['Rückbau von Einbauten', 'Wenn Einbauküche, Einbauschränke oder alter Teppich nicht bleiben sollen'],
-            ['Wände streichen oder tapezieren', 'Wenn die Wohnung verkaufs- oder vermietfertig sein soll; Malerarbeiten selbst, Tapezieren über Fachbetrieb'],
+            ['Wände streichen oder tapezieren', 'Wenn die Wohnung verkaufs- oder vermietfertig sein soll; Maler- und Tapezierarbeiten selbst'],
             ['Neuer Bodenbelag und Küche', 'Wenn der Boden verschlissen ist oder unter der alten Küche fehlt'],
             ['Besenreine Übergabe', 'Immer, mit Schlüsselübergabe und auf Wunsch Fotodokumentation'],
           ],
@@ -593,7 +593,7 @@ export const services: Service[] = [
         p: [
           'Wenn es die Umstände zulassen, planen Sie zwei bis vier Wochen zwischen erster Anfrage und Räumung. Diese Zeit brauchen Sie, um Unterlagen zu sichten, Verträge zu kündigen und in Ruhe zu entscheiden, was bleiben soll.',
           'Wenn der Vermieter zügig übergeben haben möchte oder Miete weiterläuft, geht es auch schneller. Sagen Sie uns, unter welchem Zeitdruck Sie stehen, dann planen wir danach.',
-          'Soll die Wohnung danach verkauft oder neu vermietet werden, sagen Sie das bei der Anfrage mit. Nach der Räumung kann der Boden im selben Ablauf folgen, siehe [Bodenbelag verlegen](/leistungen/bodenbelag-verlegen-berlin/). Malerarbeiten können wir selbst ausführen, Tapezieren stimmen wir gesondert mit einem Fachbetrieb ab; was dabei vorab zu klären ist, steht unter [Malerarbeiten in Berlin](/leistungen/malerarbeiten-berlin/).',
+          'Soll die Wohnung danach verkauft oder neu vermietet werden, sagen Sie das bei der Anfrage mit. Nach der Räumung kann der Boden im selben Ablauf folgen, siehe [Bodenbelag verlegen](/leistungen/bodenbelag-verlegen-berlin/). Malerarbeiten können wir selbst ausführen, Tapezieren führen wir ebenfalls selbst aus; was dabei vorab zu klären ist, steht unter [Malerarbeiten in Berlin](/leistungen/malerarbeiten-berlin/).',
           'War die Wohnung über lange Zeit stark zugestellt, braucht die Räumung mehr Vorbereitung als ein gewöhnlicher Nachlass. Worauf es dann ankommt, steht auf der Seite zum [Räumen einer vermüllten Wohnung](/leistungen/messiwohnung-raeumen/).',
         ],
       },
@@ -1468,7 +1468,7 @@ export const services: Service[] = [
           'Wenn ohnehin eine Wohnung oder ein Gewerbeobjekt geräumt wird, ist der Rückbau der Einbauten meist der kleinere Teil des Aufwands. Er verlängert den Termin um Stunden, nicht um Tage. Sagen Sie deshalb bei der Anfrage gleich mit, was raus muss, und schicken Sie Fotos von Küche, Einbauten und Bodenbelag mit.',
           'Bei Gewerbeflächen ist der Rückbau oft der eigentliche Auftrag: Trennwände, Theken, Ladeneinbauten und Beschriftungen müssen vor der Rückgabe weg. Was dabei zusätzlich zu beachten ist – Aktenvernichtung, IT-Geräte und Betriebsausstattung –, steht unter [Büroauflösung](/leistungen/bueroaufloesung-berlin/).',
           'Nach dem Rückbau ist die Fläche frei, aber selten übergabefertig. Wo der alte Teppich oder das Laminat raus ist, liegt der nackte Untergrund, und unter einer ausgebauten Küche fehlt oft jeder Belag. Soll die Wohnung danach vermietet oder verkauft werden, schließen [Bodenbelag verlegen](/leistungen/bodenbelag-verlegen-berlin/) und die [Küchenmontage](/leistungen/kuechenmontage-berlin/) direkt an denselben Ablauf an.',
-          'Werden Trennwände entfernt oder Räume neu aufgeteilt, schließt der [Trockenbau](/leistungen/trockenbau-berlin/) an den Rückbau an. Sind danach die Wände neu zu gestalten, werden [Malerarbeiten](/leistungen/malerarbeiten-berlin/) selbst ausgeführt und [Tapezieren](/leistungen/tapezieren-berlin/) gesondert mit einem Fachbetrieb abgestimmt.',
+          'Werden Trennwände entfernt oder Räume neu aufgeteilt, schließt der [Trockenbau](/leistungen/trockenbau-berlin/) an den Rückbau an. Sind danach die Wände neu zu gestalten, werden [Malerarbeiten](/leistungen/malerarbeiten-berlin/) selbst ausgeführt und [Tapezieren](/leistungen/tapezieren-berlin/) ebenfalls selbst ausgeführt.',
           'Nicht jedes ausgebaute Teil ist Bauabfall. Alte Schränke, Regale oder Teppiche ohne Bauschutt können wie Sperrmüll behandelt werden; was dafür gilt, steht unter [Sperrmüllabholung](/leistungen/sperrmuellabholung-berlin/).',
         ],
       },
@@ -1583,7 +1583,7 @@ export const services: Service[] = [
         h: 'Warum der Boden in denselben Ablauf gehört wie Räumung und Rückbau',
         p: [
           'Die Reihenfolge vor einer Übergabe ist immer dieselbe: räumen, zurückbauen, Boden verlegen, übergeben. Wer diese Schritte an drei Firmen vergibt, wartet zwischen jedem Schritt auf den nächsten Termin, und die Wohnung steht leer, ohne Miete zu bringen.',
-          'Werden zusätzlich die Wände erneuert, kommen sie vor dem neuen Boden an die Reihe: Farbe und Tapetenkleister sollen nicht auf den frisch verlegten Belag gelangen. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) führen wir selbst aus. [Tapezieren](/leistungen/tapezieren-berlin/) wird gesondert mit einem Fachbetrieb abgestimmt. Beide Schritte gehören in denselben Zeitplan.',
+          'Werden zusätzlich die Wände erneuert, kommen sie vor dem neuen Boden an die Reihe: Farbe und Tapetenkleister sollen nicht auf den frisch verlegten Belag gelangen. [Malerarbeiten](/leistungen/malerarbeiten-berlin/) führen wir selbst aus. [Tapezieren](/leistungen/tapezieren-berlin/) führen wir ebenfalls selbst aus. Beide Schritte gehören in denselben Zeitplan.',
           'Wenn wir eine Wohnung ohnehin räumen, ist der alte Belag beim Rückbau schon aufgenommen und entsorgt. Nach der Räumung einer [stark zugestellten Wohnung](/leistungen/messiwohnung-raeumen/) ist er häufig ohnehin nicht mehr zu retten: Feuchtigkeit, Flecken und Geruch sitzen im Teppich und oft auch darunter. Der neue Boden kann direkt folgen. Besonders deutlich wird das unter einer ausgebauten Einbauküche: Dort fehlt oft jeder Belag, weil die Küche einst auf den nackten Estrich gestellt wurde. Soll danach eine neue Küche hinein, kommt zuerst der Boden und dann die [Küchenmontage](/leistungen/kuechenmontage-berlin/).',
           'Für Erben, die eine [Wohnungsauflösung](/leistungen/wohnungsaufloesung-berlin/) beauftragen, heißt das: Sagen Sie bei der Anfrage gleich mit, ob die Wohnung danach vermietbar oder verkaufsfertig sein soll. Dann planen wir den Boden in denselben Ablauf ein. Wer als [Hausverwaltung](/hausverwaltungen-immobilienpartner/) mehrere Wohnungen im Jahr neu vermietet, kann Räumung, Rückbau und Boden als festen Ablauf mit uns abstimmen, statt jede Wohnung neu zu erklären.',
           'Bei Gewerbeflächen gilt dasselbe in größerem Maßstab. Nach einer [Büroauflösung](/leistungen/bueroaufloesung-berlin/) bleiben oft abgenutzte Teppichfliesen zurück, den der Nachmieter nicht übernehmen will. Sie sind meist lose verlegt oder nur leicht fixiert und lassen sich im selben Termin aufnehmen, bevor der neue Belag kommt.',
