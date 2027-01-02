@@ -382,7 +382,7 @@ export const site = {
    * `eventsEnabled => true` in sh24-config.php, beides mit Freigabe des
    * Betreibers. Der Text in § 7 schaltet über denselben Wert mit um.
    */
-  conversionMeasurement: false as boolean,
+  conversionMeasurement: true as boolean,
 
   /** Endpunkt, der Formularanfragen entgegennimmt. Siehe public/api/anfrage.php */
   formEndpoint: '/api/anfrage.php',

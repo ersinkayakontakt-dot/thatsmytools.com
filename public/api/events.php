@@ -494,6 +494,7 @@ if (!$accepted) {
 /* ------------------------------------------------------------------ */
 
 $file = $eventsDir . '/' . gmdate('Y-m-d') . '.jsonl';
+$neuerTag = !is_file($file);
 
 /**
  * Obergrenze je Tagesdatei. Ohne sie könnte ein Fehler im Frontend oder
@@ -520,10 +521,11 @@ foreach ($accepted as $record) {
 /* ------------------------------------------------------------------ */
 
 /**
- * Gelegentlich alte Dateien löschen – nicht bei jeder Anfrage, das wäre
- * unnötige Last. Bei etwa jedem hundertsten Aufruf genügt vollkommen.
+ * Alte Dateien beim ersten Ereignis eines Tages löschen. Vorher geschah das
+ * zufällig bei jedem hundertsten Aufruf; bei wenigen Kontaktklicks am Tag
+ * wäre die zugesagte Frist von 90 Tagen damit nicht verlässlich (E-025).
  */
-if (random_int(1, 100) === 1) {
+if ($neuerTag) {
     $cutoff = time() - $config['retentionDays'] * 86400;
     foreach (glob($eventsDir . '/*.jsonl') ?: [] as $old) {
         if (@filemtime($old) < $cutoff) {

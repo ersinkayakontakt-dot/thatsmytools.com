@@ -6,6 +6,8 @@ Befund: `Analytics.astro` schickte jedes Ereignis an `/api/events.php`, der Endp
 
 Nach Freigabe gehen nur Telefon, WhatsApp, Rückruf, Partneranfrage und die Formularschritte raus, mit Seite, Position, Gerätekategorie und Kanal. Keine Seitenaufrufe, keine Web Vitals. Einschalten: `conversionMeasurement: true` in `site.ts` und `'eventsEnabled' => true` in `sh24-config.php`. Der Text in § 7 schaltet mit um. Die Freigabe samt rechtlicher Prüfung liegt beim Betreiber.
 
+**Eingeschaltet am 02.01.2027** nach Betreiberfreigabe („Ja“), ohne anwaltliche Prüfung. Alte Tagesdateien löscht `events.php` seitdem beim ersten Ereignis eines Tages statt zufällig.
+
 ## E-024 · Startseite führt mit Entrümpelung und Wohnungsauflösung, leere Übersichten raus (02.01.2027)
 
 Betreiberauftrag: klare Positionierung, falsche Strategie verwerfen. Ersetzt für die Startseite die Reihenfolge aus E-010 und die Markenintention aus E-013. Innenausbau, Montage und Umzug bleiben auf der Startseite und in der Navigation, aber nach den Räumungen.
