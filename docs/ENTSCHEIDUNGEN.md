@@ -8,6 +8,8 @@ Nach Freigabe gehen nur Telefon, WhatsApp, Rückruf, Partneranfrage und die Form
 
 **Eingeschaltet am 02.01.2027** nach Betreiberfreigabe („Ja“), ohne anwaltliche Prüfung. Alte Tagesdateien löscht `events.php` seitdem beim ersten Ereignis eines Tages statt zufällig.
 
+**Ohne Speicherung im Gerät:** Der Herkunftskanal lag bisher im `sessionStorage`, auf jeder Seite und ohne Hinweis in der Datenschutzerklärung. Zugriff auf das Endgerät kann nach § 25 TDDDG eine Einwilligung erfordern. Jetzt meldet der Browser beim Einstieg einmal `visit_start` mit Kanal; Klicks und Anfragen ordnet der Server über das Tageskürzel zu (`lib/herkunft.php`). Kein Banner, kein Anbieter, organische Einstiege werden gezählt. Grenzen: geteilte IP-Adressen können falsch zuordnen, ein Besuch über Mitternacht verliert den Kanal. Wer später doch etwas im Gerät ablegt, braucht vorher eine Einwilligung. Selbsttest: `npm run audit:herkunft:selftest`.
+
 ## E-024 · Startseite führt mit Entrümpelung und Wohnungsauflösung, leere Übersichten raus (02.01.2027)
 
 Betreiberauftrag: klare Positionierung, falsche Strategie verwerfen. Ersetzt für die Startseite die Reihenfolge aus E-010 und die Markenintention aus E-013. Innenausbau, Montage und Umzug bleiben auf der Startseite und in der Navigation, aber nach den Räumungen.

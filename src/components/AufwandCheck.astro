@@ -1775,7 +1775,10 @@ const steps = [
     if (started) started.value = String(Date.now());
     var src = root.querySelector('[data-source]');
     if (src && window.sh24 && window.sh24.source) {
-      src.value = window.sh24.source.channel + ' | ' + window.sh24.source.source;
+      src.value =
+        window.sh24.source.channel === 'intern'
+          ? 'intern'
+          : window.sh24.source.channel + ' | ' + window.sh24.source.source;
     }
 
     if (progress) progress.hidden = false;

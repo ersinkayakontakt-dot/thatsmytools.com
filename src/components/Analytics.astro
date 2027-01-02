@@ -12,9 +12,7 @@
  * Empfänger. Jetzt gibt es einen Empfänger.
  *
  * WAS DEN BROWSER VERLÄSST
- *   Ereignisname, Seitenpfad (ohne Query-String), grobe Gerätekategorie,
- *   Kanal (organic/paid/ai/referral/direct), Verweis-Host, UTM-Parameter,
- *   Einstiegsseite, dazu je nach Ereignis ein Positionsbezeichner, eine
+ *   Ereignisname, Seitenpfad (ohne Query-String), Kanal, dazu je nach Ereignis ein Positionsbezeichner, eine
  *   Schrittnummer, eine Anzahl oder ein Web-Vitals-Messwert.
  *
  * WAS NICHT
@@ -77,6 +75,7 @@ const enabled = site.conversionMeasurement;
 
     /* Nur das, woran sich Anfragen ablesen lassen. */
     var CONVERSIONS = [
+      'visit_start',
       'phone_click',
       'whatsapp_click',
       'callback_request',
@@ -88,29 +87,11 @@ const enabled = site.conversionMeasurement;
       'lead_confirmed',
     ];
 
-    /* ------------------------------------------------ Gerätekategorie */
-    /**
-     * Bewusst grob und nur aus der Fensterbreite abgeleitet. Der
-     * User-Agent wäre genauer, ist aber ein Fingerprint-Merkmal – und für
-     * die Frage „funktioniert das Formular auf dem Telefon?" genügt die
-     * Breite vollkommen.
-     */
-    function deviceClass() {
-      var px = Math.min(screen.width || 9999, w.innerWidth || 9999);
-      if (px <= 640) return 'mobile';
-      if (px <= 1024) return 'tablet';
-      return 'desktop';
-    }
-
     /* ------------------------------------------------ Quelle bestimmen */
     function detectSource() {
-      try {
-        var stored = sessionStorage.getItem('sh24_src');
-        if (stored) return JSON.parse(stored);
-      } catch (e) {
-        /* sessionStorage kann blockiert sein – dann eben ohne */
-      }
-
+      /* Bewusst ohne Speicherung im Gerät (E-025): ausgewertet wird nur, was
+         dieser Seitenaufruf mitbringt – Adresse und Verweis. Alles Weitere
+         ordnet der Server zu (public/api/lib/herkunft.php). */
       var params = new URLSearchParams(w.location.search);
       var ref = document.referrer || '';
       var refHost = '';
@@ -166,7 +147,9 @@ const enabled = site.conversionMeasurement;
         /google|bing|duckduckgo|ecosia|yahoo/.test(refHost)
       ) {
         channel = 'organic';
-      } else if (refHost && refHost !== w.location.hostname.replace(/^www\./, '')) {
+      } else if (refHost === w.location.hostname.replace(/^www\./, '')) {
+        channel = 'intern';
+      } else if (refHost) {
         channel = 'referral';
       }
 
@@ -179,16 +162,10 @@ const enabled = site.conversionMeasurement;
         landing: w.location.pathname,
       };
 
-      try {
-        sessionStorage.setItem('sh24_src', JSON.stringify(data));
-      } catch (e) {
-        /* ignorieren */
-      }
       return data;
     }
 
     sh24.source = detectSource();
-    sh24.device = deviceClass();
 
     /* --------------------------------------------------- Warteschlange */
     /**
@@ -243,7 +220,6 @@ const enabled = site.conversionMeasurement;
         event: name,
         detail: detail || {},
         page: w.location.pathname,
-        device: sh24.device,
         source: sh24.source,
       };
 
@@ -254,7 +230,6 @@ const enabled = site.conversionMeasurement;
           event: name,
           detail: evt.detail,
           page: evt.page,
-          device: evt.device,
           source: { channel: sh24.source.channel },
         });
         scheduleFlush();
@@ -368,6 +343,9 @@ const enabled = site.conversionMeasurement;
       if (document.visibilityState === 'hidden') flush();
     });
     w.addEventListener('pagehide', flush);
+
+    /* Einstieg melden: einmal je Besuch, mit Kanal. */
+    if (sh24.source.channel !== 'intern') sh24.track('visit_start', {});
 
     /* Seitenaufruf melden. */
     sh24.track('page_view', {});

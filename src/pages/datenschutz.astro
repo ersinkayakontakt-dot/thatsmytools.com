@@ -102,7 +102,10 @@ const dpo = realValue(site.dataProtectionOfficer);
           </tr>
           <tr>
             <th scope="row">Speicherdauer</th>
-            <td>[SPEICHERDAUER DES HOSTERS EINTRAGEN, üblich sind 7 bis 30 Tage]</td>
+            <td>
+              Die Dauer legt der Hostinganbieter fest. Wir selbst speichern diese Protokolle nicht
+              zusätzlich.
+            </td>
           </tr>
           <tr>
             <th scope="row">Empfänger</th>
@@ -130,6 +133,11 @@ const dpo = realValue(site.dataProtectionOfficer);
         die Sie selbst eingetragen haben. Sie enthält keine weiteren Informationen über Sie und wird
         nicht an Dritte übermittelt. Sie dient dazu, Ihre Anfrage schneller und ehrlicher zu
         beantworten – auch dann, wenn wir Ihren Ort nicht anfahren.
+      </p>
+      <p>
+        Außerdem vermerken wir, über welchen Weg Sie auf diese Website gekommen sind, etwa über eine
+        Suchmaschine, unser Google-Profil oder ein Verzeichnis. So erkennen wir, welche Wege zu
+        Anfragen führen.
       </p>
       <table class="kv">
         <tbody>
@@ -172,7 +180,7 @@ const dpo = realValue(site.dataProtectionOfficer);
         zusätzlich einen kurzen Eintrag an, um zu erkennen, welche Leistungen gefragt sind, welche wir
         nicht anbieten und wo unsere Informationen nicht ausreichen. Der Eintrag enthält nur
         ausgewählte Angaben aus festen Auswahllisten (etwa Leistung, Umfang, Anlass, gewählte
-        Zusatzleistungen und offene Fragen), die ersten drei Ziffern der Postleitzahl, einen groben
+        Zusatzleistungen und offene Fragen), den Herkunftskanal, die ersten drei Ziffern der Postleitzahl, einen groben
         Zeitabstand zum Wunschtermin statt des Datums und die Anzahl der Fotos. Er enthält weder
         Namen, Telefonnummer, E-Mail-Adresse, Ort noch Ihren Beschreibungstext. Wir vermerken dazu
         intern, wie die Anfrage ausgegangen ist. Über die Anfragereferenz ist der Eintrag höchstens
@@ -230,23 +238,26 @@ const dpo = realValue(site.dataProtectionOfficer);
         site.conversionMeasurement ? (
           <>
             <p>
-              Wir zählen, ob über diese Website Kontakt aufgenommen wird: Klicks auf die
-              Telefonnummer und auf WhatsApp sowie Beginn, Schritt, Abbruch und Absenden des
-              Anfrageformulars. Gespeichert werden Zeitpunkt, Seite, Position des Knopfes, grobe
-              Geräteart (Telefon, Tablet, Computer) und der Herkunftskanal, zum Beispiel Suche
-              oder Verzeichnis. Inhalte des Formulars, Namen, Telefonnummern und IP-Adressen werden
-              dabei nicht gespeichert, Cookies nicht gesetzt. Den Herkunftskanal merkt sich Ihr
-              Browser nur, bis Sie den Tab schließen.
+              Wir zählen auf unserem eigenen Server, wie Menschen auf diese Website kommen und ob
+              sie Kontakt aufnehmen: den Einstieg mit dem Herkunftskanal (zum Beispiel Suche,
+              Verzeichnis oder Direktaufruf), Klicks auf Telefonnummer und WhatsApp sowie Beginn,
+              Schritt, Abbruch und Absenden des Anfrageformulars. Gespeichert werden Zeitpunkt,
+              Seite, Position des Knopfes, Herkunftskanal und die grobe Geräteart. Kein
+              Analyseanbieter ist beteiligt. Inhalte des Formulars, Namen, Telefonnummern und
+              IP-Adressen werden dabei nicht gespeichert.
             </p>
             <p>
-              Zum Schutz vor Missbrauch und um mehrere Klicks eines Besuchs nicht mehrfach zu
-              zählen, wird aus der IP-Adresse und einem täglich wechselnden Zufallswert ein Kürzel
-              gebildet und mitgespeichert. Der Zufallswert wird beim Tageswechsel der Zählung
-              ersetzt und gelöscht, danach lässt sich das Kürzel keiner IP-Adresse mehr zuordnen.
-              Die Daten liegen auf unserem eigenen Server und werden nach 90 Tagen gelöscht.
-              Rechtsgrundlage ist unser berechtigtes Interesse, unser Angebot zu verbessern
-              (Art. 6 Abs. 1 lit. f DSGVO). Sendet Ihr Browser „Do Not Track“ oder „Global Privacy
-              Control“, wird nichts übertragen.
+              Für diese Zählung legen wir auf Ihrem Gerät nichts ab, weder Cookies noch andere
+              Kennungen. Damit ein Besuch nicht mehrfach zählt und zum Schutz vor Missbrauch,
+              bildet der Server aus der IP-Adresse und einem täglich wechselnden Zufallswert ein
+              Kürzel und speichert es mit. Der Zufallswert wird mit dem ersten Eintrag des nächsten
+              Tages ersetzt und gelöscht. Danach lässt sich das Kürzel keiner IP-Adresse mehr
+              zuordnen. Die Daten werden nach 90 Tagen gelöscht.
+            </p>
+            <p>
+              Rechtsgrundlage ist unser berechtigtes Interesse, unser Angebot zu verbessern (Art. 6
+              Abs. 1 lit. f DSGVO). Sie können der Zählung widersprechen, indem Sie in Ihrem Browser
+              „Do Not Track“ oder „Global Privacy Control“ einschalten. Dann wird nichts übertragen.
             </p>
           </>
         ) : (
@@ -306,7 +317,7 @@ const dpo = realValue(site.dataProtectionOfficer);
       <h2>11. Änderungen</h2>
       <p>
         Wir passen diese Erklärung an, wenn sich die Verarbeitung ändert, etwa durch neue Dienste.
-        Stand dieser Fassung: 30. Dezember 2026.
+        Stand dieser Fassung: 2. Januar 2027.
       </p>
 
       {

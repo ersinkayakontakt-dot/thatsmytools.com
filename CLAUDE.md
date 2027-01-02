@@ -135,6 +135,7 @@ hinweg. Sprunglinks innerhalb einer Seite (`#…`) zählt der Linkgraph nicht.
 | `public/api/lib/fotos.php` (Fotos an der Mail) | dieselben beiden Selbsttests; braucht PHP mit GD und EXIF |
 | `public/api/lib/nachfrage.php`, `betrieb.php`, `src/data/requestSignals.ts` | `npm run audit:demand:selftest` (Listenabgleich TS/PHP, Einheitsfälle, Integration mit Anmeldung/CSRF) |
 | `public/api/lib/config.php` | `npm run audit:config:selftest` (16 Fälle: Suchreihenfolge, Tippfehler in der Datei, sicherer Speicherort) |
+| `public/api/events.php`, `lib/herkunft.php`, `Analytics.astro` | `npm run audit:herkunft:selftest` (9 Fälle: Kanal, Do Not Track, Roboter, Löschfrist). Nichts im Gerät speichern (E-025) |
 | `public/api/mcp.php`, `src/lib/agentInfo.ts` | `npm run audit:mcp:selftest` (14 Fälle, echter PHP-Server) |
 | irgendein PHP | `php -l` auf `public/api/anfrage.php`, `events.php`, `betrieb.php`, `mcp.php`, `lib/*.php` |
 

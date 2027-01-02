@@ -8,6 +8,10 @@ Live seit 02.01.2027: hostinger-live 4304ef4 (Quelle 3bf2b78), vorher e8b96b2. L
 
 Offen beim Betreiber: Google-Profil (alte Nummer, Name, Hausnummer, Hauptkategorie, Fotos), Freigabe der Messung, Preisrahmen aus echten Aufträgen, erster freigegebener Einsatzbericht, Search-Console-Zugang.
 
+## MEAS-2027-01 · Conversionmessung eingeschaltet, 02.01.2027
+
+Betreiberfreigabe „Ja“. Zählt Einstiege je Kanal, Telefon- und WhatsApp-Klicks und Formularschritte auf dem eigenen Server, ohne Speicherung im Gerät (E-025). Datenschutzerklärung § 4 und § 7 ergänzt: Der Herkunftskanal wurde schon vorher mit jeder Anfrage übertragen, stand dort aber nicht. Öffentlicher Platzhalter zur Speicherdauer in § 3 entfernt. Nicht anwaltlich geprüft.
+
 ## SEO-ORGANIC-01 · Nachlass und Todesfall-Ratgeber lokal vorbereitet
 
 Lokaler Entwurf in src/data/services.ts und src/data/guides.ts. Titel und Beschreibung der Nachlassseite sowie zwei kontextuelle Links angepasst. Seitentitel fuer Charlottenburg-Wilmersdorf und Spandau lokal ueberarbeitet. Prüfungen build, check, audit:content, audit:build und seo:all bestanden. Zwei bestehende Hinweise zur Linkgewichtung bleiben offen. Details und Messbasis in docs/ORGANIC-DOMINATION.md.

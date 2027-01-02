@@ -88,6 +88,7 @@ $config = [
 
 // Sucht zuerst oberhalb von public_html, dann neben dieser Datei (OPS-2026-01).
 require_once __DIR__ . '/lib/config.php';
+require_once __DIR__ . '/lib/herkunft.php';
 [$local, $configPath] = sh24_load_local_config(__DIR__);
 $config = array_merge($config, $local);
 
@@ -110,6 +111,9 @@ $config = array_merge($config, $local);
  * ohne Meldung, nur mit fehlenden Daten in der Auswertung.
  */
 const ALLOWED_EVENTS = [
+    // Einstieg mit Kanal: einmal je Besuch, zählt organische Besucher (E-025)
+    'visit_start',
+
     // Seitenaufruf und Technik
     'page_view',
     'web_vital',
@@ -157,7 +161,7 @@ const ALLOWED_DEVICES = ['mobile', 'tablet', 'desktop', 'unbekannt'];
 
 /** Erlaubte Kanäle. */
 // Spiegelt die Kanäle in src/components/Analytics.astro (detectSource).
-const ALLOWED_CHANNELS = ['organic', 'paid', 'ai', 'referral', 'direct', 'profile', 'directory', 'portal', 'partner'];
+const ALLOWED_CHANNELS = ['organic', 'paid', 'ai', 'referral', 'direct', 'profile', 'directory', 'portal', 'partner', 'intern'];
 
 /** Erlaubte Web-Vitals-Kennzahlen. */
 const ALLOWED_VITALS = ['LCP', 'INP', 'CLS', 'TTFB', 'FCP'];
@@ -207,56 +211,6 @@ function pathOnly(string $value): string
     return scrub($path, 160);
 }
 
-/**
- * Tagesgeheimnis. Wird einmal je Kalendertag erzeugt und ersetzt das
- * vorherige. Ältere Dateien werden gelöscht – danach ist die Zuordnung
- * eines Hashes zu einer IP-Adresse auch mit Serverzugang unmöglich.
- */
-function dailySecret(string $storage): string
-{
-    $dir = $storage . '/salt';
-    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
-        return '';
-    }
-
-    $today = gmdate('Y-m-d');
-    $file  = $dir . '/' . $today . '.key';
-
-    if (is_file($file)) {
-        $secret = @file_get_contents($file);
-        if (is_string($secret) && $secret !== '') {
-            return $secret;
-        }
-    }
-
-    $secret = bin2hex(random_bytes(32));
-    @file_put_contents($file, $secret, LOCK_EX);
-    @chmod($file, 0600);
-
-    // Ältere Tagesgeheimnisse verwerfen.
-    foreach (glob($dir . '/*.key') ?: [] as $old) {
-        if (basename($old) !== $today . '.key') {
-            @unlink($old);
-        }
-    }
-
-    return $secret;
-}
-
-/**
- * Pseudonym für Rate Limiting und Sitzungszählung.
- * Ohne Tagesgeheimnis gibt es kein Pseudonym – dann wird nur gezählt,
- * nicht begrenzt. Lieber keine Begrenzung als eine gespeicherte IP.
- */
-function visitorHash(string $secret): string
-{
-    if ($secret === '') {
-        return '';
-    }
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-    return substr(hash('sha256', $ip . '|' . $secret), 0, 16);
-}
-
 /* ------------------------------------------------------------------ */
 /* 1. Grundprüfungen                                                   */
 /* ------------------------------------------------------------------ */
@@ -288,6 +242,11 @@ if ($config['respectDnt']) {
  * fehlt er, wird abgelehnt. Das hält einfache Fremdeinsendungen fern.
  * Ein vollständiger Schutz ist es nicht – siehe Restrisiko in SEO-SYSTEM.md.
  */
+// Suchroboter führen JavaScript aus und wären sonst „Besucher“.
+if (preg_match('/bot|crawl|spider|slurp|headless|lighthouse/i', $_SERVER['HTTP_USER_AGENT'] ?? '')) {
+    done();
+}
+
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($origin !== '' && $origin !== $config['siteUrl']) {
     error_log('[schnellhelfer24] Ereignis von fremder Herkunft abgewiesen: ' . $origin);
@@ -326,8 +285,7 @@ if (!is_dir($eventsDir) && !@mkdir($eventsDir, 0700, true) && !is_dir($eventsDir
     done();
 }
 
-$secret  = dailySecret($storage);
-$visitor = visitorHash($secret);
+$visitor = sh24_visitor_hash(sh24_daily_secret($storage));
 
 /* ------------------------------------------------------------------ */
 /* 3. Rate Limiting                                                    */
@@ -387,7 +345,11 @@ foreach ($incoming as $event) {
     ];
 
     $device = strtolower(scrub((string) ($event['device'] ?? 'unbekannt'), 12));
-    $record['device'] = in_array($device, ALLOWED_DEVICES, true) ? $device : 'unbekannt';
+    // Der Browser schickt keine Geräteangabe mehr mit (E-025). Grob abgeleitet
+    // aus der Kennung, die jeder Aufruf ohnehin enthält; sie wird nicht gespeichert.
+    $record['device'] = in_array($device, ALLOWED_DEVICES, true) && $device !== 'unbekannt'
+        ? $device
+        : (preg_match('/Mobi|Android|iPhone/i', $_SERVER['HTTP_USER_AGENT'] ?? '') ? 'mobile' : 'desktop');
 
     $source = is_array($event['source'] ?? null) ? $event['source'] : [];
 
