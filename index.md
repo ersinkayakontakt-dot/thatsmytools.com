@@ -1,22 +1,22 @@
 Berlin & Umland · persönlich anfragen
 
-# Hilfe fürs *Zuhause.* Direkt in Berlin.
+# Entrümpelung und *Wohnungsauflösung* in Berlin und Umland
 
-Möbel aufbauen, Räume verändern oder eine Wohnung auflösen: Sie erzählen uns, was ansteht. Wir helfen Ihnen, den nächsten Schritt zu klären.
+Wir räumen Wohnungen, Häuser und Keller, entsorgen getrennt und übergeben auf Wunsch besenrein. Den Festpreis bekommen Sie schriftlich, nach Fotos oder einer kostenlosen Besichtigung.
 
 Kostenlos und unverbindlich. Ohne Registrierung.
 
-[Möbelmontage anfragen](https://schnellhelfer24.de/angebot-anfragen/?leistung=moebelmontage-berlin) [Wohnungsauflösung anfragen](https://schnellhelfer24.de/angebot-anfragen/?leistung=wohnungsaufloesung-berlin) [Malerarbeiten anfragen](https://schnellhelfer24.de/angebot-anfragen/?leistung=malerarbeiten-berlin)
+[Entrümpelung anfragen](https://schnellhelfer24.de/angebot-anfragen/?leistung=entruempelung-berlin) [Wohnungsauflösung anfragen](https://schnellhelfer24.de/angebot-anfragen/?leistung=wohnungsaufloesung-berlin) [Nachlassauflösung anfragen](https://schnellhelfer24.de/angebot-anfragen/?leistung=nachlassaufloesung-berlin)
 
 Lieber erst sprechen? [0176 44457385](tel:+4917644457385)
 
-**Erst verstehen. Dann anbieten.**
+**Festpreis vor Beginn.**
 
-Umfang, Kosten und Termin stimmen wir vor einem Auftrag mit Ihnen ab.
+Umfang, Preis und Termin stehen schriftlich fest, bevor wir anfangen.
 
-Neue Pläne beginnen zu Hause.
+Besichtigung kostenlos.
 
-Persönlich abstimmen Umfang vorab festhalten Berlin & Umland [**5 / 5** aus 27 Google-Bewertungen Stand 30. Juli 2026](https://www.google.com/maps?cid=17944767786079972495)
+Persönlich abstimmen Umfang vorab festhalten Berlin & Umland [**5 / 5** aus 28 Google-Bewertungen Stand 2. Januar 2027](https://www.google.com/maps?cid=17944767786079972495)
 
 Schnellhelfer24 im Film
 
@@ -31,6 +31,20 @@ Was steht bei Ihnen an?
 ## Kleine Aufgabe. Großes Vorhaben. *Wir hören erst einmal zu.*
 
 Sie müssen weder das richtige Gewerk kennen noch schon alles ausgemessen haben. Wählen Sie einen Einstieg – den Rest klären wir gemeinsam.
+
+Räumung & Auflösung
+
+### Loslassen. Aufatmen.
+
+Einzelne Räume oder ein ganzer Haushalt: Wir besprechen, was bleiben soll und was gehen darf.
+
+-   [Entrümpelung](https://schnellhelfer24.de/leistungen/entruempelung-berlin/)
+-   [Wohnungsauflösung](https://schnellhelfer24.de/leistungen/wohnungsaufloesung-berlin/)
+-   [Haushaltsauflösung](https://schnellhelfer24.de/leistungen/haushaltsaufloesung-berlin/)
+-   [Nachlassauflösung](https://schnellhelfer24.de/leistungen/nachlassaufloesung-berlin/)
+-   [Kellerentrümpelung](https://schnellhelfer24.de/leistungen/kellerentruempelung-berlin/)
+
+[Dazu eine Anfrage stellen](https://schnellhelfer24.de/angebot-anfragen/?leistung=entruempelung-berlin)
 
 Montage & Umzug
 
@@ -58,19 +72,6 @@ Räume verändern und Oberflächen erneuern. Mit klaren Zuständigkeiten für je
 -   [Demontage & Rückbau](https://schnellhelfer24.de/leistungen/demontage-rueckbau/)
 
 [Dazu eine Anfrage stellen](https://schnellhelfer24.de/angebot-anfragen/?leistung=innenausbau-berlin)
-
-Räumung & Auflösung
-
-### Loslassen. Aufatmen.
-
-Einzelne Räume oder ein ganzer Haushalt: Wir besprechen, was bleiben soll und was gehen darf.
-
--   [Wohnungsauflösung](https://schnellhelfer24.de/leistungen/wohnungsaufloesung-berlin/)
--   [Haushaltsauflösung](https://schnellhelfer24.de/leistungen/haushaltsaufloesung-berlin/)
--   [Nachlassauflösung](https://schnellhelfer24.de/leistungen/nachlassaufloesung-berlin/)
--   [Entrümpelung](https://schnellhelfer24.de/leistungen/entruempelung-berlin/)
-
-[Dazu eine Anfrage stellen](https://schnellhelfer24.de/angebot-anfragen/?leistung=wohnungsaufloesung-berlin)
 
 **Alle Leistungen im Überblick**
 
@@ -110,12 +111,6 @@ Einzelne Räume oder ein ganzer Haushalt: Wir besprechen, was bleiben soll und w
 
 [Zur Leistungsübersicht →](https://schnellhelfer24.de/leistungen/)
 
-Aus einer Idee wird ein klarer Umfang
-
-## Erst messen. Dann anfragen.
-
-Unser [Wandflächenrechner](https://schnellhelfer24.de/werkzeuge/wandflaechenrechner/) trennt Wände, Fenster und Decken. Für mehrere Gewerke hilft die [Checkliste für vergleichbare Ausbau-Angebote](https://schnellhelfer24.de/ratgeber/innenausbau-angebote-vergleichen/). Ohne erfundene Preise, mit Angaben, die im Gespräch weiterhelfen.
-
 Wenn mehr dranhängt
 
 ## Manche Aufgaben brauchen *mehr als helfende Hände.*
@@ -154,6 +149,12 @@ Arbeit, Material, Anfahrt, Vorbereitung und Entsorgung werden für Ihr Vorhaben 
 
 [Was Kosten und Ablauf beeinflusst →](https://schnellhelfer24.de/kosten/)
 
+Aus einer Idee wird ein klarer Umfang
+
+## Erst messen. Dann anfragen.
+
+Unser [Wandflächenrechner](https://schnellhelfer24.de/werkzeuge/wandflaechenrechner/) trennt Wände, Fenster und Decken. Für mehrere Gewerke hilft die [Checkliste für vergleichbare Ausbau-Angebote](https://schnellhelfer24.de/ratgeber/innenausbau-angebote-vergleichen/). Ohne erfundene Preise, mit Angaben, die im Gespräch weiterhelfen.
+
 Auch für Betriebe & Verwaltungen
 
 ## Eine Immobilie. Viele Aufgaben.
@@ -171,6 +172,10 @@ Noch eine Frage?
 **Wie bekomme ich ein Angebot?**
 
 Auf zwei Wegen: Sie schicken uns Fotos aus jedem betroffenen Raum, oder wir vereinbaren eine Besichtigung. Fotos reichen bei überschaubaren Aufträgen. Bei kompletten Haushaltsauflösungen, Häusern mit Grundstück und stark zugestellten Wohnungen empfehlen wir eine Besichtigung, weil sich der Umfang auf Bildern regelmäßig zu harmlos darstellt.
+
+**Bekomme ich einen Festpreis?**
+
+Ja, nach einer Besichtigung oder einer vollständigen Fotoeinschätzung. Dann steht schriftlich fest, was enthalten ist und was der Einsatz kostet. Was wir nicht machen: einen Festpreis nennen, bevor jemand die Räume gesehen hat. Solche Zahlen halten in der Praxis nicht.
 
 **Kostet die Besichtigung etwas?**
 
@@ -247,13 +252,12 @@ Entrümpelung, Auflösung und Umzug in Berlin und bis rund 120 km im Umland. Gro
 -   [Großaufträge über 120 km](https://schnellhelfer24.de/leistungen/haushaltsaufloesung-ueberregional/)
 -   [Für Hausverwaltungen](https://schnellhelfer24.de/hausverwaltungen-immobilienpartner/)
 -   [Ratgeber](https://schnellhelfer24.de/ratgeber/)
--   [Einsatzberichte](https://schnellhelfer24.de/einsatzberichte/)
 -   [Häufige Fragen](https://schnellhelfer24.de/fragen/)
 -   [Über uns](https://schnellhelfer24.de/ueber-uns/)
 -   [Kontakt](https://schnellhelfer24.de/kontakt/)
 -   [Einschätzung anfordern](https://schnellhelfer24.de/angebot-anfragen/)
 
-© 2026 Schnellhelfer24
+© 2027 Schnellhelfer24
 
 -   [Impressum](https://schnellhelfer24.de/impressum/)
 -   [Datenschutz](https://schnellhelfer24.de/datenschutz/)
