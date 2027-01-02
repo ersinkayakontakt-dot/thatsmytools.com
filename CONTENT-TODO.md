@@ -4,6 +4,8 @@
 
 Umgesetzt: Positionierung der Startseite (E-024), Titles, Beschreibungen und Direktantworten für Entrümpelung, Wohnungs-, Haushaltsauflösung und Keller mit Festpreis und kostenloser Besichtigung, Ratgeber um „Matratze entsorgen“ und „Sofa entsorgen“ erweitert, BSR-Gebühren mit Prüfdatum. **Inhaltsfehler behoben:** Kostenseite und Sperrmüllseite behaupteten, Sperrmüll müsse für die BSR bereitgestellt werden. Laut bsr.de (02.01.2027) holt die BSR aus jeder Etage ab. Leere Einsatzberichte aus Index, Navigation, Footer und llms.txt. Link zur eingestellten EU-Streitschlichtungsplattform aus dem Impressum entfernt. Bewertungsstand 28, direkter Bewertungslink aus der Place-ID. Messung siehe E-025. `audit:demand:selftest` an die Eigenleistung aus E-022 angepasst, war seitdem rot.
 
+Live seit 02.01.2027: hostinger-live 4304ef4 (Quelle 3bf2b78), vorher e8b96b2. Live gelesen: Startseite und Sperrmüll-Kostenseite. `sh24-daten/` unverändert. IndexNow für acht URLs per GET gesendet, Annahme nicht bestätigt (Antwort ohne Inhalt); `.indexnow-state.json` nicht fortgeschrieben.
+
 Offen beim Betreiber: Google-Profil (alte Nummer, Name, Hausnummer, Hauptkategorie, Fotos), Freigabe der Messung, Preisrahmen aus echten Aufträgen, erster freigegebener Einsatzbericht, Search-Console-Zugang.
 
 ## SEO-ORGANIC-01 · Nachlass und Todesfall-Ratgeber lokal vorbereitet
