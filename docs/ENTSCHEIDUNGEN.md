@@ -1,5 +1,21 @@
 # Entscheidungsprotokoll
 
+## E-025 · Messung sendet erst nach Freigabe, dann nur Kontaktereignisse (02.01.2027)
+
+Befund: `Analytics.astro` schickte jedes Ereignis an `/api/events.php`, der Endpunkt verwarf es (`eventsEnabled` aus). Die Datenschutzerklärung § 7 sagt aber „nicht an einen Server übertragen“. Seitdem entscheidet `site.conversionMeasurement` im Browser; steht der Wert auf `false`, verlässt nichts das Gerät.
+
+Nach Freigabe gehen nur Telefon, WhatsApp, Rückruf, Partneranfrage und die Formularschritte raus, mit Seite, Position, Gerätekategorie und Kanal. Keine Seitenaufrufe, keine Web Vitals. Einschalten: `conversionMeasurement: true` in `site.ts` und `'eventsEnabled' => true` in `sh24-config.php`. Der Text in § 7 schaltet mit um. Die Freigabe samt rechtlicher Prüfung liegt beim Betreiber.
+
+## E-024 · Startseite führt mit Entrümpelung und Wohnungsauflösung, leere Übersichten raus (02.01.2027)
+
+Betreiberauftrag: klare Positionierung, falsche Strategie verwerfen. Ersetzt für die Startseite die Reihenfolge aus E-010 und die Markenintention aus E-013. Innenausbau, Montage und Umzug bleiben auf der Startseite und in der Navigation, aber nach den Räumungen.
+
+Grund: Title und H1 nannten Montage und Innenausbau, nicht die Kernleistungen mit der weitaus größten Suchnachfrage. Bei den Räumungsbegriffen ranken überwiegend Startseiten. `primaryQuery` ist „entrümpelungsfirma berlin“; „entrümpelung berlin“ bleibt bei der Leistungsseite (`seo:cannibalization` ohne Befund).
+
+„Festpreis“ steht in Titles, weil die FAQ ihn zusagt: schriftlich, nach vollständigen Fotos oder Besichtigung. „Garantierter Festpreis“ bleibt verboten.
+
+`/einsatzberichte/` ist `noindex` und nirgends verlinkt, solange `hasPublishedCases` falsch ist; der wortgleiche Hinweis auf fehlende Berichte entfällt auf allen Bezirksseiten. Mit dem ersten freigegebenen Bericht in `cases.ts` schaltet sich alles von selbst wieder ein.
+
 ## E-023 · Tapezierarbeiten als Eigenleistung
 
 Der Betreiber bestätigt, dass Schnellhelfer24 auch Tapezierarbeiten selbst ausführt. Die bisherigen Hinweise auf gesonderte Fachbetriebskoordination gelten für diese Leistung nicht mehr. Umfang, Material und Termin werden vor dem Auftrag vereinbart. Andere Gewerke bleiben unverändert.

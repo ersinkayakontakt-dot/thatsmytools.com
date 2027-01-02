@@ -279,7 +279,7 @@ export const site = {
    * den Karteneintrag. Das funktioniert, kostet aber zwei zusätzliche
    * Klicks — und jeder zusätzliche Klick kostet Bewertungen.
    */
-  reviewLink: '[GOOGLE-BEWERTUNGSLINK EINTRAGEN – Form: https://g.page/r/…/review]',
+  reviewLink: 'https://search.google.com/local/writereview?placeid=ChIJuSUn_dhRqEcRj2wr2jmfCPk',
 
   /**
    * Bewertungen.
@@ -293,7 +293,7 @@ export const site = {
     source: 'Google-Unternehmensprofil',
     sourceUrl: 'https://www.google.com/maps?cid=17944767786079972495',
     ratingValue: 5,
-    reviewCount: 27,
+    reviewCount: 28,
     /**
      * Wann wurden Wert und Anzahl zuletzt am Google-Profil abgeglichen?
      * Erscheint sichtbar unter dem Bewertungsband auf der Startseite.
@@ -305,7 +305,7 @@ export const site = {
      * Eine Bewertungsangabe ohne Datum ist eine Werbeaussage mit
      * unbekanntem Alter. Mit Datum ist sie überprüfbar.
      */
-    checked: '2026-07-30',
+    checked: '2027-01-02',
   },
 
   /**
@@ -374,6 +374,15 @@ export const site = {
   /* ------------------------------------------------------------------ */
   /* Technik                                                             */
   /* ------------------------------------------------------------------ */
+
+  /**
+   * Conversionmessung (Telefon, WhatsApp, Formular), E-025.
+   * false = der Browser sendet NICHTS. Das entspricht § 7 der
+   * Datenschutzerklärung. Einschalten heißt: hier true UND
+   * `eventsEnabled => true` in sh24-config.php, beides mit Freigabe des
+   * Betreibers. Der Text in § 7 schaltet über denselben Wert mit um.
+   */
+  conversionMeasurement: false as boolean,
 
   /** Endpunkt, der Formularanfragen entgegennimmt. Siehe public/api/anfrage.php */
   formEndpoint: '/api/anfrage.php',

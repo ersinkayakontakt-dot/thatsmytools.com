@@ -1,5 +1,11 @@
 # CONTENT-TODO: Was noch an echten Daten fehlt
 
+## SEO-2027-01 · Operation 5 Werktage, erste Stufe, 02.01.2027
+
+Umgesetzt: Positionierung der Startseite (E-024), Titles, Beschreibungen und Direktantworten für Entrümpelung, Wohnungs-, Haushaltsauflösung und Keller mit Festpreis und kostenloser Besichtigung, Ratgeber um „Matratze entsorgen“ und „Sofa entsorgen“ erweitert, BSR-Gebühren mit Prüfdatum. **Inhaltsfehler behoben:** Kostenseite und Sperrmüllseite behaupteten, Sperrmüll müsse für die BSR bereitgestellt werden. Laut bsr.de (02.01.2027) holt die BSR aus jeder Etage ab. Leere Einsatzberichte aus Index, Navigation, Footer und llms.txt. Link zur eingestellten EU-Streitschlichtungsplattform aus dem Impressum entfernt. Bewertungsstand 28, direkter Bewertungslink aus der Place-ID. Messung siehe E-025. `audit:demand:selftest` an die Eigenleistung aus E-022 angepasst, war seitdem rot.
+
+Offen beim Betreiber: Google-Profil (alte Nummer, Name, Hausnummer, Hauptkategorie, Fotos), Freigabe der Messung, Preisrahmen aus echten Aufträgen, erster freigegebener Einsatzbericht, Search-Console-Zugang.
+
 ## SEO-ORGANIC-01 · Nachlass und Todesfall-Ratgeber lokal vorbereitet
 
 Lokaler Entwurf in src/data/services.ts und src/data/guides.ts. Titel und Beschreibung der Nachlassseite sowie zwei kontextuelle Links angepasst. Seitentitel fuer Charlottenburg-Wilmersdorf und Spandau lokal ueberarbeitet. Prüfungen build, check, audit:content, audit:build und seo:all bestanden. Zwei bestehende Hinweise zur Linkgewichtung bleiben offen. Details und Messbasis in docs/ORGANIC-DOMINATION.md.

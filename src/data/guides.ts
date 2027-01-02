@@ -261,9 +261,9 @@ export const guides: Guide[] = [
     navLabel: 'Kosten Sperrmüll',
     metaTitle: 'Sperrmüll Berlin: Kosten, BSR-Abholung und private Abholung',
     metaDescription:
-      'Sperrmüllentsorgung in Berlin im Vergleich: BSR-Abholung, Recyclinghof und private Abholung aus der Wohnung. Wann sich welcher Weg lohnt.',
+      'Sperrmüll in Berlin: BSR-Gebühren von 50 bis 100 Euro im Überblick, kostenloser Recyclinghof und private Abholung. Wann sich welcher Weg lohnt.',
     answer:
-      'Für Sperrmüll in Berlin gibt es drei Wege: BSR-Abholung, Selbstanlieferung auf einem Recyclinghof oder private Abholung aus der Wohnung.\n\nDie BSR ist meist günstiger, verlangt aber eine zugängliche Bereitstellung und kann Vorlauf haben. Ein privater Abholservice trägt auch aus der Wohnung und ist oft flexibler planbar.',
+      'Für Sperrmüll in Berlin gibt es drei Wege: BSR-Abholung, Selbstanlieferung auf einem Recyclinghof oder private Abholung aus der Wohnung.\n\nDie BSR nimmt für Privathaushalte bis 5 Kubikmeter 100 Euro, mit längerem Vorlauf 50 Euro (Stand 2. Januar 2027). Ein privater Abholservice lohnt sich, wenn mehr zu tun ist als Abholen: ausräumen, mehrere Räume, gemischtes Material oder ein fester Übergabetermin.',
     teaser: 'BSR, Recyclinghof oder private Abholung: Was wann der sinnvollere Weg ist.',
     blocks: [
       {
@@ -274,9 +274,9 @@ export const guides: Guide[] = [
           rows: [
             [
               'BSR-Abholung',
-              'kostenpflichtig, günstigster Weg',
-              'Sperrmüll zur vereinbarten Zeit bereitstellen',
-              'Sie tragen können und Zeit haben zu warten',
+              '50, 96 oder 100 Euro pauschal, je nach Frist und Menge',
+              'Möbel zerlegen oder Demontage dazubuchen, Termin buchen',
+              'es nur um Sperrmüll geht und die Frist passt',
             ],
             [
               'Recyclinghof',
@@ -286,21 +286,36 @@ export const guides: Guide[] = [
             ],
             [
               'Private Abholung',
-              'am teuersten',
-              'nichts, wir holen aus der Wohnung',
-              'Tragen nicht möglich oder es eilt',
+              'Festpreis nach Fotos',
+              'zeigen, was weg soll',
+              'auch ausgeräumt, sortiert oder besenrein übergeben werden soll',
             ],
           ],
         },
         p: [
-          'Die aktuellen Gebühren und Bedingungen der BSR ändern sich, deshalb nennen wir hier keine Beträge, sondern verweisen auf die offiziellen Angaben der Berliner Stadtreinigung. Prüfen Sie beide Wege, bevor Sie beauftragen. Wenn die BSR für Ihre Situation passt, sagen wir Ihnen das auch.',
+          'Prüfen Sie beide Wege, bevor Sie beauftragen. Wenn die BSR für Ihre Situation passt, sagen wir Ihnen das auch.',
+        ],
+      },
+      {
+        h: 'Was kostet die Sperrmüllabholung bei der BSR?',
+        table: {
+          caption: 'BSR-Gebühren für Privathaushalte, geprüft am 2. Januar 2027',
+          head: ['Gebühr', 'Abholung', 'Pauschale', 'Jeder weitere angefangene Kubikmeter'],
+          rows: [
+            ['Spargebühr', 'ab dem 16. Werktag', '50 Euro bis 5 Kubikmeter', '10 Euro'],
+            ['Standardgebühr', 'in 6 bis 15 Werktagen', '100 Euro bis 5 Kubikmeter', '20 Euro'],
+            ['Expressgebühr', 'innerhalb von 5 Werktagen', '96 Euro bis 2 Kubikmeter', '48 Euro'],
+          ],
+        },
+        p: [
+          'Die BSR holt nach eigenen Angaben aus jeder Etage ab. Die Möbel müssen zerlegt sein, eine Demontage kann dazugebucht werden. Bauabfälle, Autoreifen und Schadstoffe nimmt sie dabei nicht mit. Maßgeblich sind die aktuellen Angaben auf bsr.de.',
         ],
       },
       {
         h: 'Wann sich eine private Abholung wirklich lohnt',
         list: [
-          'Wenn das Stück aus einer oberen Etage muss und Sie es nicht tragen können',
-          'Wenn ein Übergabetermin drängt und Sie nicht auf einen BSR-Termin warten können',
+          'Wenn Schränke, Regale oder Kellerräume erst ausgeräumt und sortiert werden müssen',
+          'Wenn ein Übergabetermin feststeht, der nicht in die Fristen der BSR passt',
           'Wenn verschiedene Materialarten zusammenkommen, die getrennt entsorgt werden müssen',
           'Wenn ein Möbelstück zerlegt werden muss, um durch die Tür zu passen',
           'Wenn Elektrogroßgeräte dabei sind, die stehend transportiert werden müssen',
@@ -361,7 +376,7 @@ export const guides: Guide[] = [
     related: ['sperrmuell-moebel-entsorgen-berlin', 'was-kostet-eine-entruempelung-in-berlin'],
     services: ['sperrmuellabholung-berlin', 'kellerentruempelung-berlin'],
     published: '2026-07-29',
-    updated: '2026-07-29',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */
@@ -1329,9 +1344,9 @@ export const guides: Guide[] = [
     navLabel: 'Möbel und Sperrmüll entsorgen',
     metaTitle: 'Möbel entsorgen Berlin: Sofa, Matratze und Sperrmüll',
     metaDescription:
-      'Sofa, Matratze, Schrank oder Elektrogerät in Berlin entsorgen: Recyclinghof, BSR-Abholung und kompletter Abholservice verständlich verglichen.',
+      'Matratze, Sofa oder Schrank in Berlin entsorgen: kostenlos am Recyclinghof, BSR-Abholung ab 50 Euro oder direkt aus der Wohnung. Alle Wege im Vergleich.',
     answer:
-      'Einzelne Möbel, Matratzen und haushaltsübliche Mengen Sperrmüll können Berliner Privathaushalte selbst zu einem BSR-Recyclinghof bringen. Alternativen sind die BSR-Abholung und ein privater Abholservice.\n\nEntscheidend sind Menge, Etage, Demontage und Trageweg. Bei wenigen bereitgestellten Teilen genügt oft die BSR; für volle Räume oder Zusatzarbeiten ist ein Komplettservice meist passender.',
+      'Einzelne Möbel, Matratzen und haushaltsübliche Mengen Sperrmüll können Berliner Privathaushalte selbst zu einem BSR-Recyclinghof bringen. Alternativen sind die BSR-Abholung ab 50 Euro und ein privater Abholservice.\n\nFür einzelne Möbel genügt oft die BSR, die nach eigenen Angaben aus jeder Etage abholt. Für volle Räume, gemischtes Material oder eine besenreine Übergabe ist ein Komplettservice meist passender.',
     teaser:
       'Recyclinghof, BSR-Abholung und Komplettservice – welche Lösung zu Menge und Aufwand passt.',
     blocks: [
@@ -1347,12 +1362,12 @@ export const guides: Guide[] = [
               'Tragen, verladen, transportieren und vor Ort sortieren',
             ],
             [
-              'Bereitgestellter Sperrmüll',
+              'Einzelne Möbel, keine Eile',
               'BSR-Sperrmüllabholung',
-              'Termin buchen, Annahmeregeln beachten und Angaben vollständig machen',
+              'Termin buchen, Möbel zerlegen oder Demontage dazubuchen, Angaben vollständig machen',
             ],
             [
-              'Möbel stehen noch in der Wohnung',
+              'Möbel sind noch voll oder es kommt mehr dazu',
               'Abhol- oder Räumungsservice',
               'Umfang zeigen; Demontage, Tragen und Abtransport vereinbaren',
             ],
@@ -1367,6 +1382,20 @@ export const guides: Guide[] = [
           'Die günstigste Lösung ist nicht automatisch die passende. Ein kostenloser Recyclinghof hilft nur, wenn Fahrzeug, Tragende und Zeit vorhanden sind. Bei einem schweren Sofa aus dem vierten Stock kann der Transportaufwand größer sein als die eigentliche Entsorgung.',
           'Für eine einzelne Abholung bietet Schnellhelfer24 die [Sperrmüllabholung in Berlin](/leistungen/sperrmuellabholung-berlin/) an. Wenn zusätzlich Schränke geleert, Möbel demontiert oder mehrere Räume geräumt werden, passt eher eine [Entrümpelung](/leistungen/entruempelung-berlin/).',
           'Sollen Sofa oder Matratze direkt aus der Wohnung abgeholt werden? Nennen Sie bei der [Abholanfrage](/angebot-anfragen/?leistung=sperrmuellabholung-berlin) die Stücke, Etage und den Aufzug. Fotos der Möbel und des Transportwegs helfen bei der Einschätzung.',
+        ],
+      },
+      {
+        h: 'Matratze entsorgen in Berlin: Was kostet das?',
+        p: [
+          'Kostenlos geht es nur selbst: Private Haushalte können eine Matratze auf einem BSR-Recyclinghof abgeben. Wer sie abholen lässt, zahlt bei der BSR die Sperrmüllpauschale, also 50 Euro ab dem 16. Werktag, 100 Euro in 6 bis 15 Werktagen oder 96 Euro innerhalb von 5 Werktagen (Stand 2. Januar 2027).',
+          'Die Pauschale gilt nicht je Matratze, sondern für bis zu 5 Kubikmeter, beim Expresstermin für bis zu 2. Es lohnt sich deshalb, Lattenrost, Bettgestell und andere sperrige Stücke gleich mit anzumelden. In die Hausmülltonne oder neben die Tonne gehört eine Matratze nicht.',
+        ],
+      },
+      {
+        h: 'Sofa entsorgen in Berlin: Was ist zu beachten?',
+        p: [
+          'Ein Sofa zählt als Sperrmüll. Die BSR verlangt, dass Möbel zur Abholung zerlegt sind, und bietet die Demontage als Zusatzleistung an. Messen Sie vorher Türen, Treppenhaus und Aufzug: Viele Ecksofas sind geteilt in die Wohnung gekommen und passen am Stück nicht mehr hinaus.',
+          'Ist das Sofa noch gut, sind Verschenken oder Verkaufen die bessere Wahl. Soll mit dem Sofa auch der Rest des Zimmers weg, ist ein gemeinsamer Termin einfacher. Dann passt eine [Abholung direkt aus der Wohnung](/leistungen/sperrmuellabholung-berlin/) oder eine Entrümpelung.',
         ],
       },
       {
@@ -1427,7 +1456,7 @@ export const guides: Guide[] = [
     faq: [
       {
         q: 'Kann ich eine Matratze kostenlos entsorgen?',
-        a: 'Berliner Privathaushalte können Sperrmüll in haushaltsüblichen Mengen selbst zu einem BSR-Recyclinghof bringen; die BSR nennt bis zu drei Kubikmeter pro Anlieferung. Sie benötigen dafür ein geeignetes Fahrzeug und müssen die Matratze selbst tragen und transportieren. Eine Abholung ist kostenpflichtig.',
+        a: 'Berliner Privathaushalte können Sperrmüll in haushaltsüblichen Mengen selbst zu einem BSR-Recyclinghof bringen; die BSR nennt bis zu drei Kubikmeter pro Anlieferung. Sie benötigen dafür ein geeignetes Fahrzeug und müssen die Matratze selbst tragen und transportieren. Eine Abholung durch die BSR kostet pauschal ab 50 Euro (Stand 2. Januar 2027).',
       },
       {
         q: 'Holt die BSR Möbel aus der Wohnung?',
@@ -1449,7 +1478,7 @@ export const guides: Guide[] = [
         label: 'Sperrmüllabfuhr: Annahme, Termine und Alternativen',
         url: 'https://www.bsr.de/sperrmuell-buchen',
         publisher: 'Berliner Stadtreinigung',
-        checked: '2026-07-30',
+        checked: '2027-01-02',
       },
       {
         label: 'Elektroaltgeräte richtig entsorgen',
@@ -1459,7 +1488,7 @@ export const guides: Guide[] = [
       },
     ],
     published: '2026-07-30',
-    updated: '2026-07-30',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */

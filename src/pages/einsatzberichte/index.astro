@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Todo from '../../components/Todo.astro';
-import { publishedCases, sampleCases } from '../../data/cases';
+import { publishedCases, sampleCases, hasPublishedCases } from '../../data/cases';
 import { publishedDistricts } from '../../data/districts';
 import { seoPage } from '../../data/seo-pages';
 
@@ -49,7 +49,7 @@ const fields = [
 ];
 ---
 
-<Base title={title} description={description} path={path} schema={schema}>
+<Base title={title} description={description} path={path} schema={schema} index={hasPublishedCases}>
   <Breadcrumbs items={crumbs} />
 
   <div class="wrap section--tight">

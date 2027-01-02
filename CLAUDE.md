@@ -88,6 +88,8 @@ Torwächter: Metadaten, Linkgraph, Kannibalisierung, Schema, Bilder,
 Kontrast. **FEHLER blockieren die Veröffentlichung, Warnungen brauchen eine
 redaktionelle Entscheidung.**
 
+Stand 02.01.2027 (SEO-2027-01): 0 Fehler, **2 Warnungen** (91 Seiten, 82 indexierbar), unverändert die aus E-018.
+
 Stand 30.12.2026 (REGION-2026-01): 0 Fehler, **2 Warnungen** (91 Seiten, 83 indexierbar).
 Beide sind in E-018 begründet: Umzug liegt knapp vor Hausverwaltungen und Messiwohnung,
 weil alle Ortsseiten „Entrümpelung und Umzug“ heißen. Jede weitere ist neu.
@@ -203,7 +205,7 @@ genannten Stellen an.
 
 Zwei Branches, die nicht verwechselt werden dürfen:
 
-- Quellbranch (aktuell `claude/schnellhelfer24-rebuild-nn7fwd`) – Astro-Quellcode
+- Quellbranch (aktuell `operation-5-werktage`, seit 02.01.2027) – Astro-Quellcode
 - `hostinger-live` – enthält nur den fertigen Inhalt aus `dist/`
 
 **Den Quellbranch niemals nach `public_html` deployen.** Hostinger führt

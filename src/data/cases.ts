@@ -148,6 +148,9 @@ export const cases: CaseStudy[] = [
 /** Nur echte, freigegebene, veröffentlichte Einsätze. */
 export const publishedCases = cases.filter((c) => c.status === 'published' && c.real);
 
+/** Steuert Index, Navigation, Footer und llms.txt der Übersicht (E-024). */
+export const hasPublishedCases = publishedCases.length > 0;
+
 /** Muster – nur im Entwicklungsmodus verlinkt. */
 export const sampleCases = cases.filter((c) => !c.real);
 

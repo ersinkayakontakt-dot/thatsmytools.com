@@ -20,11 +20,11 @@ export const services: Service[] = [
     status: 'published',
     h1: 'Entrümpelung in Berlin',
     navLabel: 'Entrümpelung',
-    metaTitle: 'Entrümpelung Berlin: Ablauf, Kosten und Termin | Schnellhelfer24',
+    metaTitle: 'Entrümpelung Berlin: Festpreis nach Fotos oder Termin',
     metaDescription:
-      'Entrümpelung in Berlin und Umland: Besichtigung oder Fotoeinschätzung, feste Absprache vor Beginn, Abtransport und Entsorgung, auf Wunsch besenreine Übergabe.',
+      'Entrümpelung in Berlin und Umland: kostenlose Besichtigung oder Fotos senden, schriftlicher Festpreis vor Beginn, Abtransport, Entsorgung, auf Wunsch besenrein.',
     answer:
-      'Bei einer Entrümpelung räumen wir einzelne Räume oder ganze Objekte leer, transportieren den Inhalt ab und führen ihn getrennt der Entsorgung oder Verwertung zu. Wir schätzen den Aufwand vorab anhand von Fotos oder bei einer Besichtigung ein und halten fest, was enthalten ist. Der Einsatz findet in Berlin und im Umland statt. Auf Wunsch übergeben wir die Räume besenrein.',
+      'Bei einer Entrümpelung räumen wir einzelne Räume oder ganze Objekte leer, transportieren den Inhalt ab und führen ihn getrennt der Entsorgung oder Verwertung zu. Nach vollständigen Fotos oder einer kostenlosen Besichtigung bekommen Sie einen schriftlichen Festpreis mit allem, was enthalten ist. Wir arbeiten in ganz Berlin und im Umland und übergeben die Räume auf Wunsch besenrein.',
     teaser: 'Einzelne Räume oder ganze Objekte leerräumen, abtransportieren und getrennt entsorgen.',
     icon: 'boxes',
     serviceType: 'Entrümpelung',
@@ -182,7 +182,7 @@ export const services: Service[] = [
     ],
     related: ['haushaltsaufloesung-berlin', 'kellerentruempelung-berlin', 'sperrmuellabholung-berlin', 'demontage-rueckbau'],
     guides: ['was-kostet-eine-entruempelung-in-berlin', 'sperrmuell-moebel-entsorgen-berlin', 'entruempelung-vorbereiten'],
-    updated: '2026-10-21',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */
@@ -191,11 +191,11 @@ export const services: Service[] = [
     status: 'published',
     h1: 'Haushaltsauflösung in Berlin',
     navLabel: 'Haushaltsauflösung',
-    metaTitle: 'Haushaltsauflösung Berlin: Ablauf, Kosten, Wertanrechnung',
+    metaTitle: 'Haushaltsauflösung Berlin: Festpreis mit Wertanrechnung',
     metaDescription:
-      'Haushaltsauflösung in Berlin: Hausrat wird gesichtet, Verwertbares angerechnet, alles Übrige getrennt entsorgt. Besichtigung und feste Absprache vor Beginn.',
+      'Haushaltsauflösung in Berlin: kostenlose Besichtigung, schriftlicher Festpreis, Verwertbares wird angerechnet, Unterlagen gesichert, alles Übrige entsorgt.',
     answer:
-      'Bei einer Haushaltsauflösung wird der gesamte Hausrat einer Wohnung oder eines Hauses aufgelöst. Wir sichten den Bestand, trennen Verwertbares von Abfall, rechnen einen etwaigen Wert auf den Auftrag an und entsorgen den Rest getrennt. Persönliche Unterlagen legen wir zur Seite statt sie wegzuwerfen. Am Ende steht eine leere, auf Wunsch besenreine Wohnung.',
+      'Bei einer Haushaltsauflösung wird der gesamte Hausrat einer Wohnung oder eines Hauses aufgelöst. Wir sichten den Bestand, trennen Verwertbares von Abfall, rechnen einen etwaigen Wert auf den Auftrag an und entsorgen den Rest getrennt. Persönliche Unterlagen legen wir zur Seite statt sie wegzuwerfen. Den Festpreis bekommen Sie schriftlich nach einer kostenlosen Besichtigung. Am Ende steht eine leere, auf Wunsch besenreine Wohnung.',
     teaser: 'Kompletter Hausrat: sichten, Verwertbares anrechnen, den Rest fachgerecht entsorgen.',
     icon: 'home',
     serviceType: 'Haushaltsauflösung',
@@ -332,7 +332,7 @@ export const services: Service[] = [
       'entruempelung-berlin',
     ],
     guides: ['kosten-haushaltsaufloesung-berlin', 'haushaltsaufloesung-nach-todesfall', 'wohnungsaufloesung-checkliste-pdf'],
-    updated: '2026-12-30',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */
@@ -341,11 +341,11 @@ export const services: Service[] = [
     status: 'published',
     h1: 'Wohnungsauflösung in Berlin',
     navLabel: 'Wohnungsauflösung',
-    metaTitle: 'Wohnungsauflösung Berlin: leer und fristgerecht übergeben',
+    metaTitle: 'Wohnungsauflösung Berlin: Festpreis, besenreine Übergabe',
     metaDescription:
-      'Wohnungsauflösung in Berlin mit Blick auf den Übergabetermin: räumen, entsorgen, Kleinreparaturen abstimmen und besenrein an den Vermieter übergeben.',
+      'Wohnungsauflösung in Berlin: kostenlose Besichtigung, schriftlicher Festpreis, Räumung passend zum Übergabetermin und besenreine Übergabe an den Vermieter.',
     answer:
-      'Eine Wohnungsauflösung räumt eine Mietwohnung vollständig leer, damit sie fristgerecht an den Vermieter zurückgehen kann. Wir richten die Planung am Übergabetermin aus, entfernen auch Einbauten wie Lampen, Teppichböden oder Dübel, wenn das verlangt ist, und übergeben die Wohnung besenrein. Auf Wunsch dokumentieren wir den Zustand und sind bei der Übergabe dabei.',
+      'Eine Wohnungsauflösung räumt eine Mietwohnung vollständig leer, damit sie fristgerecht an den Vermieter zurückgehen kann. Wir richten die Planung am Übergabetermin aus, entfernen auch Einbauten wie Lampen, Teppichböden oder Dübel, wenn das verlangt ist, und übergeben die Wohnung besenrein. Den Festpreis bekommen Sie schriftlich, nach Fotos oder einer kostenlosen Besichtigung. Auf Wunsch dokumentieren wir den Zustand und sind bei der Übergabe dabei.',
     teaser: 'Mietwohnung fristgerecht leer bekommen, inklusive Einbauten und Übergabetermin.',
     icon: 'key',
     serviceType: 'Wohnungsauflösung',
@@ -501,7 +501,7 @@ export const services: Service[] = [
       'demontage-rueckbau',
     ],
     guides: ['wohnungsaufloesung-checkliste-pdf', 'checkliste-wohnungsuebergabe', 'kosten-haushaltsaufloesung-berlin'],
-    updated: '2026-10-28',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */
@@ -777,7 +777,7 @@ export const services: Service[] = [
     metaDescription:
       'Sperrmüll und einzelne Möbel in Berlin abholen lassen: Abholung aus der Wohnung, Demontage nach Bedarf, getrennte Entsorgung. Auch für einzelne Stücke.',
     answer:
-      'Wir holen Sperrmüll und einzelne Möbel direkt aus der Wohnung ab, nicht nur vom Bordstein. Dazu gehören Schränke, Sofas, Matratzen, Elektrogeräte und Kleinmengen. Wenn nötig, demontieren wir vor Ort. Die Abholung ist auch für einzelne Stücke möglich. Alternativ bietet die BSR eine kostenpflichtige Sperrmüllabholung an, die günstiger, aber weniger flexibel ist.',
+      'Wir holen Sperrmüll und einzelne Möbel direkt aus der Wohnung ab, nicht nur vom Bordstein. Dazu gehören Schränke, Sofas, Matratzen, Elektrogeräte und Kleinmengen. Wenn nötig, demontieren wir vor Ort. Die Abholung ist auch für einzelne Stücke möglich. Alternativ bietet die BSR eine kostenpflichtige Sperrmüllabholung an, die für reinen Sperrmüll oft günstiger ist.',
     teaser: 'Einzelne Möbel oder Kleinmengen direkt aus der Wohnung abholen lassen.',
     icon: 'truck',
     serviceType: 'Sperrmüllentsorgung',
@@ -815,8 +815,8 @@ export const services: Service[] = [
       {
         h: 'Wann lohnt sich eine private Abholung gegenüber der BSR?',
         p: [
-          'Die Berliner Stadtreinigung bietet eine kostenpflichtige Sperrmüllabholung an. Sie ist in der Regel günstiger als eine private Abholung, hat aber Einschränkungen: Der Sperrmüll muss meist an einer zugänglichen Stelle bereitgestellt werden, es gibt Wartezeiten auf einen Termin und der Umfang ist begrenzt.',
-          'Eine private Abholung lohnt sich, wenn Sie das Stück nicht selbst nach unten tragen können, wenn es kurzfristig weg muss oder wenn mehrere unterschiedliche Sachen zusammenkommen. Prüfen Sie beide Wege, dann entscheiden Sie mit Blick auf Ihre Situation.',
+          'Die Berliner Stadtreinigung bietet eine kostenpflichtige Sperrmüllabholung an. Sie holt nach eigenen Angaben aus jeder Etage ab und kostet für Privathaushalte bis 5 Kubikmeter 100 Euro (Abholung in 6 bis 15 Werktagen) oder 50 Euro ab dem 16. Werktag (Stand 2. Januar 2027). Möbel müssen dafür zerlegt sein, die Demontage lässt sich dort dazubuchen.',
+          'Eine private Abholung lohnt sich, wenn neben dem Sperrmüll auch Schränke auszuräumen sind, wenn Keller oder Nebenräume dazukommen, wenn Bau- oder Renovierungsreste dabei sind oder wenn ein Termin feststeht, der nicht in die Fristen der BSR passt. Prüfen Sie beide Wege, dann entscheiden Sie mit Blick auf Ihre Situation.',
         ],
       },
       {
@@ -896,7 +896,7 @@ export const services: Service[] = [
     ],
     related: ['entruempelung-berlin', 'kellerentruempelung-berlin', 'kleintransport-moebeltransport-berlin'],
     guides: ['sperrmuell-moebel-entsorgen-berlin', 'kosten-sperrmuellabholung-berlin'],
-    updated: '2026-12-30',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */
@@ -1178,11 +1178,11 @@ export const services: Service[] = [
     status: 'published',
     h1: 'Keller entrümpeln lassen in Berlin',
     navLabel: 'Kellerentrümpelung',
-    metaTitle: 'Kellerentrümpelung Berlin: Kellerraum leerräumen lassen',
+    metaTitle: 'Kellerentrümpelung Berlin: Festpreis nach wenigen Fotos',
     metaDescription:
-      'Keller entrümpeln in Berlin: Kellerabteile und Kellerräume leerräumen, Inhalt getrennt entsorgen. Auch für Hausverwaltungen mit mehreren Abteilen.',
+      'Keller entrümpeln in Berlin: Fotos senden, schriftlichen Festpreis erhalten, Abteil leer und gefegt zurück. Auch mehrere Abteile für Hausverwaltungen.',
     answer:
-      'Wir räumen Kellerabteile und ganze Kellergeschosse in Berlin leer und entsorgen den Inhalt getrennt. Häufige Anlässe sind eine Wohnungsübergabe, eine Brandschutzauflage oder ein Eigentümerwechsel. Für Hausverwaltungen räumen wir auch mehrere Abteile in einem Termin. Der Aufwand hängt vor allem von der Kellertreppe und der Länge des Trageweges ab.',
+      'Wir räumen Kellerabteile und ganze Kellergeschosse in Berlin leer und entsorgen den Inhalt getrennt. Häufige Anlässe sind eine Wohnungsübergabe, eine Brandschutzauflage oder ein Eigentümerwechsel. Für Hausverwaltungen räumen wir auch mehrere Abteile in einem Termin. Für einen Festpreis genügen meist Fotos vom Abteil, der Kellertreppe und dem Weg zur Straße, denn davon hängt der Aufwand vor allem ab.',
     teaser: 'Kellerabteile und ganze Kellergeschosse leerräumen, auch für Hausverwaltungen.',
     icon: 'stairs',
     serviceType: 'Kellerentrümpelung',
@@ -1271,7 +1271,7 @@ export const services: Service[] = [
     ],
     related: ['entruempelung-berlin', 'sperrmuellabholung-berlin', 'dachbodenentruempelung-berlin'],
     guides: ['sperrmuell-moebel-entsorgen-berlin', 'was-kostet-eine-entruempelung-in-berlin', 'entruempelung-vorbereiten'],
-    updated: '2026-12-30',
+    updated: '2027-01-02',
   },
 
   /* ================================================================== */

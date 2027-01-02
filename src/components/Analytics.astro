@@ -45,10 +45,18 @@
  * ohne Einwilligung zulässig ist, muss geprüft werden – siehe
  * CONTENT-TODO.md. Der Endpunkt bleibt bis dahin abgeschaltet
  * (`eventsEnabled` in config.local.php).
+ *
+ * SEIT 02.01.2027 (E-025): Ohne `site.conversionMeasurement` verlässt kein
+ * Ereignis den Browser. Vorher wurde gesendet und erst am Server verworfen,
+ * obwohl die Datenschutzerklärung „nicht übertragen“ sagt. Ist die Messung
+ * freigegeben, gehen nur die Kontakt- und Formularereignisse raus, keine
+ * Seitenaufrufe, keine Web Vitals, keine Navigationsklicks.
  */
+import { site } from '../config/site';
+const enabled = site.conversionMeasurement;
 ---
 
-<script is:inline>
+<script is:inline define:vars={{ enabled }}>
   (function () {
     var w = window;
     var sh24 = (w.sh24 = w.sh24 || {});
@@ -66,6 +74,19 @@
       navigator.globalPrivacyControl === true;
 
     sh24.doNotTrack = doNotTrack;
+
+    /* Nur das, woran sich Anfragen ablesen lassen. */
+    var CONVERSIONS = [
+      'phone_click',
+      'whatsapp_click',
+      'callback_request',
+      'partner_request',
+      'estimate_started',
+      'estimate_step_completed',
+      'estimate_abandoned',
+      'lead_form_submitted',
+      'lead_confirmed',
+    ];
 
     /* ------------------------------------------------ Gerätekategorie */
     /**
@@ -178,7 +199,7 @@
     var flushTimer = null;
 
     function send(batch) {
-      if (doNotTrack || !batch.length) return;
+      if (!enabled || doNotTrack || !batch.length) return;
       var body = JSON.stringify({ events: batch });
       try {
         if (navigator.sendBeacon) {
@@ -228,8 +249,14 @@
 
       sh24.events.push(evt);
 
-      if (!doNotTrack) {
-        queue.push(evt);
+      if (enabled && !doNotTrack && CONVERSIONS.indexOf(name) > -1) {
+        queue.push({
+          event: name,
+          detail: evt.detail,
+          page: evt.page,
+          device: evt.device,
+          source: { channel: sh24.source.channel },
+        });
         scheduleFlush();
       }
 

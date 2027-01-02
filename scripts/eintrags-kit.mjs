@@ -302,7 +302,7 @@ Anmeldewege, Fallstricke und Kennung je Portal: \\\`docs/VERZEICHNIS-CHECKLISTE.
 
 ### Stufe 1 — Karten und Suche
 
-- [ ] **Google-Unternehmensprofil** — Kategorien: *Entrümpelungsdienst*
+- [ ] **Google-Unternehmensprofil** — Kategorien: *Entrümplungsservice* (Hauptkategorie)
       (primär), *Umzugsunternehmen*, *Entsorgungsunternehmen*. Die genauen
       Bezeichnungen aus der Auswahlliste des Portals übernehmen.
 - [ ] **Bing Webmaster Tools** — Sitemap \${site.url}/sitemap.xml einreichen

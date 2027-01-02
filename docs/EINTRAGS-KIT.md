@@ -3,7 +3,7 @@
 > **Diese Datei wird erzeugt.** Sie nicht von Hand ändern —
 > `npm run kit` überschreibt sie. Quelle ist `src/config/site.ts`.
 >
-> Erzeugt am 30.12.2026.
+> Erzeugt am 2.1.2027.
 
 Beim Anlegen eines Profils **nichts abtippen, sondern von hier kopieren.**
 Eine einzige abweichende Schreibweise macht die Nennung wertlos: Sie wird
@@ -160,8 +160,8 @@ als Fließtext.
 | Küchenmontage in Berlin | Einbauküche aufbauen, ausrichten und Geräte einsetzen. Auf Wunsch mit Abbau der alten Küche. |
 | Innenausbau in Berlin – komplett geplant | Rückbau, Raumaufteilung, Boden und Montage als zusammenhängendes Projekt planen. |
 | Trockenbau in Berlin | Nichttragende Raumtrennungen, Vorsatzschalen und abgehängte Decken passend zur Nutzung planen. |
-| Malerarbeiten in Berlin – mit Fachbetrieb abstimmen | Wände und Decken streichen lassen: Umfang, Farbton und Ausführung mit einem Fachbetrieb abstimmen. |
-| Tapezieren in Berlin – Tapeten und Untergrund abstimmen | Raufaser, Vlies- und Mustertapeten mit einem Fachbetrieb passend zu Raum und Untergrund planen. |
+| Malerarbeiten in Berlin – Wände und Decken streichen | Wände und Decken streichen lassen: Umfang, Farbton und Ausführung vorab abstimmen. |
+| Tapezieren in Berlin – Tapeten und Untergrund abstimmen | Raufaser, Vlies- und Mustertapeten passend zu Raum und Untergrund ausführen lassen. |
 | Möbelmontage in Berlin – Schränke, Betten und Regale | Fertigmöbel, Schränke, Betten und Regale nach Anleitung aufbauen oder für den Umzug abbauen. |
 | Fernumzug von und nach Berlin | Kompletter Haushalt von oder nach Berlin, mit geplantem Volumen und beiden Adressen im Blick. |
 | Haushaltsauflösung überregional: Großaufträge ab 120 km | Häuser, Nachlässe und Betriebe auflösen, die weiter als 120 Kilometer von Berlin entfernt sind. |
@@ -191,7 +191,7 @@ Die Seite ist `noindex` und leitet auf das Google-Bewertungsformular
 weiter. Ändert sich der Google-Link, ändert sich nur
 `site.reviewLink` — nicht das bereits gedruckte Material.
 
-**Noch nicht hinterlegt.** Im Google-Unternehmensprofil unter „Rezensionen" auf „Mehr Rezensionen erhalten" gehen. Google erzeugt dort einen Link der Form https://g.page/r/…/review, der mit einem Klick direkt ins Bewertungsfenster führt. Diesen in `site.reviewLink` eintragen. Bis dahin öffnet /bewerten/ nur den Karteneintrag — das kostet zwei Klicks, und jeder Klick kostet Bewertungen.
+Direktlink hinterlegt: https://search.google.com/local/writereview?placeid=ChIJuSUn_dhRqEcRj2wr2jmfCPk
 
 Keine Gutscheine, keine Rabatte, keine Gewinnspiele als Gegenleistung. Das
 ist nach UWG abmahnfähig, und Google löscht solche Bewertungen.
@@ -209,7 +209,7 @@ Anmeldewege, Fallstricke und Kennung je Portal: `docs/VERZEICHNIS-CHECKLISTE.md`
 
 ### Stufe 1 — Karten und Suche
 
-- [ ] **Google-Unternehmensprofil** — Kategorien: *Entrümpelungsdienst*
+- [ ] **Google-Unternehmensprofil** — Kategorien: *Entrümplungsservice* (Hauptkategorie)
       (primär), *Umzugsunternehmen*, *Entsorgungsunternehmen*. Die genauen
       Bezeichnungen aus der Auswahlliste des Portals übernehmen.
 - [ ] **Bing Webmaster Tools** — Sitemap https://schnellhelfer24.de/sitemap.xml einreichen

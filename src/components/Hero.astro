@@ -12,8 +12,8 @@ if (!image) throw new Error('Startseitenmotiv fehlt in der Bild-Registry.');
   <div class="wrap hero__layout">
     <div class="hero__copy">
       <p class="hero__place"><span aria-hidden="true">●</span> Berlin &amp; Umland · persönlich anfragen</p>
-      <h1 id="hero-title">Hilfe fürs <em>Zuhause.</em> <span>Direkt in Berlin.</span></h1>
-      <p class="hero__sub">Möbel aufbauen, Räume verändern oder eine Wohnung auflösen: Sie erzählen uns, was ansteht. Wir helfen Ihnen, den nächsten Schritt zu klären.</p>
+      <h1 id="hero-title">Entrümpelung und <em>Wohnungsauflösung</em> <span>in Berlin und Umland</span></h1>
+      <p class="hero__sub">Wir räumen Wohnungen, Häuser und Keller, entsorgen getrennt und übergeben auf Wunsch besenrein. Den Festpreis bekommen Sie schriftlich, nach Fotos oder einer kostenlosen Besichtigung.</p>
       {/* toolname/tooldescription: WebMCP, macht das Formular für Agenten im Browser aufrufbar (E-017). */}
       <form
         class="project-start"
@@ -33,16 +33,16 @@ if (!image) throw new Error('Startseitenmotiv fehlt in der Bild-Registry.');
         <p>Kostenlos und unverbindlich. Ohne Registrierung.</p>
       </form>
       <div class="hero__quick" aria-label="Direkt zur passenden Anfrage">
-        <a href="/angebot-anfragen/?leistung=moebelmontage-berlin">Möbelmontage anfragen <span aria-hidden="true">↗</span></a>
+        <a href="/angebot-anfragen/?leistung=entruempelung-berlin">Entrümpelung anfragen <span aria-hidden="true">↗</span></a>
         <a href="/angebot-anfragen/?leistung=wohnungsaufloesung-berlin">Wohnungsauflösung anfragen <span aria-hidden="true">↗</span></a>
-        <a href="/angebot-anfragen/?leistung=malerarbeiten-berlin">Malerarbeiten anfragen <span aria-hidden="true">↗</span></a>
+        <a href="/angebot-anfragen/?leistung=nachlassaufloesung-berlin">Nachlassauflösung anfragen <span aria-hidden="true">↗</span></a>
       </div>
       {phone.available && <p class="hero__human"><Icon name="phone" size={17} /> Lieber erst sprechen? <a href={phone.href} data-track="phone_click" data-track-location="hero">{phone.display}</a></p>}
     </div>
     <div class="hero__visual">
-      <Figure image={{...image, caption: 'Beispielbild · Raum für Ihren nächsten Schritt.'}} layout="hero" priority class="hero__photo" />
-      <div class="hero__promise"><span class="hero__promise-icon" aria-hidden="true">✓</span><div><strong>Erst verstehen. Dann anbieten.</strong><p>Umfang, Kosten und Termin stimmen wir vor einem Auftrag mit Ihnen ab.</p></div></div>
-      <span class="hero__photo-note">Neue Pläne beginnen zu Hause.</span>
+      <Figure image={{...image, caption: 'Beispielbild · Leer geräumt und bereit zur Übergabe.'}} layout="hero" priority class="hero__photo" />
+      <div class="hero__promise"><span class="hero__promise-icon" aria-hidden="true">✓</span><div><strong>Festpreis vor Beginn.</strong><p>Umfang, Preis und Termin stehen schriftlich fest, bevor wir anfangen.</p></div></div>
+      <span class="hero__photo-note">Besichtigung kostenlos.</span>
     </div>
   </div>
 </section>
@@ -51,9 +51,9 @@ if (!image) throw new Error('Startseitenmotiv fehlt in der Bild-Registry.');
 .hero__layout{display:grid;gap:3rem;align-items:center;}
 .hero__place{display:flex;gap:.6rem;align-items:center;font-size:.82rem;font-weight:700;color:var(--brand);margin:0 0 1.5rem;}
 .hero__place span{color:var(--accent-text);font-size:.6rem;}
-.hero h1{font-size:clamp(2.8rem,5.2vw,4.7rem);line-height:1.04;letter-spacing:-.055em;font-weight:760;margin:0 0 1.5rem;max-width:12ch;}
+.hero h1{font-size:clamp(2rem,4.4vw,3.9rem);line-height:1.08;letter-spacing:-.05em;font-weight:760;margin:0 0 1.5rem;max-width:18ch;}
 .hero h1 em{display:block;font-family:Georgia,'Times New Roman',serif;font-weight:500;color:var(--accent-text);letter-spacing:-.045em;}
-.hero h1>span{display:block;font-size:.52em;line-height:1.3;letter-spacing:-.025em;margin-top:.35em;}
+.hero h1>span{display:block;font-size:.62em;line-height:1.3;letter-spacing:-.025em;margin-top:.35em;}
 .hero__sub{font-size:1.1rem;line-height:1.65;max-width:37rem;color:var(--ink-2);margin:0 0 1.7rem;}
 .project-start{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.1rem;box-shadow:0 12px 35px rgba(35,49,42,.06);}
 .project-start label{display:block;font-size:.8rem;font-weight:750;margin-bottom:.65rem;}

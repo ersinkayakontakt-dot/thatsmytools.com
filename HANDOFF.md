@@ -1,3 +1,7 @@
+# 02.01.2027: SEO-2027-01, Positionierung und Vertrauensseiten
+
+E-024 und E-025, Details im Tracker. 91/82 Seiten, 0 Fehler, 2 begründete Hinweise. Quellbranch `operation-5-werktage`, setzt auf 32f5cbd auf. Größter offener Hebel bleibt das Google-Profil: Dort steht weiter die nicht mehr erreichbare Nummer 0176 86066817 (LEAD-2026-01).
+
 # Live seit 30.12.2026: FILM-2026-01, Quelle 47431b0, hostinger-live f1345c8
 
 Markenfilm auf der Startseite. Quellzweig `claude/wonderful-franklin-3itcjz` (enthält `claude/trusting-carson-yh5vn7`); wer von einem älteren Zweig veröffentlicht, nimmt den Film wieder heraus. 83 Adressen bytegleich mit dem Build, Film live am Desktop und in Handybreite abgespielt, IndexNow angenommen. Zurück: `hostinger-live` 91bd166. Neu: `src/components/MarkenFilm.astro`, `public/film/`, zwei Regeln in `.htaccess`. Details E-021. Offen: Beleg für die Zahl 700, echte Aufnahmen.

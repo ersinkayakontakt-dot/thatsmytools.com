@@ -3,6 +3,7 @@ import { site, realValue, addressLine } from '../config/site';
 import { publishedServices } from '../data/services';
 import { publishedDistricts } from '../data/districts';
 import { publishedTowns } from '../data/towns';
+import { hasPublishedCases } from '../data/cases';
 import { publishedGuides } from '../data/guides';
 
 /**
@@ -128,8 +129,7 @@ ${publishedTowns.map((t) => `- [${t.name} (${t.county})](${site.url}/brandenburg
 - [Einsatzgebiet Umland](${site.url}/brandenburg/)
 - [Kosten und Ablauf](${site.url}/kosten/)
 - [Häufige Fragen](${site.url}/fragen/)
-- [Einsatzberichte](${site.url}/einsatzberichte/)
-- [Über uns](${site.url}/ueber-uns/)
+${hasPublishedCases ? `- [Einsatzberichte](${site.url}/einsatzberichte/)\n` : ''}- [Über uns](${site.url}/ueber-uns/)
 - [Kontakt](${site.url}/kontakt/)
 - [Einschätzung anfordern](${site.url}/angebot-anfragen/)
 - [Impressum](${site.url}/impressum/)

@@ -5,6 +5,7 @@ import { phone, whatsapp, email } from '../lib/contact';
 import { publishedServices } from '../data/services';
 import { publishedDistricts } from '../data/districts';
 import { publishedTowns } from '../data/towns';
+import { hasPublishedCases } from '../data/cases';
 import Todo from './Todo.astro';
 
 /**
@@ -124,7 +125,7 @@ const footerTowns = ['potsdam', 'falkensee', 'oranienburg', 'bernau-bei-berlin',
           <li><a href="/leistungen/haushaltsaufloesung-ueberregional/">Großaufträge über 120 km</a></li>
           <li><a href="/hausverwaltungen-immobilienpartner/">Für Hausverwaltungen</a></li>
           <li><a href="/ratgeber/">Ratgeber</a></li>
-          <li><a href="/einsatzberichte/">Einsatzberichte</a></li>
+          {hasPublishedCases && <li><a href="/einsatzberichte/">Einsatzberichte</a></li>}
           <li><a href="/fragen/">Häufige Fragen</a></li>
           <li><a href="/ueber-uns/">Über uns</a></li>
           <li><a href="/kontakt/">Kontakt</a></li>

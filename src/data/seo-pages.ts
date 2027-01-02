@@ -1,4 +1,4 @@
-import { cases } from './cases.ts';
+import { cases, hasPublishedCases } from './cases.ts';
 import { districts } from './districts.ts';
 import { guides } from './guides.ts';
 import { services } from './services.ts';
@@ -80,25 +80,27 @@ const staticPages: StaticPage[] = [
     id: 'home',
     url: '/',
     pageType: 'home',
-    title: 'Räumung, Montage & Innenausbau Berlin | Schnellhelfer24',
+    title: 'Entrümpelung & Wohnungsauflösung Berlin | Schnellhelfer24',
     metaDescription:
-      'Möbelmontage, Innenausbau, Umzug und Wohnungsauflösung in Berlin und Umland. Vorhaben einfach beschreiben, Umfang gemeinsam klären und unverbindlich anfragen.',
-    h1: 'Hilfe fürs Zuhause. Direkt in Berlin.',
-    primaryQuery: 'schnellhelfer24 berlin',
-    secondaryQueries: ['nachlassauflösung berlin', 'komplette wohnungsauflösung berlin'],
+      'Entrümpelung, Wohnungs- und Haushaltsauflösung in Berlin und Umland. Kostenlose Besichtigung, Festpreis nach Fotos oder Termin vor Ort, auf Wunsch besenrein.',
+    h1: 'Entrümpelung und Wohnungsauflösung in Berlin und Umland',
+    primaryQuery: 'entrümpelungsfirma berlin',
+    secondaryQueries: ['schnellhelfer24 berlin', 'entrümpelung und wohnungsauflösung berlin'],
     searchIntent: 'transactional',
     businessPriority: 5,
     conversionGoal: 'complete_project_request',
     targetRegion: ['Berlin', 'Berliner Umland'],
     requiredOutboundLinks: [
+      'service:entruempelung-berlin',
       'service:wohnungsaufloesung-berlin',
+      'service:haushaltsaufloesung-berlin',
       'service:nachlassaufloesung-berlin',
       'service:seniorenumzug-berlin',
       'angebot-anfragen',
     ],
     allowedSchemaTypes: ['WebPage', 'FAQPage'],
     ownOgImage: true,
-    lastmod: '2026-12-30',
+    lastmod: '2027-01-02',
     indexable: true,
   },
   {
@@ -200,8 +202,13 @@ const staticPages: StaticPage[] = [
     conversionGoal: 'complete_project_request',
     targetRegion: ['Berlin'],
     allowedSchemaTypes: HUB_SCHEMA,
-    lastmod: '2026-07-29',
-    indexable: true,
+    lastmod: '2027-01-02',
+    /*
+     * Erst mit dem ersten freigegebenen Bericht im Index, in der Navigation
+     * und in llms.txt (E-024). Eine Übersicht ohne Einträge ist für Suchende
+     * eine Sackgasse. Schaltet sich über cases.ts selbst frei.
+     */
+    indexable: hasPublishedCases,
   },
   {
     id: 'hausverwaltungen',

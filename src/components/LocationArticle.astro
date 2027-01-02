@@ -4,7 +4,6 @@ import Blocks from './Blocks.astro';
 import Faq from './Faq.astro';
 import Icon from './Icon.astro';
 import ContactCard from './ContactCard.astro';
-import Todo from './Todo.astro';
 import RelevantLocations from './RelevantLocations.astro';
 import CaseStudyLinks from './CaseStudyLinks.astro';
 import NextStepPanel from './NextStepPanel.astro';
@@ -176,34 +175,16 @@ const focus = loc.focusServices
       )
     }
 
-    {/* Umlandorte ohne freigegebenen Bericht zeigen hier nichts: Ein Absatz
-        darüber, dass es noch keine Berichte gibt, stünde sonst wortgleich auf
-        jeder Ortsseite. */}
-    {(hub === 'berlin' || cases.length > 0) && <section>
-      <h2>Einsätze in {loc.name}</h2>
-      {
-        cases.length > 0 ? (
+    {/* Ohne freigegebenen Bericht steht hier nichts (E-024): Der Hinweis, dass
+        es noch keine gibt, hilft niemandem und stand wortgleich auf zwölf Seiten. */}
+    {
+      cases.length > 0 && (
+        <section>
+          <h2>Einsätze in {loc.name}</h2>
           <CaseStudyLinks locationSlug={loc.slug} variant="wide" heading={`Einsätze in ${loc.name}`} />
-        ) : (
-          <>
-            <p>
-              Für {loc.name} sind hier noch keine Einsatzberichte veröffentlicht. Wir zeigen an
-              dieser Stelle ausschließlich Aufträge, die tatsächlich stattgefunden haben und für die
-              eine Freigabe vorliegt. Erfundene Referenzfälle würden Ihnen bei der Einschätzung Ihrer
-              eigenen Situation nicht helfen.
-            </p>
-            <p>
-              <a href="/einsatzberichte/">Was in einem Einsatzbericht stehen wird</a>
-            </p>
-            <Todo>
-              Sobald ein Auftrag in {loc.name} abgeschlossen und vom Kunden freigegeben ist: Eintrag
-              in <code>src/data/cases.ts</code> anlegen und in <code>{loc.slug}</code> unter{' '}
-              <code>cases</code> verknüpfen.
-            </Todo>
-          </>
-        )
-      }
-    </section>}
+        </section>
+      )
+    }
 
     <Faq items={loc.faq} title={`Häufige Fragen zu ${loc.name}`} id={`faq-${loc.slug}`} />
 
