@@ -20,6 +20,7 @@
 
     /* Nur das, woran sich Anfragen ablesen lassen. */
     var CONVERSIONS = [
+      'visit_start',
       'phone_click',
       'whatsapp_click',
       'callback_request',
@@ -31,29 +32,11 @@
       'lead_confirmed',
     ];
 
-    /* ------------------------------------------------ Gerätekategorie */
-    /**
-     * Bewusst grob und nur aus der Fensterbreite abgeleitet. Der
-     * User-Agent wäre genauer, ist aber ein Fingerprint-Merkmal – und für
-     * die Frage „funktioniert das Formular auf dem Telefon?" genügt die
-     * Breite vollkommen.
-     */
-    function deviceClass() {
-      var px = Math.min(screen.width || 9999, w.innerWidth || 9999);
-      if (px <= 640) return 'mobile';
-      if (px <= 1024) return 'tablet';
-      return 'desktop';
-    }
-
     /* ------------------------------------------------ Quelle bestimmen */
     function detectSource() {
-      try {
-        var stored = sessionStorage.getItem('sh24_src');
-        if (stored) return JSON.parse(stored);
-      } catch (e) {
-        /* sessionStorage kann blockiert sein – dann eben ohne */
-      }
-
+      /* Bewusst ohne Speicherung im Gerät (E-025): ausgewertet wird nur, was
+         dieser Seitenaufruf mitbringt – Adresse und Verweis. Alles Weitere
+         ordnet der Server zu (public/api/lib/herkunft.php). */
       var params = new URLSearchParams(w.location.search);
       var ref = document.referrer || '';
       var refHost = '';
@@ -109,7 +92,9 @@
         /google|bing|duckduckgo|ecosia|yahoo/.test(refHost)
       ) {
         channel = 'organic';
-      } else if (refHost && refHost !== w.location.hostname.replace(/^www\./, '')) {
+      } else if (refHost === w.location.hostname.replace(/^www\./, '')) {
+        channel = 'intern';
+      } else if (refHost) {
         channel = 'referral';
       }
 
@@ -122,16 +107,10 @@
         landing: w.location.pathname,
       };
 
-      try {
-        sessionStorage.setItem('sh24_src', JSON.stringify(data));
-      } catch (e) {
-        /* ignorieren */
-      }
       return data;
     }
 
     sh24.source = detectSource();
-    sh24.device = deviceClass();
 
     /* --------------------------------------------------- Warteschlange */
     /**
@@ -186,7 +165,6 @@
         event: name,
         detail: detail || {},
         page: w.location.pathname,
-        device: sh24.device,
         source: sh24.source,
       };
 
@@ -197,7 +175,6 @@
           event: name,
           detail: evt.detail,
           page: evt.page,
-          device: evt.device,
           source: { channel: sh24.source.channel },
         });
         scheduleFlush();
@@ -311,6 +288,9 @@
       if (document.visibilityState === 'hidden') flush();
     });
     w.addEventListener('pagehide', flush);
+
+    /* Einstieg melden: einmal je Besuch, mit Kanal. */
+    if (sh24.source.channel !== 'intern') sh24.track('visit_start', {});
 
     /* Seitenaufruf melden. */
     sh24.track('page_view', {});
@@ -998,7 +978,10 @@ const adviceProfile = {"kind":"advice","areaLabel":"Wie groß ist der Bereich un
     if (started) started.value = String(Date.now());
     var src = root.querySelector('[data-source]');
     if (src && window.sh24 && window.sh24.source) {
-      src.value = window.sh24.source.channel + ' | ' + window.sh24.source.source;
+      src.value =
+        window.sh24.source.channel === 'intern'
+          ? 'intern'
+          : window.sh24.source.channel + ' | ' + window.sh24.source.source;
     }
 
     if (progress) progress.hidden = false;

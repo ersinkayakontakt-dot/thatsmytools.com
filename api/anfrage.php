@@ -180,6 +180,7 @@ require_once __DIR__ . '/lib/fotos.php';
 
 // Nachfrageregister ohne Kontaktdaten (GROW-2026-01, docs/NACHFRAGE-SYSTEM.md).
 require_once __DIR__ . '/lib/nachfrage.php';
+require_once __DIR__ . '/lib/herkunft.php';
 
 /** Pseudonymisierter IP-Schlüssel für das Rate Limiting. */
 function ipKey(): string
@@ -299,6 +300,20 @@ $fields = [
     'kontaktart'  => clean($_POST['kontaktart'] ?? '', 30),
     'quelle'      => clean($_POST['quelle'] ?? '', 120),
 ];
+
+/*
+ * Herkunft: Der Browser kennt nur den Kanal der Formularseite selbst. Kam die
+ * Person über andere Seiten, steht dort „intern“ – dann hilft der Einstieg von
+ * heute (lib/herkunft.php). Ohne Messung bleibt es bei „unbekannt“.
+ */
+if ($fields['quelle'] === '' || preg_match('/^(intern|direct)\b/', $fields['quelle'])) {
+    $einstieg = sh24_kanal_von_heute($storage);
+    if ($einstieg !== '') {
+        $fields['quelle'] = $einstieg;
+    } elseif (str_starts_with($fields['quelle'], 'intern')) {
+        $fields['quelle'] = '';
+    }
+}
 
 /*
  * Einsatzgebiet zur Postleitzahl.
